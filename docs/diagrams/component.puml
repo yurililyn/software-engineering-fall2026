@@ -1,18 +1,21 @@
 @startuml
-title Personal Website — Static Components, Audio, Canvas, and Hosting
+title Personal Website — Static Components, Fonts, Audio, Canvas, and Hosting
 
 skinparam componentStyle rectangle
 
 package "public/ — deployable static site" {
   component "index.html\nprofile, instrument lab, arcade, favorites" as Html
-  component "assets/css/styles.css\nresponsive lab, arcade, and card visuals" as Css
-  component "assets/js/app.js\nlanguage, instruments, favorites, GitHub" as App
+  component "assets/css/styles.css\nresponsive pixel-forge lab, arcade, and card visuals" as Css
+  component "assets/fonts/\nPixelify Sans + VT323 (SIL OFL)" as Fonts
+  component "assets/js/app.js\nlanguage, FX/scroll, instruments, favorites, GitHub" as App
   component "assets/js/arcade.js\nDino Run, Snake, Racer engines" as Arcade
   component "assets/data/content.json\nprofile, games, socials, music" as Data
   component "assets/audio/\nFluidR3 GM guitar/piano + TR-707 drums" as Samples
   component "assets/favicon.svg\nsite icon" as Icon
 
   Html --> Css : load local stylesheet
+  Html --> Fonts : preload pixel font
+  Css --> Fonts : load @font-face files
   Html --> App : load ES module
   Html --> Icon : load favicon
   App --> Arcade : import initializeArcade()
@@ -41,15 +44,18 @@ Arcade --> Render : draw game frames
 
 cloud "Browser localStorage" as Storage {
   component "language preference" as LangPref
+  component "FX on/off preference" as FxPref
   component "per-game best scores" as BestScores
 }
 App --> LangPref : read / write
+App --> FxPref : read / write
 Arcade --> BestScores : read / write
 
 cloud "InfinityFree" as Host {
   component "htdocs/" as Htdocs
   Htdocs --> Html : serve index
   Htdocs --> Css : serve stylesheet
+  Htdocs --> Fonts : serve font files
   Htdocs --> App : serve module
   Htdocs --> Arcade : serve module
   Htdocs --> Data : serve JSON

@@ -7,9 +7,9 @@ A static personal website for Khan Maksim, an IT student and beginner game devel
 1. A tabbed music-instrument lab with guitar, piano, and drum simulators.
 2. An original arcade with three playable canvas games: Dino Run, Snake, and Racer.
 
-A compact “Games I play” block lists five owner-named favorites, and an optional music section appears only when real selections are added. The design keeps the static-site structure and an original dark, arcade-inspired visual style without copied game artwork or fabricated personal claims.
+A compact “Games I play” block lists five owner-named favorites, and an optional music section appears only when real selections are added. The design keeps the static-site structure and an original pixel-arcade lab style without copied game artwork or fabricated personal claims.
 
-Instrument audio uses locally bundled, freely licensed samples decoded with the Web Audio API: FluidR3 GM (CC BY 3.0) for guitar and piano, and public-domain open-drums TR-707 one-shots for drums. Original synthesis remains as a fallback when a sample cannot load. The arcade uses original Canvas 2D drawing. No remote audio, copied sprites, screenshots, microphone/recording permissions, accounts, or backend services are used.
+Instrument audio uses locally bundled, freely licensed samples decoded with the Web Audio API: FluidR3 GM (CC BY 3.0) for guitar and piano, and public-domain open-drums TR-707 one-shots for drums. Original synthesis remains as a fallback when a sample cannot load. The arcade uses original Canvas 2D drawing. Pixel display fonts are self-hosted under the SIL Open Font License. No remote audio, copied sprites, screenshots, microphone/recording permissions, accounts, or backend services are used.
 
 ## Functional Requirements
 
@@ -32,6 +32,7 @@ Instrument audio uses locally bundled, freely licensed samples decoded with the 
 | FR-15 | Persist language choice locally when browser storage is available. | Change language, reload, and confirm the preference; block storage and confirm the site remains usable. |
 | FR-16 | Use semantic navigation, headings, labels, tab semantics, keyboard-operable controls, and live status messages. | Keyboard-only navigation and accessibility-tree check; verify tab roles, `aria-pressed`, focus styles, and `aria-live` statuses. |
 | FR-17 | Include no authentication, fake profile editing, contact form, invented reviews, fabricated metrics, or unprovided music. | Inspect DOM, source, storage, and network activity. |
+| FR-18 | Provide scroll progress, viewport reveal, and a persistent FX toggle that stops decorative motion without hiding content. | Scroll the page, toggle FX on and off, reload, and confirm the preference and readable content in both states. |
 
 ## Non-Functional Requirements
 
@@ -40,10 +41,10 @@ Instrument audio uses locally bundled, freely licensed samples decoded with the 
 | NFR-01 | Use semantic HTML5, the existing Bootstrap CSS dependency, custom CSS, and vanilla ES6 modules. | Inspect `public/` imports and assets. |
 | NFR-02 | Keep every deployable file under `public/`; keep requirements, wireframes, and diagrams under `docs/`. | Review project tree and deployment package. |
 | NFR-03 | Use mobile-first responsive layouts that work at 375px and 1280px without page-level horizontal overflow. | Check both viewport sizes, including the scrollable piano keybed, instrument tabs, arcade controls, and favorite cards. |
-| NFR-04 | Respect `prefers-reduced-motion: reduce` for scrolling, transitions, and animations. | Emulate reduced motion and inspect computed styles and page behavior. |
-| NFR-05 | Use original CSS/Canvas visuals and locally bundled, redistributable audio (CC BY 3.0 or public domain) rather than copied game art, sprites, screenshots, or unlicensed recordings. | Review game/instrument visuals, audio licenses, footer/README attribution, and network requests. |
+| NFR-04 | Respect `prefers-reduced-motion: reduce` and let the FX toggle disable decorative animation while keeping all content visible. | Emulate reduced motion, toggle FX off, and inspect computed styles, reveal states, and page behavior. |
+| NFR-05 | Use original CSS/Canvas pixel visuals, self-hosted OFL fonts, and locally bundled, redistributable audio (CC BY 3.0 or public domain) rather than copied game art, sprites, screenshots, or unlicensed recordings. | Review game/instrument visuals, font/audio licenses, footer/README attribution, and network requests. |
 | NFR-06 | Avoid invented personal details, fake metrics, placeholder prose, secrets, trackers, and unnecessary remote dependencies. | Review JSON, markup, browser storage, and network requests. |
-| NFR-07 | Keep HTML, CSS, JS, JSON, and icon assets comfortably under 1 MB each for static hosting. | Check asset sizes. |
+| NFR-07 | Keep HTML, CSS, JS, JSON, icon, and font assets comfortably under 1 MB each for static hosting. | Check asset sizes. |
 | NFR-08 | Avoid uncaught runtime errors and keep useful fallbacks when dynamic content, storage, or Web Audio is unavailable. | Browser console review with normal, failed-JSON, blocked-storage, and missing-AudioContext cases. |
 | NFR-09 | All local links and asset references must resolve in the `public/` root on local preview and InfinityFree. | Static path audit and HTTP checks. |
 | NFR-10 | Pause active game loops when the game is switched, paused, or the page/window loses visibility; keep controls responsive. | Switch games while running, hide the tab, blur the window, and verify scores stop changing. |
@@ -52,12 +53,12 @@ Instrument audio uses locally bundled, freely licensed samples decoded with the 
 ## Privacy and Scope Boundaries
 
 - The site is public and static. It has no user accounts, login, registration, private profile, backend, or protected data.
-- Language preference and per-game best scores are the only browser-persisted values.
+- Language preference, FX preference, and per-game best scores are the only browser-persisted values.
 - Search terms, selected genre, instrument notes, and live game state stay in memory and are not submitted to a server.
 - Instrument samples are bundled locally with attribution; the site requests no microphone access, records nothing, and streams no third-party audio.
 - Arcade scores are local `localStorage` values with no leaderboard or identity.
 - No analytics, tracking pixels, remote audio/video embeds, or personal-data forms are included.
-- Favorite-game cards use original abstract CSS art. Games and instruments use original Canvas/Web Audio code, not official assets.
+- Favorite-game cards use original CSS pixel-panel art. Games and instruments use original Canvas/Web Audio code, not official assets.
 - The owner-named favorites are shown as preferences, without invented reviews, platform claims, playtime, or ownership claims.
 - Favorite music remains absent until real selections are supplied.
 
@@ -74,5 +75,6 @@ Instrument audio uses locally bundled, freely licensed samples decoded with the 
 - No unprovided music picks or personal claims are shown.
 - EN/RU/KZ translations have complete matching keys and a reliable English fallback.
 - Static content remains readable without JavaScript and when the JSON fetch fails.
-- Layout works at 375px and 1280px; reduced-motion preferences are honored.
+- Layout works at 375px and 1280px; reduced-motion preferences are honored, and the persistent FX toggle disables decorative motion without hiding content.
+- Pixelify Sans and VT323 load locally from `public/assets/fonts/` under the SIL OFL, with license texts bundled alongside them.
 - `README.md`, sitemap, wireframes, and both PlantUML diagrams describe the same implementation.

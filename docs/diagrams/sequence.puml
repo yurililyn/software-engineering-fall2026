@@ -1,5 +1,5 @@
 @startuml
-title Personal Site — Instruments, Arcade, Favorites, and Language
+title Personal Site — Instruments, Arcade, Favorites, Language, and Visual Effects
 
 actor Visitor
 participant "index.html\nstatic fallback UI" as Page
@@ -30,6 +30,22 @@ else Request / data unavailable
   App -> Page : Keep static profile, instruments, arcade, and favorite cards
   App -> Page : Show content status; keep built-in favorites
 end
+
+== Visual effects and scroll chrome ==
+App -> Page : Initialize scroll progress and viewport reveal
+App -> Storage : Read FX preference
+Storage --> App : on / off / unavailable
+App -> Page : Apply data-fx and aria-pressed state
+Visitor -> Page : Click FX toggle
+Page -> App : applyFx(enabled)
+alt Turn effects on
+  App -> Page : Remove data-fx="off" and restore decoration
+else Turn effects off
+  App -> Page : Set data-fx="off" and reveal all content
+end
+App -> Storage : Save FX preference when available
+Visitor -> Page : Scroll the page
+Page -> App : Update scroll-progress fill
 
 == Instrument tab selection ==
 Visitor -> Page : Click a tab or press Arrow / Home / End

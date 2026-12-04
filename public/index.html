@@ -4,14 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="The personal lab of Khan Maksim: beginner game developer, IT student, and music instrument tinkerer.">
-    <meta name="theme-color" content="#0a0c12">
+    <meta name="theme-color" content="#07060d">
     <title>Khan Maksim — Game &amp; Instrument Lab</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="preload" href="./assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/pixelify-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="./assets/css/styles.css?v=20261201-arcade-23">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          if (localStorage.getItem("personal-site-fx") === "off") root.dataset.fx = "off";
+        } catch (error) {
+          // Visual effects stay on when storage is unavailable.
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261204-pixel-02">
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
 
     <header class="site-header">
       <div class="header-inner">
@@ -33,6 +47,9 @@
 
         <div class="header-tools">
           <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status.online">Online</span></p>
+          <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
+            <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
+          </button>
           <div class="accent-switcher" role="group" aria-label="Accent color" data-i18n-aria-label="a11y.accent">
             <button type="button" data-accent="lime" aria-pressed="true" aria-label="Lime accent" data-i18n-aria-label="a11y.accentLime"><span></span></button>
             <button type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent" data-i18n-aria-label="a11y.accentViolet"><span></span></button>
@@ -97,8 +114,21 @@
               <div class="console-ring ring-one" aria-hidden="true"></div>
               <div class="console-ring ring-two" aria-hidden="true"></div>
               <div class="console-ring ring-three" aria-hidden="true"></div>
-              <div class="console-core" aria-hidden="true">KM</div>
-              <span class="console-code">KM-01</span>
+              <div class="pixel-ufo" aria-hidden="true"><i></i></div>
+              <div class="pixel-shards" aria-hidden="true">
+                <i style="--x: 7%; --y: 18%; --d: 0s; --s: 6px"></i>
+                <i style="--x: 18%; --y: 72%; --d: -.8s; --s: 4px"></i>
+                <i style="--x: 30%; --y: 12%; --d: -1.6s; --s: 5px"></i>
+                <i style="--x: 43%; --y: 82%; --d: -2.4s; --s: 7px"></i>
+                <i style="--x: 58%; --y: 16%; --d: -.4s; --s: 4px"></i>
+                <i style="--x: 68%; --y: 68%; --d: -1.2s; --s: 6px"></i>
+                <i style="--x: 79%; --y: 26%; --d: -2s; --s: 5px"></i>
+                <i style="--x: 89%; --y: 76%; --d: -2.8s; --s: 7px"></i>
+                <i style="--x: 12%; --y: 46%; --d: -3.2s; --s: 3px"></i>
+                <i style="--x: 93%; --y: 48%; --d: -3.6s; --s: 4px"></i>
+              </div>
+              <div class="console-core" aria-hidden="true" data-text="KM">KM</div>
+              <span class="console-code">KM-01 / PIXEL LAB</span>
               <div class="console-eq" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
               </div>
@@ -565,6 +595,6 @@
       </div>
     </dialog>
 
-    <script type="module" src="./assets/js/app.js?v=20261201-arcade-23"></script>
+    <script type="module" src="./assets/js/app.js?v=20261204-pixel-01"></script>
   </body>
 </html>

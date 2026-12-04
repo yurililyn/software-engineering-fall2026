@@ -1,16 +1,16 @@
 # Low-Fidelity Wireframes
 
-The site uses a static HTML/CSS/ES-module architecture, an original dark palette with lime/violet/cyan accents, and CSS/Canvas visuals created for this project. No official game art or copied sprites are used; instrument samples are bundled locally under CC BY 3.0 / public-domain terms.
+The site uses a static HTML/CSS/ES-module architecture, an original pixel-arcade lab palette with lime/pink/cyan accents, self-hosted Pixelify Sans/VT323 fonts, chunky pixel borders, scanlines, and CSS/Canvas visuals created for this project. No official game art or copied sprites are used; instrument samples are bundled locally under CC BY 3.0 / public-domain terms and fonts under the SIL OFL.
 
 ## Desktop — 1280px
 
 ```text
 +----------------------------------------------------------------------------------+
-| [KM] KHAN MAKSIM          ABOUT  INSTRUMENTS  GAMES  GITHUB      ● ONLINE  EN RU KZ |
+| [KM] KHAN MAKSIM      ABOUT  INSTRUMENTS  GAMES  GITHUB   ● ONLINE FX ◼◼◼ EN RU KZ |
 +----------------------------------------------------------------------------------+
 |                                                                                  |
 |  ABOUT                                                                           |
-|  Khan Maksim                                          (abstract orbit / KM mark) |
+|  Khan Maksim                                          (pixel console / KM mark) |
 |  Beginner game developer · IT student                                            |
 |  I am learning to build small browser games and interactive experiments...       |
 |  [ Enter the game vault → ]  [ GH GitHub ↗ ]                                     |
@@ -59,7 +59,7 @@ The site uses a static HTML/CSS/ES-module architecture, an original dark palette
 |  [All favorites] [Action RPG] [Shooter] [Sandbox]   [⌕ Find a favorite] [↻]       |
 |  5 FAVORITES                                            SELECT A CARD FOR DETAILS |
 |  +----------------+ +----------------+ +----------------+                        |
-|  | abstract art   | | abstract art   | | abstract art   |                        |
+|  | pixel-panel art   | | pixel-panel art   | | pixel-panel art   |                        |
 |  | ELDEN RING     | | DARK SOULS III | | COUNTER-STRIKE |                        |
 |  | Action RPG     | | Action RPG     | | Tactical shooter|                       |
 |  +----------------+ +----------------+ +----------------+                        |
@@ -86,7 +86,7 @@ The music section appears below GitHub only when real entries exist in `content.
 
 ```text
 +-------------------------------------+
-| [KM] KHAN MAKSIM          EN RU KZ  |
+| [KM] KHAN MAKSIM      FX  EN RU KZ  |
 | ABOUT  INSTRUMENTS  GAMES  GITHUB   |
 +-------------------------------------+
 | ABOUT                               |
@@ -104,7 +104,7 @@ The music section appears below GitHub only when real entries exist in `content.
 | INSTRUMENTS      GAMES              |
 | 03               03                 |
 |                                     |
-| abstract orbit / KM mark            |
+| pixel console / KM mark            |
 | TIME 14:54:12       MODE Game dev   |
 +-------------------------------------+
 | 01  PLAYABLE                        |
@@ -155,7 +155,7 @@ The music section appears below GitHub only when real entries exist in `content.
 | [⌕ Find a favorite]  [↻ Surprise]   |
 | 5 FAVORITES                         |
 | +---------------------------------+ |
-| | abstract art                    | |
+| | pixel-panel art                    | |
 | | ELDEN RING · Action RPG         | |
 | +---------------------------------+ |
 | | DARK SOULS III · Action RPG     | |
@@ -224,4 +224,7 @@ Drums (desktop or mobile, active tab)
 - Game filter and search controls can be used together. Search is case-insensitive and updates cards immediately.
 - Buttons expose selected filter, language, and game choice through `aria-pressed`.
 - Instrument panels and content cards have readable static HTML before the module loads.
-- Smooth scrolling, orbit animation, card transitions, key flashes, and pad flashes are reduced or removed for `prefers-reduced-motion: reduce`.
+- A fixed scroll-progress bar fills from left to right as the page scrolls.
+- The header FX button toggles decorative motion, persists the choice in `localStorage`, and keeps every section readable when motion is off.
+- Sections reveal as they enter the viewport; the initial hero content is visible immediately.
+- Smooth scrolling, KM console ring rotation, shard/UFO motion, card transitions, key flashes, and pad flashes are reduced or removed for `prefers-reduced-motion: reduce`.

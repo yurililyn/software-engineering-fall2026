@@ -31,13 +31,20 @@
 │   └── “Games I play” favorites
 │       ├── genre filters
 │       ├── instant search
-│       ├── five favorite-game cards
+│       ├── five favorite-game cards with pixel-panel art
 │       └── no-results message
 ├── #github
 │   └── public repository panel
 ├── #music (conditional; hidden until music entries are supplied)
 └── footer
 ```
+
+## Global UI
+
+- A fixed scroll-progress bar fills as the visitor moves through the page.
+- The sticky header contains an FX toggle, accent-color buttons, and the EN/RU/KZ switcher.
+- The FX toggle stores its on/off preference in `localStorage`; FX off stops decorative motion without hiding content.
+- Section content reveals on entry, and `prefers-reduced-motion: reduce` bypasses those transitions.
 
 ## Header Navigation
 
@@ -75,7 +82,7 @@ The playable arcade sits above the favorites. Each game uses one reusable canvas
 
 **Dino Run** is an endless runner controlled with `Space`, `↑`, `W`, or the Jump button. **Snake** is a grid game controlled with arrow keys, `WASD`, or directional buttons. **Racer** is a lane dodger controlled with `←`/`→`, `A`/`D`, or left/right buttons. All three use original Canvas drawing.
 
-The compact **Games I play** block renders five named favorites from JSON: Elden Ring, Dark Souls III, Counter-Strike 2, Minecraft, and Terraria. Cards use original abstract CSS art and factual genre labels. Genre buttons and instant search work together in the browser, and a card opens a detail dialog with previous/next navigation.
+The compact **Games I play** block renders five named favorites from JSON: Elden Ring, Dark Souls III, Counter-Strike 2, Minecraft, and Terraria. Cards use original CSS pixel-panel art and factual genre labels. Genre buttons and instant search work together in the browser, and a card opens a detail dialog with previous/next navigation.
 
 ### GitHub
 

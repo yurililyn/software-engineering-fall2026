@@ -1,4 +1,4 @@
-import { initializeArcade } from "./arcade.js?v=20261201-arcade-23";
+import { initializeArcade } from "./arcade.js?v=20261204-pixel-01";
 
 const translations = {
   en: {
@@ -8,6 +8,7 @@ const translations = {
     "a11y.navigation": "Main navigation",
     "a11y.language": "Language",
     "a11y.accent": "Accent color",
+    "a11y.effects": "Toggle visual effects",
     "a11y.accentLime": "Lime accent",
     "a11y.accentViolet": "Violet accent",
     "a11y.accentCyan": "Cyan accent",
@@ -188,6 +189,7 @@ const translations = {
     "a11y.navigation": "Основная навигация",
     "a11y.language": "Язык",
     "a11y.accent": "Акцентный цвет",
+    "a11y.effects": "Переключить визуальные эффекты",
     "a11y.accentLime": "Лаймовый акцент",
     "a11y.accentViolet": "Фиолетовый акцент",
     "a11y.accentCyan": "Бирюзовый акцент",
@@ -368,6 +370,7 @@ const translations = {
     "a11y.navigation": "Негізгі навигация",
     "a11y.language": "Тіл",
     "a11y.accent": "Акцент түсі",
+    "a11y.effects": "Визуалды әсерлерді ауыстыру",
     "a11y.accentLime": "Лайм акценті",
     "a11y.accentViolet": "Күлгін акцент",
     "a11y.accentCyan": "Көгілдір акцент",
@@ -643,6 +646,36 @@ function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
+function effectsEnabled() {
+  return document.documentElement.dataset.fx !== "off" && !prefersReducedMotion();
+}
+
+function applyFx(enabled, persist = true) {
+  const on = Boolean(enabled);
+  if (on) delete document.documentElement.dataset.fx;
+  else document.documentElement.dataset.fx = "off";
+  document.querySelectorAll("[data-fx-toggle]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(on));
+  });
+  if (persist) {
+    try {
+      localStorage.setItem("personal-site-fx", on ? "on" : "off");
+    } catch {
+      // The choice still applies for the current visit.
+    }
+  }
+}
+
+function initializeFx() {
+  let savedFx = "on";
+  try {
+    savedFx = localStorage.getItem("personal-site-fx") ?? "on";
+  } catch {
+    savedFx = "on";
+  }
+  applyFx(savedFx !== "off", false);
+}
+
 function translateStaticContent() {
   document.documentElement.lang = state.language === "kz" ? "kk" : state.language;
   document.title = text("document.title");
@@ -848,6 +881,105 @@ function updateLocalTime() {
 function initializeClock() {
   updateLocalTime();
   window.setInterval(updateLocalTime, 1000);
+}
+
+function initializeScrollProgress() {
+  const fill = document.querySelector("#scroll-progress-fill");
+  if (!fill) return;
+  let queued = false;
+
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.setProperty("--progress", progress.toFixed(4));
+    queued = false;
+  };
+
+  const queueUpdate = () => {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(update);
+  };
+
+  window.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", queueUpdate);
+  update();
+}
+
+function spawnPixelBurst(event) {
+  if (!effectsEnabled() || event.button !== 0) return;
+  const target = event.target.closest(
+    ".btn, .game-card, .arcade-card, .chord-button, .guitar-string, .drum-pad, " +
+    ".instrument-tab, .filter-chip, .piano-key, .arcade-touch-button, .repo-card, " +
+    ".copy-button, .brand-mark, .fx-toggle, .octave-button, .preset-button, .strum-all",
+  );
+  if (!target) return;
+
+  const rect = target.getBoundingClientRect();
+  const x = Number.isFinite(event.clientX) ? event.clientX : rect.left + rect.width / 2;
+  const y = Number.isFinite(event.clientY) ? event.clientY : rect.top + rect.height / 2;
+  const burst = document.createElement("span");
+  burst.className = "pixel-burst";
+  burst.style.left = `${x}px`;
+  burst.style.top = `${y}px`;
+  burst.setAttribute("aria-hidden", "true");
+
+  const colors = ["var(--accent)", "var(--accent-2)", "var(--accent-3)"];
+  for (let index = 0; index < 12; index += 1) {
+    const shard = document.createElement("i");
+    const angle = (Math.PI * 2 * index) / 12 + (Math.random() - 0.5) * 0.35;
+    const distance = 16 + Math.random() * 30;
+    shard.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+    shard.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+    shard.style.setProperty("--delay", `${index * 14}ms`);
+    shard.style.setProperty("--shard-color", colors[index % colors.length]);
+    burst.appendChild(shard);
+  }
+
+  document.body.appendChild(burst);
+  window.setTimeout(() => burst.remove(), 760);
+}
+
+function initializePixelBursts() {
+  document.addEventListener("pointerdown", spawnPixelBurst);
+}
+
+function initializeReveal() {
+  const targets = [
+    ...document.querySelectorAll(
+      ".section-heading, .instrument-lab, .arcade-shell, .favorites-block, .github-panel, .music-grid",
+    ),
+  ];
+  if (!targets.length) return;
+
+  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+    targets.forEach((element) => element.classList.add("is-revealed"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+
+  targets.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+    if (element.getBoundingClientRect().top < window.innerHeight * 0.94) {
+      element.classList.add("is-revealed");
+      return;
+    }
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+
+  window.setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.is-revealed)").forEach((element) => {
+      element.classList.add("is-revealed");
+    });
+  }, 4000);
 }
 
 function initializeConsoleTilt() {
@@ -2583,6 +2715,11 @@ function initializeSettings() {
   document.querySelectorAll(".accent-switcher button[data-accent]").forEach((button) => {
     button.addEventListener("click", () => applyAccent(button.dataset.accent));
   });
+  document.querySelectorAll("[data-fx-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      applyFx(document.documentElement.dataset.fx === "off");
+    });
+  });
 }
 
 function watchNavigation() {
@@ -2620,7 +2757,7 @@ function validContent(content) {
 async function loadContent() {
   const status = document.querySelector("#content-status");
   try {
-    const response = await fetch("./assets/data/content.json?v=20261201-arcade-23");
+    const response = await fetch("./assets/data/content.json?v=20261204-pixel-01");
     if (!response.ok) throw new Error(`Content request returned ${response.status}`);
     const content = await response.json();
     if (!validContent(content)) throw new TypeError("Content data has an invalid structure");
@@ -2674,11 +2811,15 @@ async function loadContent() {
   watchNavigation();
 }
 
+initializeFx();
 initializeAccent();
 initializeLanguage();
 initializeInstruments();
 initializeGuitar();
 initializeClock();
+initializeScrollProgress();
+initializePixelBursts();
+initializeReveal();
 initializeConsoleTilt();
 initializeGameDialog();
 initializeGameGrid();

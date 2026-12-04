@@ -2,17 +2,24 @@
 
 A static personal website for Khan Maksim, an IT student who describes himself as a beginner game developer. The site combines a playable music-instrument lab, three original browser mini-games, and a compact list of favorite games.
 
-Everything is built from semantic HTML5, Bootstrap 5.3.3 CSS, custom CSS, and vanilla ES modules. It deploys as static files to InfinityFree and needs no backend or accounts, and it loads no remote audio.
+Everything is built from semantic HTML5, Bootstrap 5.3.3 CSS, custom CSS, and vanilla ES modules. Pixel display fonts are self-hosted under the SIL Open Font License. It deploys as static files to InfinityFree and needs no backend or accounts, and it loads no remote audio.
+
+## Visual System
+
+The interface uses an original "pixel forge" arcade-lab theme: deep violet panels, chunky three-pixel borders, lime/pink/cyan accents, animated starfields, scanlines, pixel shards, and an orbiting KM console. Pixelify Sans and VT323 are bundled in `public/assets/fonts/` with their OFL licenses, so the design does not depend on a remote font service.
+
+A slim scroll-progress bar tracks reading position, sections reveal as they enter the viewport, and the header FX button persists an on/off preference in `localStorage` (`personal-site-fx`). Turning FX off stops decorative motion without hiding content. `prefers-reduced-motion: reduce` removes transitions, reveal delays, and decorative animation automatically.
 
 ## Architecture
 
 | File | Purpose |
 |---|---|
-| `public/index.html` | Semantic page sections, readable fallbacks, and static game-favorite cards |
-| `public/assets/css/styles.css` | Original responsive design, instrument controls, arcade cabinet, abstract card art, and reduced-motion rules |
-| `public/assets/js/app.js` | EN/RU/KZ switching, Web Audio sample playback plus synthesis fallback for guitar/piano/drums, instrument tabs, keyboard isolation, favorite-game search/filter/dialog, GitHub panel, clock, optional music |
+| `public/index.html` | Semantic page sections, readable fallbacks, scroll chrome, FX toggle, and static game-favorite cards |
+| `public/assets/css/styles.css` | Original pixel-forge design, instrument controls, arcade cabinet, pixel-panel card art, scroll chrome, and reduced-motion/FX rules |
+| `public/assets/js/app.js` | EN/RU/KZ switching, FX preference, scroll progress and reveal, Web Audio sample playback plus synthesis fallback for guitar/piano/drums, instrument tabs, keyboard isolation, favorite-game search/filter/dialog, GitHub panel, clock, optional music |
 | `public/assets/js/arcade.js` | Canvas engines for Dino Run, Snake, and Racer, plus score, best-score, pause, restart, and touch-control handling |
 | `public/assets/data/content.json` | Owner-provided profile, five favorite titles, socials, and an empty optional music list |
+| `public/assets/fonts/` | Self-hosted Pixelify Sans and VT323 woff2 files with SIL OFL 1.1 license texts |
 | `public/assets/audio/` | Locally bundled FluidR3 GM guitar/piano samples and public-domain TR-707 drum samples |
 | `public/assets/favicon.svg` | Site icon |
 | `docs/requirements.md` | Scope, functional/non-functional requirements, privacy boundaries, and acceptance criteria |
@@ -21,7 +28,7 @@ Everything is built from semantic HTML5, Bootstrap 5.3.3 CSS, custom CSS, and va
 | `docs/diagrams/sequence.puml` | Editable PlantUML interaction flows |
 | `docs/diagrams/component.puml` | Editable PlantUML component and hosting map |
 
-Bootstrap 5.3.3 is loaded as a pinned CSS-only dependency from jsDelivr. All layout, interaction, audio, and game code is local and framework-free.
+Bootstrap 5.3.3 is loaded as a pinned CSS-only dependency from jsDelivr. All layout, interaction, audio, game code, and display fonts are local and framework-free.
 
 ## Music Instrument Lab
 
@@ -98,7 +105,7 @@ The games use original Canvas 2D drawing, original CSS card art, and no copied s
 
 ## Favorite Games
 
-Below the arcade, a compact “Games I play” block keeps the five owner-named favorites: Elden Ring, Dark Souls III, Counter-Strike 2, Minecraft, and Terraria. The cards use original abstract CSS visuals and factual genre labels.
+Below the arcade, a compact “Games I play” block keeps the five owner-named favorites: Elden Ring, Dark Souls III, Counter-Strike 2, Minecraft, and Terraria. The cards use original CSS pixel-panel visuals and factual genre labels.
 
 Genre buttons and instant search work together in the browser. Selecting a card opens a native `<dialog>` with previous/next navigation. Search terms and filters stay in memory and are not sent to a server.
 
@@ -156,6 +163,12 @@ Both JavaScript files are ES modules, so `node --check` needs an `.mjs` copy or 
    └── assets/
        ├── favicon.svg
        ├── css/styles.css
+       ├── fonts/
+       │   ├── pixelify-sans-cyrillic.woff2
+       │   ├── pixelify-sans-latin.woff2
+       │   ├── vt323-latin.woff2
+       │   ├── OFL-PixelifySans.txt
+       │   └── OFL-VT323.txt
        ├── data/content.json
        ├── audio/
        │   ├── drums/
@@ -191,18 +204,21 @@ InfinityFree serves static files only, which matches the project scope. There is
 | FR-14/FR-15 — EN/RU/KZ and persistence | Matching dictionaries, `setLanguage()`, English fallback, and stored preference |
 | FR-16 — accessible semantic UI | Landmarks, headings, labels, tab semantics, focus styles, `aria-pressed`, `aria-live` statuses |
 | FR-17 — no fake auth or invented claims | No login, reviews, fabricated metrics, remote media, or unused features |
+| FR-18 — visual effects control | Scroll progress, viewport reveal, pixel shards, and a persistent FX toggle that disables decorative motion without hiding content |
 | NFR-01/02 — stack and static layout | Semantic HTML, Bootstrap CSS, vanilla ES modules, and `public/` deployment tree |
-| NFR-03/04 — responsive and reduced motion | Mobile-first breakpoints at 375px/620px/860px/980px and `prefers-reduced-motion` rules |
-| NFR-05/06 — original, factual assets | CSS/Canvas originals, owner-supplied data, locally hosted CC BY 3.0 / public-domain audio with footer attribution, no external game art, remote audio, or trackers |
-| NFR-07/08 — asset size and runtime health | Compressed text assets well under 1 MB each; checked without uncaught exceptions |
-| NFR-09 — links and assets | Local paths audited; Bootstrap is the only remote asset |
+| NFR-03/04 — responsive and reduced motion | Mobile-first breakpoints at 375px/620px/860px/980px, `prefers-reduced-motion` rules, and a persistent FX toggle that stops decorative motion without hiding content |
+| NFR-05/06 — original, factual assets | CSS/Canvas originals, owner-supplied data, self-hosted OFL fonts, locally hosted CC BY 3.0 / public-domain audio with footer attribution, no external game art, remote audio, or trackers |
+| NFR-07/08 — asset size and runtime health | Compressed text, icon, and font assets well under 1 MB each; checked without uncaught exceptions |
+| NFR-09 — links and assets | Local paths audited, including self-hosted fonts; Bootstrap is the only remote asset |
 | NFR-10 — game loop lifecycle | Frame guards plus `visibilitychange`, `blur`, pause, and `selectGame()` loop cleanup in `arcade.js` |
 | NFR-11 — audio licensing | `public/assets/audio/LICENSES.md`, footer credit, and README credits for FluidR3 GM (CC BY 3.0) and open-drums TR-707 (public domain) |
-| UML sequence | `docs/diagrams/sequence.puml` covers startup, instruments, arcade, favorites, and language |
-| UML components | `docs/diagrams/component.puml` maps the actual files to Web Audio, Canvas, storage, and hosting |
+| UML sequence | `docs/diagrams/sequence.puml` covers startup, visual effects, instruments, arcade, favorites, and language |
+| UML components | `docs/diagrams/component.puml` maps the actual files to fonts, Web Audio, Canvas, storage, and hosting |
 
-## Audio Credits and Licenses
+## Asset Credits and Licenses
 
 - **FluidR3 GM** soundfont by Frank Wen, distributed via [gleitz/midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts). Licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Sparse guitar and piano notes were extracted and are pitch-shifted at playback.
 - **open-drums** TR-707 sample set from [fluid-music/open-drums](https://github.com/fluid-music/open-drums). Public domain, originally recorded by Francois Dion. Kick, snare, hats, toms, cymbals, ride, and rim shot are mapped to the twelve pads.
 - All samples are bundled inside `public/assets/audio/`; the site never hotlinks or streams remote audio. Attribution is also shown in the site footer.
+- **Pixelify Sans** font project, Copyright 2021 The Pixelify Sans Project Authors. SIL Open Font License 1.1; the woff2 subsets and `public/assets/fonts/OFL-PixelifySans.txt` are bundled locally.
+- **VT323** font project, Copyright 2011 The VT323 Project Authors. SIL Open Font License 1.1; the woff2 subset and `public/assets/fonts/OFL-VT323.txt` are bundled locally.
