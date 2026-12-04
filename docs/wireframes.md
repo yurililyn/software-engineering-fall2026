@@ -34,9 +34,9 @@ The site uses a static HTML/CSS/ES-module architecture, an original dark palette
 |  |  []] G2 ===============================================================    |  |
 |  |                                                                            |  |
 |  |  CHORDS             Tap a chord or press its key to change the chord.      |  |
-|  |  [q] E   [w] F   [e] F#  [r] G   [t] E↑  [y] F↑  [u] F#↑ [i] G↑           |  |
-|  |  [a] G#  [s] A   [d] A#  [f] B   [g] G#↑ [h] A↑  [j] A#↑ [k] B↑            |  |
-|  |  [z] C   [x] C#  [c] D   [v] D#  [b] C↑  [n] C#↑ [m] D↑  [,] D#↑           |  |
+|  |  [q] E   [w] F   [e] F#  [r] G   [t] Em  [y] Fm  [u] F#m [i] Gm           |  |
+|  |  [a] G#  [s] A   [d] A#  [f] B   [g] G#m [h] Am  [j] A#m [k] Bm           |  |
+|  |  [z] C   [x] C#  [c] D   [v] D#  [b] Cm  [n] C#m [m] Dm  [,] D#m          |  |
 |  |  Electric: same keys with power shapes · ; plays all strings               |  |
 |  |  STRINGS: / . L P [ ] · CHORDS: 24 KEYS · ; PLAY ALL                       |  |
 |  +----------------------------------------------------------------------------+  |
@@ -125,10 +125,10 @@ The music section appears below GitHub only when real entries exist in `content.
 | |  [r] G     [a] G#    [s] A      | |
 | |  [d] A#    [f] B     [z] C      | |
 | |  [x] C#    [c] D     [v] D#     | |
-| |  [b] E↑    [n] F↑    [m] F#↑    | |
-| |  [,] G↑    [g] G#↑   [h] A↑     | |
-| |  [j] A#↑   [k] B↑    [t] C↑     | |
-| |  [y] C#↑   [u] D↑    [i] D#↑    | |
+| |  [b] Em    [n] Fm    [m] F#m    | |
+| |  [,] Gm    [g] G#m   [h] Am     | |
+| |  [j] A#m   [k] Bm    [t] Cm     | |
+| |  [y] C#m   [u] Dm    [i] D#m    | |
 | |  ;: ALL STRINGS                 | |
 | +---------------------------------+ |
 +-------------------------------------+
@@ -214,7 +214,7 @@ Drums (desktop or mobile, active tab)
 - The piano keybed is intentionally wider than the phone viewport and scrolls inside its own container.
 - Header navigation wraps on mobile. Language buttons remain available at every width.
 - Instrument tabs support arrow keys, Home, and End; only the active panel is visible.
-- Guitar presets share twenty-four roots in two octaves: acoustic major chords and electric power chords. Strings are displayed from high E down to low E. The chord buttons follow keyboard rows (`qwertyui`, `asdfghjk`, `zxcvbnm,`), with the higher octave to the right of the lower one. Chord controls change the active chord silently; strings play the active chord's fretted notes. Holding the left mouse button while sweeping over strings plays each hovered string, and `;` plays every sounding string at once. Open strings sound in acoustic chords, while power chords dim and skip muted strings. Keys are ignored while typing in search.
+- Guitar presets share twenty-four roots: acoustic majors paired with same-root minors, and electric power chords across two octaves. Strings are displayed from high E down to low E. The chord buttons follow keyboard rows (`qwertyui`, `asdfghjk`, `zxcvbnm,`), with the paired chord group to the right of the first. Chord controls change the active chord silently; strings play the active chord's fretted notes. Holding the left mouse button while sweeping over strings plays each hovered string, and `;` plays every sounding string at once. Open strings sound in acoustic chords, while power chords dim and skip muted strings. Keys are ignored while typing in search.
 - Piano stacks two 17-key rows: upper C4–E5 and lower C3–E4. Upper white keys use the `Q` row with black keys on `2`–`0`; lower white keys use the `Z` row with black keys on `S`–`;`. Held notes release when switching instruments.
 - Piano notes sustain until key or pointer release; switching instruments releases held notes.
 - Drums trigger one sampled TR-707 hit per pad press or letter key. Studio, Punch, and Lo-fi presets change room, compression, EQ, and decay without changing the pad layout; sample attribution appears in the footer.

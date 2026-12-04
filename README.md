@@ -29,11 +29,11 @@ The `#instruments` section groups three simulators behind a keyboard-operable ta
 
 ### Guitar
 
-The guitar keeps its six-string behavior with two presets. Standard tuning E2–E4 is the base, and the strings are displayed from high E down to low E. Both banks use twenty-four roots laid out in keyboard rows: `q`–`i` is E–G, `a`–`k` is G#–B, and `z`–`,` is C–D#; each row places the upper octave to the right, so the buttons read `qwertyui`, `asdfghjk`, and `zxcvbnm,`. **Acoustic** plays full major chords and opens on G; **Electric** plays power chords, adds a driven amp tone, and opens on E5.
+The guitar keeps its six-string behavior with two presets. Standard tuning E2–E4 is the base, and the strings are displayed from high E down to low E. Both banks use twenty-four roots laid out in keyboard rows: `q`–`i` is E–G, `a`–`k` is G#–B, and `z`–`,` is C–D#; each row keeps its paired chord group to the right, so the buttons read `qwertyui`, `asdfghjk`, and `zxcvbnm,`. **Acoustic** pairs each major chord with its same-root minor (for example E / Em and F / Fm) and opens on G; **Electric** plays power chords, places the matching upper-octave shape to the right, adds a driven amp tone, and opens on E5.
 
 - Each chord shows its six string frets as a compact row of number cells (`x` = muted, `0` = open).
 - Presets: `Acoustic` / `Electric` switch the chord bank and tone.
-- Acoustic chords: E through D# in two octaves (24 major chords), voiced with FluidR3 GM steel-string guitar samples, light body resonances, and a presence lift.
+- Acoustic chords: E through D# as majors paired with same-root minors (12 major + 12 minor chords), voiced with FluidR3 GM steel-string guitar samples, light body resonances, and a presence lift.
 - Electric power chords: E5 through D#5 in two octaves (24 power chords), voiced with clean electric-guitar samples through a saturated amp and cabinet filter.
 - Samples are decoded once, normalized per pitch, pitch-shifted between the sparse source notes, and run through a shared guitar bus compressor so single notes, strums, and `Strum all` stay at a consistent level. If a sample cannot load, the guitar falls back to the original plucked-string synthesizer.
 - Strings: `/` `.` `l` `p` `[` `]` from high E down to low E.
@@ -177,7 +177,7 @@ InfinityFree serves static files only, which matches the project scope. There is
 |---|---|
 | FR-01 — beginner game developer profile | Hero role/bio in `index.html` and localized `profile` values in `content.json` |
 | FR-02 — tabbed instrument lab | `#instruments`, tab list/panels, `selectInstrument()`, and `initializeInstrumentTabs()` |
-| FR-03 — guitar simulator | Six-string UI with acoustic/electric presets, twenty-four acoustic chords, twenty-four power chords, a play-all string key, pointer sweeps, driven amp tone, and original keyboard bindings |
+| FR-03 — guitar simulator | Six-string UI with acoustic/electric presets, twelve major + twelve minor acoustic chords, twenty-four power chords, a play-all string key, pointer sweeps, driven amp tone, and original keyboard bindings |
 | FR-04 — piano simulator | Two stacked 17-key rows (C3–E5), upper/lower QWERTY layouts, octave shift, sampled polyphonic voices with synth fallback, pointer/keyboard sustain and release |
 | FR-05 — drum kit | Twelve pads, three kit presets, public-domain TR-707 samples, room/compression bus, letter-key bindings, and synth fallback |
 | FR-06 — keyboard isolation | Active-instrument guards, typing-target checks, dialog/arcade guards, note release on switch/blur |

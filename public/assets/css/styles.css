@@ -764,7 +764,7 @@ h2 {
 .guitar-chords::-webkit-scrollbar-track { background: transparent; }
 .guitar-chords::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
 .guitar-chords::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-/* The second octave sits to the right of the first on every keyboard row. */
+/* The paired chord group sits to the right of the first on every keyboard row. */
 .guitar-chords .chord-button:nth-child(8n + 5) { margin-left: 10px; }
 .chord-button {
   position: relative;
