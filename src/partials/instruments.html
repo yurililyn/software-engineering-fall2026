@@ -1,0 +1,193 @@
+      <section id="instruments" class="content-section section-shell" aria-labelledby="instruments-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span>01</span><span data-i18n="instruments.eyebrow">Playable</span></p>
+            <h2 id="instruments-title" data-i18n="instruments.title">Music instrument simulators</h2>
+          </div>
+          <p class="section-intro" data-i18n="instruments.intro">Guitar, piano, and drums, sampled and mixed in your browser. Choose an instrument and play with keys or touch.</p>
+        </div>
+
+        <div class="instrument-lab">
+          <div class="instrument-tabs" role="tablist" aria-label="Choose an instrument" data-i18n-aria-label="a11y.instrumentTabs">
+            <button type="button" id="instrument-tab-guitar" class="instrument-tab is-active" role="tab" aria-selected="true" aria-controls="panel-guitar" tabindex="0" data-instrument="guitar">
+              <span class="instrument-tab-index">01</span><span><span class="instrument-tab-name" data-i18n="instruments.guitar">Guitar</span><small data-i18n="instruments.guitarTag">Six strings</small></span>
+            </button>
+            <button type="button" id="instrument-tab-piano" class="instrument-tab" role="tab" aria-selected="false" aria-controls="panel-piano" tabindex="-1" data-instrument="piano">
+              <span class="instrument-tab-index">02</span><span><span class="instrument-tab-name" data-i18n="instruments.piano">Piano</span><small data-i18n="instruments.pianoTag">Two rows</small></span>
+            </button>
+            <button type="button" id="instrument-tab-drums" class="instrument-tab" role="tab" aria-selected="false" aria-controls="panel-drums" tabindex="-1" data-instrument="drums">
+              <span class="instrument-tab-index">03</span><span><span class="instrument-tab-name" data-i18n="instruments.drums">Drums</span><small data-i18n="instruments.drumsTag">Twelve pads</small></span>
+            </button>
+          </div>
+
+          <div id="panel-guitar" class="instrument-panel" role="tabpanel" aria-labelledby="instrument-tab-guitar">
+            <div class="panel guitar-sim" aria-label="Guitar simulator" data-i18n-aria-label="a11y.guitarSim">
+          <div class="guitar-head">
+            <div class="guitar-status-wrap">
+              <span class="panel-tag">GTR / 01</span>
+              <p id="guitar-status" class="guitar-status" role="status" aria-live="polite" data-i18n="guitar.ready">Ready to play</p>
+            </div>
+            <div class="guitar-head-actions">
+              <div class="preset-switch" role="group" aria-label="Guitar preset" data-i18n-aria-label="a11y.guitarPreset">
+                <button type="button" class="preset-button is-active" data-guitar-preset="acoustic" aria-pressed="true" data-i18n="guitar.presetAcoustic">Acoustic</button>
+                <button type="button" class="preset-button" data-guitar-preset="electric" aria-pressed="false" data-i18n="guitar.presetElectric">Electric</button>
+              </div>
+              <button type="button" class="strum-all" data-strum-all data-i18n="guitar.strumAll">Strum all</button>
+            </div>
+          </div>
+
+          <div class="guitar-controls">
+            <div class="guitar-group">
+              <div class="guitar-group-head">
+                <h3 data-i18n="guitar.stringsLabel">Strings</h3>
+                <span data-i18n="guitar.stringsHint">Tap a string, or hold the left mouse button and sweep across strings.</span>
+              </div>
+              <div id="guitar-strings" class="guitar-strings" role="group" aria-label="Six guitar strings" data-i18n-aria-label="a11y.guitarStrings">
+                <button type="button" class="guitar-string" data-key="]" data-string-index="5" aria-label="Play string G4 · ]">
+                  <kbd>]</kbd><span class="guitar-string-line" aria-hidden="true"></span><span class="guitar-string-note">G4</span>
+                </button>
+                <button type="button" class="guitar-string" data-key="[" data-string-index="4" aria-label="Play string B3 · [">
+                  <kbd>[</kbd><span class="guitar-string-line" aria-hidden="true"></span><span class="guitar-string-note">B3</span>
+                </button>
+                <button type="button" class="guitar-string" data-key="p" data-string-index="3" aria-label="Play string G3 · p">
+                  <kbd>p</kbd><span class="guitar-string-line" aria-hidden="true"></span><span class="guitar-string-note">G3</span>
+                </button>
+                <button type="button" class="guitar-string" data-key="l" data-string-index="2" aria-label="Play string D3 · l">
+                  <kbd>l</kbd><span class="guitar-string-line" aria-hidden="true"></span><span class="guitar-string-note">D3</span>
+                </button>
+                <button type="button" class="guitar-string" data-key="." data-string-index="1" aria-label="Play string B2 · .">
+                  <kbd>.</kbd><span class="guitar-string-line" aria-hidden="true"></span><span class="guitar-string-note">B2</span>
+                </button>
+                <button type="button" class="guitar-string" data-key="/" data-string-index="0" aria-label="Play string G2 · /">
+                  <kbd>/</kbd><span class="guitar-string-line" aria-hidden="true"></span><span class="guitar-string-note">G2</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="guitar-group">
+              <div class="guitar-group-head">
+                <h3 data-i18n="guitar.chordsLabel">Chords</h3>
+                <span data-i18n="guitar.chordsHint">Tap a chord or press its key to change the chord.</span>
+              </div>
+              <div class="guitar-chords" data-chord-bank="acoustic" role="group" aria-label="Twenty-four chords" data-i18n-aria-label="a11y.guitarChords">
+                <button type="button" class="chord-button" data-chord="E" data-key="q" data-frets="0,2,2,1,0,0" aria-label="Select chord E · q" aria-pressed="false"><kbd>q</kbd><strong>E</strong><span class="chord-shape" aria-hidden="true">022100</span></button>
+                <button type="button" class="chord-button" data-chord="F" data-key="w" data-frets="1,3,3,2,1,1" aria-label="Select chord F · w" aria-pressed="false"><kbd>w</kbd><strong>F</strong><span class="chord-shape" aria-hidden="true">133211</span></button>
+                <button type="button" class="chord-button" data-chord="F#" data-key="e" data-frets="2,4,4,3,2,2" aria-label="Select chord F# · e" aria-pressed="false"><kbd>e</kbd><strong>F#</strong><span class="chord-shape" aria-hidden="true">244322</span></button>
+                <button type="button" class="chord-button is-active" data-chord="G" data-key="r" data-frets="3,2,0,0,0,3" aria-label="Select chord G · r" aria-pressed="true"><kbd>r</kbd><strong>G</strong><span class="chord-shape" aria-hidden="true">320003</span></button>
+                <button type="button" class="chord-button" data-chord="Em" data-key="t" data-frets="0,2,2,0,0,0" aria-label="Select chord Em · t" aria-pressed="false"><kbd>t</kbd><strong>Em</strong><span class="chord-shape" aria-hidden="true">022000</span></button>
+                <button type="button" class="chord-button" data-chord="Fm" data-key="y" data-frets="1,3,3,1,1,1" aria-label="Select chord Fm · y" aria-pressed="false"><kbd>y</kbd><strong>Fm</strong><span class="chord-shape" aria-hidden="true">133111</span></button>
+                <button type="button" class="chord-button" data-chord="F#m" data-key="u" data-frets="2,4,4,2,2,2" aria-label="Select chord F#m · u" aria-pressed="false"><kbd>u</kbd><strong>F#m</strong><span class="chord-shape" aria-hidden="true">244222</span></button>
+                <button type="button" class="chord-button" data-chord="Gm" data-key="i" data-frets="3,5,5,3,3,3" aria-label="Select chord Gm · i" aria-pressed="false"><kbd>i</kbd><strong>Gm</strong><span class="chord-shape" aria-hidden="true">355333</span></button>
+                <button type="button" class="chord-button" data-chord="G#" data-key="a" data-frets="4,6,6,5,4,4" aria-label="Select chord G# · a" aria-pressed="false"><kbd>a</kbd><strong>G#</strong><span class="chord-shape" aria-hidden="true">466544</span></button>
+                <button type="button" class="chord-button" data-chord="A" data-key="s" data-frets="x,0,2,2,2,0" aria-label="Select chord A · s" aria-pressed="false"><kbd>s</kbd><strong>A</strong><span class="chord-shape" aria-hidden="true">x02220</span></button>
+                <button type="button" class="chord-button" data-chord="A#" data-key="d" data-frets="x,1,3,3,3,1" aria-label="Select chord A# · d" aria-pressed="false"><kbd>d</kbd><strong>A#</strong><span class="chord-shape" aria-hidden="true">x13331</span></button>
+                <button type="button" class="chord-button" data-chord="B" data-key="f" data-frets="x,2,4,4,4,2" aria-label="Select chord B · f" aria-pressed="false"><kbd>f</kbd><strong>B</strong><span class="chord-shape" aria-hidden="true">x24442</span></button>
+                <button type="button" class="chord-button" data-chord="G#m" data-key="g" data-frets="4,6,6,4,4,4" aria-label="Select chord G#m · g" aria-pressed="false"><kbd>g</kbd><strong>G#m</strong><span class="chord-shape" aria-hidden="true">466444</span></button>
+                <button type="button" class="chord-button" data-chord="Am" data-key="h" data-frets="x,0,2,2,1,0" aria-label="Select chord Am · h" aria-pressed="false"><kbd>h</kbd><strong>Am</strong><span class="chord-shape" aria-hidden="true">x02210</span></button>
+                <button type="button" class="chord-button" data-chord="A#m" data-key="j" data-frets="x,1,3,3,2,1" aria-label="Select chord A#m · j" aria-pressed="false"><kbd>j</kbd><strong>A#m</strong><span class="chord-shape" aria-hidden="true">x13321</span></button>
+                <button type="button" class="chord-button" data-chord="Bm" data-key="k" data-frets="x,2,4,4,3,2" aria-label="Select chord Bm · k" aria-pressed="false"><kbd>k</kbd><strong>Bm</strong><span class="chord-shape" aria-hidden="true">x24432</span></button>
+                <button type="button" class="chord-button" data-chord="C" data-key="z" data-frets="x,3,2,0,1,0" aria-label="Select chord C · z" aria-pressed="false"><kbd>z</kbd><strong>C</strong><span class="chord-shape" aria-hidden="true">x32010</span></button>
+                <button type="button" class="chord-button" data-chord="C#" data-key="x" data-frets="x,4,6,6,6,4" aria-label="Select chord C# · x" aria-pressed="false"><kbd>x</kbd><strong>C#</strong><span class="chord-shape" aria-hidden="true">x46664</span></button>
+                <button type="button" class="chord-button" data-chord="D" data-key="c" data-frets="x,x,0,2,3,2" aria-label="Select chord D · c" aria-pressed="false"><kbd>c</kbd><strong>D</strong><span class="chord-shape" aria-hidden="true">xx0232</span></button>
+                <button type="button" class="chord-button" data-chord="D#" data-key="v" data-frets="x,6,8,8,8,6" aria-label="Select chord D# · v" aria-pressed="false"><kbd>v</kbd><strong>D#</strong><span class="chord-shape" aria-hidden="true">x68886</span></button>
+                <button type="button" class="chord-button" data-chord="Cm" data-key="b" data-frets="x,3,5,5,4,3" aria-label="Select chord Cm · b" aria-pressed="false"><kbd>b</kbd><strong>Cm</strong><span class="chord-shape" aria-hidden="true">x35543</span></button>
+                <button type="button" class="chord-button" data-chord="C#m" data-key="n" data-frets="x,4,6,6,5,4" aria-label="Select chord C#m · n" aria-pressed="false"><kbd>n</kbd><strong>C#m</strong><span class="chord-shape" aria-hidden="true">x46654</span></button>
+                <button type="button" class="chord-button" data-chord="Dm" data-key="m" data-frets="x,x,0,2,3,1" aria-label="Select chord Dm · m" aria-pressed="false"><kbd>m</kbd><strong>Dm</strong><span class="chord-shape" aria-hidden="true">xx0231</span></button>
+                <button type="button" class="chord-button" data-chord="D#m" data-key="," data-frets="x,6,8,8,7,6" aria-label="Select chord D#m · ," aria-pressed="false"><kbd>,</kbd><strong>D#m</strong><span class="chord-shape" aria-hidden="true">x68876</span></button>
+              </div>
+              <div class="guitar-chords" data-chord-bank="electric" role="group" aria-label="Twenty-four power chords" data-i18n-aria-label="a11y.guitarPowerChords" hidden>
+                <button type="button" class="chord-button is-active" data-chord="E5" data-key="q" data-frets="0,2,2,x,x,x" aria-label="Select chord E5 · q" aria-pressed="true"><kbd>q</kbd><strong>E5</strong><span class="chord-shape" aria-hidden="true">022xxx</span></button>
+                <button type="button" class="chord-button" data-chord="F5" data-key="w" data-frets="1,3,3,x,x,x" aria-label="Select chord F5 · w" aria-pressed="false"><kbd>w</kbd><strong>F5</strong><span class="chord-shape" aria-hidden="true">133xxx</span></button>
+                <button type="button" class="chord-button" data-chord="F#5" data-key="e" data-frets="2,4,4,x,x,x" aria-label="Select chord F#5 · e" aria-pressed="false"><kbd>e</kbd><strong>F#5</strong><span class="chord-shape" aria-hidden="true">244xxx</span></button>
+                <button type="button" class="chord-button" data-chord="G5" data-key="r" data-frets="3,5,5,x,x,x" aria-label="Select chord G5 · r" aria-pressed="false"><kbd>r</kbd><strong>G5</strong><span class="chord-shape" aria-hidden="true">355xxx</span></button>
+                <button type="button" class="chord-button" data-chord="E5↑" data-key="t" data-frets="12,14,14,x,x,x" aria-label="Select chord E5↑ · t" aria-pressed="false"><kbd>t</kbd><strong>E5↑</strong><span class="chord-shape" aria-hidden="true">12 14 14 x x x</span></button>
+                <button type="button" class="chord-button" data-chord="F5↑" data-key="y" data-frets="13,15,15,x,x,x" aria-label="Select chord F5↑ · y" aria-pressed="false"><kbd>y</kbd><strong>F5↑</strong><span class="chord-shape" aria-hidden="true">13 15 15 x x x</span></button>
+                <button type="button" class="chord-button" data-chord="F#5↑" data-key="u" data-frets="14,16,16,x,x,x" aria-label="Select chord F#5↑ · u" aria-pressed="false"><kbd>u</kbd><strong>F#5↑</strong><span class="chord-shape" aria-hidden="true">14 16 16 x x x</span></button>
+                <button type="button" class="chord-button" data-chord="G5↑" data-key="i" data-frets="15,17,17,x,x,x" aria-label="Select chord G5↑ · i" aria-pressed="false"><kbd>i</kbd><strong>G5↑</strong><span class="chord-shape" aria-hidden="true">15 17 17 x x x</span></button>
+                <button type="button" class="chord-button" data-chord="G#5" data-key="a" data-frets="4,6,6,x,x,x" aria-label="Select chord G#5 · a" aria-pressed="false"><kbd>a</kbd><strong>G#5</strong><span class="chord-shape" aria-hidden="true">466xxx</span></button>
+                <button type="button" class="chord-button" data-chord="A5" data-key="s" data-frets="x,0,2,2,x,x" aria-label="Select chord A5 · s" aria-pressed="false"><kbd>s</kbd><strong>A5</strong><span class="chord-shape" aria-hidden="true">x022xx</span></button>
+                <button type="button" class="chord-button" data-chord="A#5" data-key="d" data-frets="x,1,3,3,x,x" aria-label="Select chord A#5 · d" aria-pressed="false"><kbd>d</kbd><strong>A#5</strong><span class="chord-shape" aria-hidden="true">x133xx</span></button>
+                <button type="button" class="chord-button" data-chord="B5" data-key="f" data-frets="x,2,4,4,x,x" aria-label="Select chord B5 · f" aria-pressed="false"><kbd>f</kbd><strong>B5</strong><span class="chord-shape" aria-hidden="true">x244xx</span></button>
+                <button type="button" class="chord-button" data-chord="G#5↑" data-key="g" data-frets="16,18,18,x,x,x" aria-label="Select chord G#5↑ · g" aria-pressed="false"><kbd>g</kbd><strong>G#5↑</strong><span class="chord-shape" aria-hidden="true">16 18 18 x x x</span></button>
+                <button type="button" class="chord-button" data-chord="A5↑" data-key="h" data-frets="x,12,14,14,x,x" aria-label="Select chord A5↑ · h" aria-pressed="false"><kbd>h</kbd><strong>A5↑</strong><span class="chord-shape" aria-hidden="true">x 12 14 14 x x</span></button>
+                <button type="button" class="chord-button" data-chord="A#5↑" data-key="j" data-frets="x,13,15,15,x,x" aria-label="Select chord A#5↑ · j" aria-pressed="false"><kbd>j</kbd><strong>A#5↑</strong><span class="chord-shape" aria-hidden="true">x 13 15 15 x x</span></button>
+                <button type="button" class="chord-button" data-chord="B5↑" data-key="k" data-frets="x,14,16,16,x,x" aria-label="Select chord B5↑ · k" aria-pressed="false"><kbd>k</kbd><strong>B5↑</strong><span class="chord-shape" aria-hidden="true">x 14 16 16 x x</span></button>
+                <button type="button" class="chord-button" data-chord="C5" data-key="z" data-frets="x,3,5,5,x,x" aria-label="Select chord C5 · z" aria-pressed="false"><kbd>z</kbd><strong>C5</strong><span class="chord-shape" aria-hidden="true">x355xx</span></button>
+                <button type="button" class="chord-button" data-chord="C#5" data-key="x" data-frets="x,4,6,6,x,x" aria-label="Select chord C#5 · x" aria-pressed="false"><kbd>x</kbd><strong>C#5</strong><span class="chord-shape" aria-hidden="true">x466xx</span></button>
+                <button type="button" class="chord-button" data-chord="D5" data-key="c" data-frets="x,5,7,7,x,x" aria-label="Select chord D5 · c" aria-pressed="false"><kbd>c</kbd><strong>D5</strong><span class="chord-shape" aria-hidden="true">x577xx</span></button>
+                <button type="button" class="chord-button" data-chord="D#5" data-key="v" data-frets="x,6,8,8,x,x" aria-label="Select chord D#5 · v" aria-pressed="false"><kbd>v</kbd><strong>D#5</strong><span class="chord-shape" aria-hidden="true">x688xx</span></button>
+                <button type="button" class="chord-button" data-chord="C5↑" data-key="b" data-frets="x,15,17,17,x,x" aria-label="Select chord C5↑ · b" aria-pressed="false"><kbd>b</kbd><strong>C5↑</strong><span class="chord-shape" aria-hidden="true">x 15 17 17 x x</span></button>
+                <button type="button" class="chord-button" data-chord="C#5↑" data-key="n" data-frets="x,16,18,18,x,x" aria-label="Select chord C#5↑ · n" aria-pressed="false"><kbd>n</kbd><strong>C#5↑</strong><span class="chord-shape" aria-hidden="true">x 16 18 18 x x</span></button>
+                <button type="button" class="chord-button" data-chord="D5↑" data-key="m" data-frets="x,17,19,19,x,x" aria-label="Select chord D5↑ · m" aria-pressed="false"><kbd>m</kbd><strong>D5↑</strong><span class="chord-shape" aria-hidden="true">x 17 19 19 x x</span></button>
+                <button type="button" class="chord-button" data-chord="D#5↑" data-key="," data-frets="x,18,20,20,x,x" aria-label="Select chord D#5↑ · ," aria-pressed="false"><kbd>,</kbd><strong>D#5↑</strong><span class="chord-shape" aria-hidden="true">x 18 20 20 x x</span></button>
+              </div>
+            </div>
+          </div>
+
+            <p class="guitar-keys" id="guitar-keys-hint">Strings (6→1): / . l p [ ] · Chords: q w e r t y u i a s d f g h j k z x c v b n m , · ;: all strings</p>
+            </div>
+          </div>
+
+          <div id="panel-piano" class="instrument-panel" role="tabpanel" aria-labelledby="instrument-tab-piano" hidden>
+            <div class="panel piano-sim" aria-label="Piano simulator" data-i18n-aria-label="a11y.pianoSim">
+              <div class="instrument-head">
+                <div class="instrument-status-wrap">
+                  <span class="panel-tag">PNO / 02</span>
+                  <p id="piano-status" class="instrument-status" role="status" aria-live="polite" data-i18n="piano.ready">Ready to play</p>
+                </div>
+                <div class="octave-control" role="group" aria-label="Octave" data-i18n-aria-label="a11y.pianoOctave">
+                  <button type="button" class="octave-button" data-piano-octave="-1" aria-label="Lower octave" data-i18n-aria-label="a11y.pianoDown">−</button>
+                  <span id="piano-range">C3 – E5</span>
+                  <button type="button" class="octave-button" data-piano-octave="1" aria-label="Higher octave" data-i18n-aria-label="a11y.pianoUp">+</button>
+                </div>
+              </div>
+              <p class="instrument-hint" data-i18n="piano.hint">Tap keys or use the keyboard. Hold a key to sustain the note.</p>
+              <p class="instrument-fallback" data-instrument-fallback data-i18n="piano.fallback">The piano keyboard appears here when JavaScript is enabled.</p>
+              <div class="piano-scroll">
+                <div id="piano-keys-upper" class="piano-keybed" role="group" aria-label="Upper piano keys" data-i18n-aria-label="a11y.pianoKeysUpper"></div>
+              </div>
+              <div class="piano-scroll">
+                <div id="piano-keys-lower" class="piano-keybed" role="group" aria-label="Lower piano keys" data-i18n-aria-label="a11y.pianoKeysLower"></div>
+              </div>
+              <p class="piano-scroll-hint" data-i18n="piano.swipeHint">Swipe either key row sideways to reach the full range.</p>
+              <p class="instrument-keys" data-i18n="piano.keysHint">Keyboard: upper Q W E R T Y U I O P · 2 3 5 6 7 9 0 · lower Z X C V B N M , . / · S D G H J L ;</p>
+            </div>
+          </div>
+
+          <div id="panel-drums" class="instrument-panel" role="tabpanel" aria-labelledby="instrument-tab-drums" hidden>
+            <div class="panel drums-sim" aria-label="Drum kit simulator" data-i18n-aria-label="a11y.drumsSim">
+              <div class="instrument-head">
+                <div class="instrument-status-wrap">
+                  <span class="panel-tag">DRM / 03</span>
+                  <p id="drums-status" class="instrument-status" role="status" aria-live="polite" data-i18n="drums.ready">Ready to play</p>
+                </div>
+                <div class="drum-head-right">
+                  <div class="preset-switch" role="group" aria-label="Drum kit preset" data-i18n-aria-label="a11y.drumPreset">
+                    <button type="button" class="preset-button is-active" data-drum-preset="studio" aria-pressed="true" data-i18n="drums.presetStudio">Studio</button>
+                    <button type="button" class="preset-button" data-drum-preset="punch" aria-pressed="false" data-i18n="drums.presetPunch">Punch</button>
+                    <button type="button" class="preset-button" data-drum-preset="lofi" aria-pressed="false" data-i18n="drums.presetLofi">Lo-fi</button>
+                  </div>
+                  <span class="instrument-head-note" data-i18n="drums.kitLabel">Twelve-pad kit</span>
+                </div>
+              </div>
+              <p class="instrument-hint" data-i18n="drums.hint">Tap a pad or press its key. Every hit plays a sampled drum voice.</p>
+              <div id="drum-pads" class="drum-pads" role="group" aria-label="Drum pads" data-i18n-aria-label="a11y.drumPads">
+                <button type="button" class="drum-pad" data-drum="kick" data-key="z" aria-label="Kick · z"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.kick">Kick</strong><kbd>z</kbd></button>
+                <button type="button" class="drum-pad" data-drum="kick-2" data-key="c" aria-label="Kick 2 · c"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.kick2">Kick 2</strong><kbd>c</kbd></button>
+                <button type="button" class="drum-pad" data-drum="snare" data-key="o" aria-label="Snare · o"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.snare">Snare</strong><kbd>o</kbd></button>
+                <button type="button" class="drum-pad" data-drum="closed-hat" data-key="j" aria-label="Closed hat · j"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.closedHat">Closed hat</strong><kbd>j</kbd></button>
+                <button type="button" class="drum-pad" data-drum="open-hat" data-key="k" aria-label="Open hat · k"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.openHat">Open hat</strong><kbd>k</kbd></button>
+                <button type="button" class="drum-pad" data-drum="low-tom" data-key="a" aria-label="Low tom · a"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.lowTom">Low tom</strong><kbd>a</kbd></button>
+                <button type="button" class="drum-pad" data-drum="medium-tom" data-key="s" aria-label="Medium tom · s"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.mediumTom">Medium tom</strong><kbd>s</kbd></button>
+                <button type="button" class="drum-pad" data-drum="high-tom" data-key="d" aria-label="High tom · d"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.highTom">High tom</strong><kbd>d</kbd></button>
+                <button type="button" class="drum-pad" data-drum="crash-1" data-key="p" aria-label="Crash 1 · p"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.crash1">Crash 1</strong><kbd>p</kbd></button>
+                <button type="button" class="drum-pad" data-drum="crash-2" data-key="[" aria-label="Crash 2 · ["><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.crash2">Crash 2</strong><kbd>[</kbd></button>
+                <button type="button" class="drum-pad" data-drum="ride" data-key="i" aria-label="Ride · i"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.ride">Ride</strong><kbd>i</kbd></button>
+                <button type="button" class="drum-pad" data-drum="sticks" data-key="x" aria-label="Sticks · x"><span class="drum-led" aria-hidden="true"></span><strong data-i18n="drums.sticks">Sticks</strong><kbd>x</kbd></button>
+              </div>
+              <p class="instrument-keys" data-i18n="drums.keysHint">Keyboard: Z C X O J K A S D P [ I</p>
+            </div>
+          </div>
+        </div>
+      </section>
+

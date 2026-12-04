@@ -1,550 +1,10 @@
-import { initializeArcade } from "./arcade.js?v=20261204-pixel-01";
+import { initializeArcade } from "./arcade.js";
+import { pageTranslations } from "./page-copy.js";
+import { translations } from "./translations.js";
 
-const translations = {
-  en: {
-    "document.title": "Khan Maksim — Game & Instrument Lab",
-    "meta.description": "The personal lab of Khan Maksim: beginner game developer, IT student, and music instrument tinkerer.",
-    "a11y.skip": "Skip to content",
-    "a11y.navigation": "Main navigation",
-    "a11y.language": "Language",
-    "a11y.accent": "Accent color",
-    "a11y.effects": "Toggle visual effects",
-    "a11y.accentLime": "Lime accent",
-    "a11y.accentViolet": "Violet accent",
-    "a11y.accentCyan": "Cyan accent",
-    "a11y.console": "Personal console",
-    "a11y.gameFilters": "Filter favorite games",
-    "a11y.guitarSim": "Guitar simulator",
-    "a11y.guitarStrings": "Six guitar strings",
-    "a11y.guitarChords": "Twenty-four chords",
-    "a11y.guitarPowerChords": "Twenty-four power chords",
-    "a11y.guitarPreset": "Guitar preset",
-    "a11y.instrumentTabs": "Choose an instrument",
-    "a11y.pianoSim": "Piano simulator",
-    "a11y.pianoOctave": "Piano octave",
-    "a11y.pianoDown": "Lower octave",
-    "a11y.pianoUp": "Higher octave",
-    "a11y.pianoKeysUpper": "Upper piano keys",
-    "a11y.pianoKeysLower": "Lower piano keys",
-    "a11y.drumsSim": "Drum kit simulator",
-    "a11y.drumPads": "Drum pads",
-    "a11y.drumPreset": "Drum kit preset",
-    "a11y.arcadePicker": "Choose a playable game",
-    "a11y.arcadeTouch": "Touch controls",
-    "a11y.up": "Up",
-    "a11y.left": "Left",
-    "a11y.down": "Down",
-    "a11y.right": "Right",
-    "a11y.closeDialog": "Close game details",
-    "nav.about": "About",
-    "nav.instruments": "Instruments",
-    "nav.games": "Games",
-    "nav.github": "GitHub",
-    "nav.music": "Music",
-    "status.online": "Online",
-    "about.eyebrow": "Player one / profile",
-    "about.role": "Beginner game developer · IT student",
-    "about.bio": "I am learning to build small browser games and interactive experiments, one project at a time.",
-    "hero.explore": "Jump into the arcade",
-    "hero.github": "GitHub",
-    "hero.focus": "Focus",
-    "hero.focusValue": "IT & game development",
-    "hero.year": "Year",
-    "hero.instruments": "Instruments",
-    "hero.games": "Games",
-    "hero.localTime": "Local time",
-    "hero.mode": "Mode",
-    "hero.modeValue": "Game dev",
-    "instruments.eyebrow": "Playable",
-    "instruments.title": "Music instrument simulators",
-    "instruments.intro": "Guitar, piano, and drums, sampled and mixed in your browser. Choose an instrument and play with keys or touch.",
-    "instruments.guitar": "Guitar",
-    "instruments.guitarTag": "Six strings",
-    "instruments.piano": "Piano",
-    "instruments.pianoTag": "Two rows",
-    "instruments.drums": "Drums",
-    "instruments.drumsTag": "Twelve pads",
-    "guitar.ready": "Ready to play",
-    "guitar.presetAcoustic": "Acoustic",
-    "guitar.presetElectric": "Electric",
-    "guitar.mutedString": "Muted in this chord",
-    "guitar.strumAll": "Strum all",
-    "guitar.stringsLabel": "Strings",
-    "guitar.stringsHint": "Tap a string, or hold the left mouse button and sweep across strings.",
-    "guitar.chordsLabel": "Chords",
-    "guitar.chordsHint": "Tap a chord or press its key to change the chord.",
-    "guitar.keysHintAcoustic": "Strings (6→1): / . l p [ ] · Chords: q w e r t y u i a s d f g h j k z x c v b n m , · ;: all strings",
-    "guitar.keysHintElectric": "Strings (6→1): / . l p [ ] · Chords: q w e r t y u i a s d f g h j k z x c v b n m , · ;: all strings",
-    "guitar.playString": "Play string",
-    "guitar.selectChord": "Select chord",
-    "guitar.audioError": "Audio could not start",
-    "piano.ready": "Ready to play",
-    "piano.hint": "Tap keys or use the keyboard. Hold a key to sustain the note.",
-    "piano.fallback": "The piano keyboard appears here when JavaScript is enabled.",
-    "piano.keysHint": "Keyboard: upper Q W E R T Y U I O P · 2 3 5 6 7 9 0 · lower Z X C V B N M , . / · S D G H J L ;",
-    "piano.swipeHint": "Swipe either key row sideways to reach the full range.",
-    "piano.playNote": "Play note",
-    "piano.audioError": "Audio could not start",
-    "drums.ready": "Ready to play",
-    "drums.presetStudio": "Studio",
-    "drums.presetPunch": "Punch",
-    "drums.presetLofi": "Lo-fi",
-    "drums.kitLabel": "Twelve-pad kit",
-    "drums.hint": "Tap a pad or press its key. Every hit plays a sampled drum voice.",
-    "drums.keysHint": "Keyboard: Z C X O J K A S D P [ I",
-    "drums.kick": "Kick",
-    "drums.kick2": "Kick 2",
-    "drums.snare": "Snare",
-    "drums.closedHat": "Closed hat",
-    "drums.openHat": "Open hat",
-    "drums.lowTom": "Low tom",
-    "drums.mediumTom": "Medium tom",
-    "drums.highTom": "High tom",
-    "drums.crash1": "Crash 1",
-    "drums.crash2": "Crash 2",
-    "drums.ride": "Ride",
-    "drums.sticks": "Sticks",
-    "drums.hit": "Hit",
-    "drums.audioError": "Audio could not start",
-    "arcade.dino.title": "Dino Run",
-    "arcade.dino.tag": "Endless runner",
-    "arcade.dino.help": "Jump the obstacles and keep running.",
-    "arcade.dino.keys": "Space / ↑ / W to jump",
-    "arcade.snake.title": "Snake",
-    "arcade.snake.tag": "Grid classic",
-    "arcade.snake.help": "Guide the snake to food and avoid walls and your tail.",
-    "arcade.snake.keys": "Arrow keys / WASD to steer",
-    "arcade.racer.title": "Racer",
-    "arcade.racer.tag": "Lane dodger",
-    "arcade.racer.help": "Steer between lanes and avoid oncoming traffic.",
-    "arcade.racer.keys": "← / → or A / D to steer",
-    "arcade.score": "Score",
-    "arcade.best": "Best",
-    "arcade.start": "Start",
-    "arcade.pause": "Pause",
-    "arcade.resume": "Resume",
-    "arcade.restart": "Restart",
-    "arcade.jump": "Jump",
-    "arcade.playAgain": "Play again",
-    "arcade.paused": "Paused.",
-    "arcade.ready": "Press Start to play.",
-    "arcade.running": "Playing.",
-    "arcade.gameOver": "Game over. Score: {score}.",
-    "arcade.newBest": "New best score: {score}!",
-    "arcade.canvas": "{game} game canvas",
-    "arcade.pausedTitle": "Paused",
-    "arcade.gameOverTitle": "Game over",
-    "arcade.readyTitle": "Ready",
-    "games.eyebrow": "Playable & favorites",
-    "games.sectionTitle": "Games",
-    "games.sectionIntro": "Play three original browser mini-games, then browse the titles I enjoy.",
-    "games.favoritesEyebrow": "Favorites",
-    "games.title": "Games I play",
-    "games.intro": "A few titles I enjoy, across different kinds of worlds.",
-    "games.searchLabel": "Search favorite games",
-    "games.searchPlaceholder": "Find a favorite",
-    "games.empty": "No favorites match that search.",
-    "games.count": "{count} favorites",
-    "games.countOne": "1 favorite",
-    "games.hint": "Select a card for details.",
-    "games.open": "Open",
-    "games.dialogEyebrow": "Favorite game",
-    "games.dialogNote": "One of the titles in my personal favorites list.",
-    "games.prev": "Previous",
-    "games.next": "Next",
-    "games.random": "Surprise me",
-    "filters.all": "All favorites",
-    "filters.actionRpg": "Action RPG",
-    "filters.shooter": "Shooter",
-    "filters.sandbox": "Sandbox",
-    "genres.actionRpg": "Action RPG",
-    "genres.shooter": "Tactical shooter",
-    "genres.sandbox": "Sandbox",
-    "github.eyebrow": "Source control",
-    "github.title": "On GitHub",
-    "github.intro": "Public code and experiments live on GitHub.",
-    "github.copy": "Copy link",
-    "github.copied": "Copied",
-    "github.copyError": "Copy failed",
-    "github.note": "Browse public repositories below, or open the profile directly.",
-    "github.load": "Load public repositories",
-    "github.loading": "Loading public repositories…",
-    "github.open": "Open profile",
-    "github.error": "Could not load repositories. Open the profile instead.",
-    "github.empty": "No public repositories are available right now.",
-    "github.loaded": "Showing {count} public repositories.",
-    "github.loadedOne": "Showing 1 public repository.",
-    "github.noDescription": "No description provided.",
-    "music.eyebrow": "On repeat",
-    "music.title": "Favorite music",
-    "footer.note": "A small corner of the internet, made for me.",
-    "footer.top": "Back to top ↑",
-    "footer.localTime": "Local time",
-    "data.error": "Could not load the content file. Showing the built-in list.",
-  },
-  ru: {
-    "document.title": "Хан Максим — игровая и музыкальная лаборатория",
-    "meta.description": "Личная лаборатория Хана Максима: начинающий гейм-разработчик, студент IT и любитель музыкальных инструментов.",
-    "a11y.skip": "Перейти к содержимому",
-    "a11y.navigation": "Основная навигация",
-    "a11y.language": "Язык",
-    "a11y.accent": "Акцентный цвет",
-    "a11y.effects": "Переключить визуальные эффекты",
-    "a11y.accentLime": "Лаймовый акцент",
-    "a11y.accentViolet": "Фиолетовый акцент",
-    "a11y.accentCyan": "Бирюзовый акцент",
-    "a11y.console": "Личная консоль",
-    "a11y.gameFilters": "Фильтры любимых игр",
-    "a11y.guitarSim": "Симулятор гитары",
-    "a11y.guitarStrings": "Шесть гитарных струн",
-    "a11y.guitarChords": "Двадцать четыре аккорда",
-    "a11y.guitarPowerChords": "Двадцать четыре пауэр-аккорда",
-    "a11y.guitarPreset": "Пресет гитары",
-    "a11y.instrumentTabs": "Выбор инструмента",
-    "a11y.pianoSim": "Симулятор фортепиано",
-    "a11y.pianoOctave": "Октава фортепиано",
-    "a11y.pianoDown": "Нижняя октава",
-    "a11y.pianoUp": "Верхняя октава",
-    "a11y.pianoKeysUpper": "Верхние клавиши фортепиано",
-    "a11y.pianoKeysLower": "Нижние клавиши фортепиано",
-    "a11y.drumsSim": "Симулятор ударной установки",
-    "a11y.drumPads": "Барабанные пэды",
-    "a11y.drumPreset": "Пресет установки",
-    "a11y.arcadePicker": "Выбор игры",
-    "a11y.arcadeTouch": "Сенсорное управление",
-    "a11y.up": "Вверх",
-    "a11y.left": "Влево",
-    "a11y.down": "Вниз",
-    "a11y.right": "Вправо",
-    "a11y.closeDialog": "Закрыть описание игры",
-    "nav.about": "Обо мне",
-    "nav.instruments": "Инструменты",
-    "nav.games": "Игры",
-    "nav.github": "GitHub",
-    "nav.music": "Музыка",
-    "status.online": "Онлайн",
-    "about.eyebrow": "Игрок один / профиль",
-    "about.role": "Начинающий гейм-разработчик · студент IT",
-    "about.bio": "Учусь создавать небольшие браузерные игры и интерактивные эксперименты — проект за проектом.",
-    "hero.explore": "Перейти в аркаду",
-    "hero.github": "GitHub",
-    "hero.focus": "Фокус",
-    "hero.focusValue": "IT и гейм-разработка",
-    "hero.year": "Курс",
-    "hero.instruments": "Инструменты",
-    "hero.games": "Игры",
-    "hero.localTime": "Местное время",
-    "hero.mode": "Режим",
-    "hero.modeValue": "Гейм-дев",
-    "instruments.eyebrow": "Можно играть",
-    "instruments.title": "Симуляторы музыкальных инструментов",
-    "instruments.intro": "Гитара, фортепиано и барабаны — сэмплы, сведённые в браузере. Выберите инструмент и играйте с клавиатуры или касанием.",
-    "instruments.guitar": "Гитара",
-    "instruments.guitarTag": "Шесть струн",
-    "instruments.piano": "Фортепиано",
-    "instruments.pianoTag": "Два ряда",
-    "instruments.drums": "Барабаны",
-    "instruments.drumsTag": "Двенадцать пэдов",
-    "guitar.ready": "Готово к игре",
-    "guitar.presetAcoustic": "Акустика",
-    "guitar.presetElectric": "Электрогитара",
-    "guitar.mutedString": "Не играет в этом аккорде",
-    "guitar.strumAll": "Все струны",
-    "guitar.stringsLabel": "Струны",
-    "guitar.stringsHint": "Нажмите на струну или удерживайте левую кнопку мыши и проведите по струнам.",
-    "guitar.chordsLabel": "Аккорды",
-    "guitar.chordsHint": "Нажмите на аккорд или его клавишу, чтобы сменить аккорд.",
-    "guitar.keysHintAcoustic": "Струны (6→1): / . l p [ ] · Аккорды: q w e r t y u i a s d f g h j k z x c v b n m , · ;: все струны",
-    "guitar.keysHintElectric": "Струны (6→1): / . l p [ ] · Аккорды: q w e r t y u i a s d f g h j k z x c v b n m , · ;: все струны",
-    "guitar.playString": "Сыграть струну",
-    "guitar.selectChord": "Выбрать аккорд",
-    "guitar.audioError": "Не удалось запустить звук",
-    "piano.ready": "Готово к игре",
-    "piano.hint": "Нажимайте клавиши или используйте клавиатуру. Удерживайте клавишу, чтобы продлить ноту.",
-    "piano.fallback": "Клавиатура фортепиано появится здесь при включённом JavaScript.",
-    "piano.keysHint": "Клавиатура: верх Q W E R T Y U I O P · 2 3 5 6 7 9 0 · низ Z X C V B N M , . / · S D G H J L ;",
-    "piano.swipeHint": "Проведите по любому ряду клавиш в сторону, чтобы увидеть весь диапазон.",
-    "piano.playNote": "Сыграть ноту",
-    "piano.audioError": "Не удалось запустить звук",
-    "drums.ready": "Готово к игре",
-    "drums.presetStudio": "Студия",
-    "drums.presetPunch": "Панч",
-    "drums.presetLofi": "Лоу-фай",
-    "drums.kitLabel": "Набор из двенадцати пэдов",
-    "drums.hint": "Нажимайте пэды или их клавиши. Каждый удар воспроизводит сэмпл барабана.",
-    "drums.keysHint": "Клавиатура: Z C X O J K A S D P [ I",
-    "drums.kick": "Бочка",
-    "drums.kick2": "Бочка 2",
-    "drums.snare": "Малый барабан",
-    "drums.closedHat": "Закрытый хэт",
-    "drums.openHat": "Открытый хэт",
-    "drums.lowTom": "Низкий том",
-    "drums.mediumTom": "Средний том",
-    "drums.highTom": "Высокий том",
-    "drums.crash1": "Краш 1",
-    "drums.crash2": "Краш 2",
-    "drums.ride": "Райд",
-    "drums.sticks": "Палочки",
-    "drums.hit": "Удар",
-    "drums.audioError": "Не удалось запустить звук",
-    "arcade.dino.title": "Dino Run",
-    "arcade.dino.tag": "Бесконечный бег",
-    "arcade.dino.help": "Перепрыгивайте препятствия и продолжайте бег.",
-    "arcade.dino.keys": "Space / ↑ / W — прыжок",
-    "arcade.snake.title": "Змейка",
-    "arcade.snake.tag": "Классика на сетке",
-    "arcade.snake.help": "Ведите змейку к еде и избегайте стен и хвоста.",
-    "arcade.snake.keys": "Стрелки / WASD — управление",
-    "arcade.racer.title": "Гонка",
-    "arcade.racer.tag": "Объезд полос",
-    "arcade.racer.help": "Перестраивайтесь между полосами и избегайте встречного транспорта.",
-    "arcade.racer.keys": "← / → или A / D — управление",
-    "arcade.score": "Счёт",
-    "arcade.best": "Рекорд",
-    "arcade.start": "Старт",
-    "arcade.pause": "Пауза",
-    "arcade.resume": "Продолжить",
-    "arcade.restart": "Заново",
-    "arcade.jump": "Прыжок",
-    "arcade.playAgain": "Играть снова",
-    "arcade.paused": "Пауза.",
-    "arcade.ready": "Нажмите «Старт», чтобы играть.",
-    "arcade.running": "Игра идёт.",
-    "arcade.gameOver": "Игра окончена. Счёт: {score}.",
-    "arcade.newBest": "Новый рекорд: {score}!",
-    "arcade.canvas": "{game}: игровое поле",
-    "arcade.pausedTitle": "Пауза",
-    "arcade.gameOverTitle": "Игра окончена",
-    "arcade.readyTitle": "Готово",
-    "games.eyebrow": "Играть и любимые",
-    "games.sectionTitle": "Игры",
-    "games.sectionIntro": "Сыграйте в три оригинальные браузерные мини-игры, затем посмотрите игры, которые мне нравятся.",
-    "games.favoritesEyebrow": "Любимые",
-    "games.title": "Игры, в которые играю",
-    "games.intro": "Несколько игр, которые мне нравятся, из разных жанров.",
-    "games.searchLabel": "Поиск любимых игр",
-    "games.searchPlaceholder": "Найти игру",
-    "games.empty": "По этому запросу любимые игры не найдены.",
-    "games.count": "Любимых: {count}",
-    "games.countOne": "Любимая: 1",
-    "games.hint": "Выберите карточку, чтобы открыть детали.",
-    "games.open": "Открыть",
-    "games.dialogEyebrow": "Любимая игра",
-    "games.dialogNote": "Одна из игр в моём списке любимых.",
-    "games.prev": "Назад",
-    "games.next": "Далее",
-    "games.random": "Удиви меня",
-    "filters.all": "Все любимые",
-    "filters.actionRpg": "Экшен-RPG",
-    "filters.shooter": "Шутер",
-    "filters.sandbox": "Песочница",
-    "genres.actionRpg": "Экшен-RPG",
-    "genres.shooter": "Тактический шутер",
-    "genres.sandbox": "Песочница",
-    "github.eyebrow": "Контроль версий",
-    "github.title": "На GitHub",
-    "github.intro": "Публичный код и эксперименты живут на GitHub.",
-    "github.copy": "Копировать ссылку",
-    "github.copied": "Скопировано",
-    "github.copyError": "Не удалось скопировать",
-    "github.note": "Просмотрите публичные репозитории ниже или откройте профиль.",
-    "github.load": "Загрузить публичные репозитории",
-    "github.loading": "Загрузка публичных репозиториев…",
-    "github.open": "Открыть профиль",
-    "github.error": "Не удалось загрузить репозитории. Откройте профиль.",
-    "github.empty": "Сейчас нет доступных публичных репозиториев.",
-    "github.loaded": "Показано публичных репозиториев: {count}.",
-    "github.loadedOne": "Показан 1 публичный репозиторий.",
-    "github.noDescription": "Описание не указано.",
-    "music.eyebrow": "Сейчас слушаю",
-    "music.title": "Любимая музыка",
-    "footer.note": "Мой небольшой уголок в интернете.",
-    "footer.top": "Наверх ↑",
-    "footer.localTime": "Местное время",
-    "data.error": "Не удалось загрузить файл с данными. Показан встроенный список игр.",
-  },
-  kz: {
-    "document.title": "Хан Максим — ойын және музыка зертханасы",
-    "meta.description": "Хан Максимнің жеке зертханасы: бастауыш гейм-әзірлеуші, IT студенті және музыкалық аспаптар әуесқойы.",
-    "a11y.skip": "Негізгі мазмұнға өту",
-    "a11y.navigation": "Негізгі навигация",
-    "a11y.language": "Тіл",
-    "a11y.accent": "Акцент түсі",
-    "a11y.effects": "Визуалды әсерлерді ауыстыру",
-    "a11y.accentLime": "Лайм акценті",
-    "a11y.accentViolet": "Күлгін акцент",
-    "a11y.accentCyan": "Көгілдір акцент",
-    "a11y.console": "Жеке консоль",
-    "a11y.gameFilters": "Сүйікті ойындар сүзгілері",
-    "a11y.guitarSim": "Гитара симуляторы",
-    "a11y.guitarStrings": "Алты гитара ішегі",
-    "a11y.guitarChords": "Жиырма төрт аккорд",
-    "a11y.guitarPowerChords": "Жиырма төрт пауэр-аккорд",
-    "a11y.guitarPreset": "Гитара пресеті",
-    "a11y.instrumentTabs": "Аспапты таңдау",
-    "a11y.pianoSim": "Фортепиано симуляторы",
-    "a11y.pianoOctave": "Фортепиано октавасы",
-    "a11y.pianoDown": "Төмен октава",
-    "a11y.pianoUp": "Жоғары октава",
-    "a11y.pianoKeysUpper": "Фортепианоның жоғарғы пернелері",
-    "a11y.pianoKeysLower": "Фортепианоның төменгі пернелері",
-    "a11y.drumsSim": "Барабан жиынтығының симуляторы",
-    "a11y.drumPads": "Барабан пэдтері",
-    "a11y.drumPreset": "Жиынтық пресеті",
-    "a11y.arcadePicker": "Ойынды таңдау",
-    "a11y.arcadeTouch": "Сенсорлық басқару",
-    "a11y.up": "Жоғары",
-    "a11y.left": "Солға",
-    "a11y.down": "Төмен",
-    "a11y.right": "Оңға",
-    "a11y.closeDialog": "Ойын сипаттамасын жабу",
-    "nav.about": "Өзім туралы",
-    "nav.instruments": "Аспаптар",
-    "nav.games": "Ойындар",
-    "nav.github": "GitHub",
-    "nav.music": "Музыка",
-    "status.online": "Желіде",
-    "about.eyebrow": "Бірінші ойыншы / профиль",
-    "about.role": "Бастауыш гейм-әзірлеуші · IT студенті",
-    "about.bio": "Шағын браузерлік ойындар мен интерактивті эксперименттер жасауды үйреніп келемін — жоба сайын.",
-    "hero.explore": "Аркадаға өту",
-    "hero.github": "GitHub",
-    "hero.focus": "Бағыт",
-    "hero.focusValue": "IT және гейм-әзірлеу",
-    "hero.year": "Курс",
-    "hero.instruments": "Аспаптар",
-    "hero.games": "Ойындар",
-    "hero.localTime": "Жергілікті уақыт",
-    "hero.mode": "Режим",
-    "hero.modeValue": "Гейм-дев",
-    "instruments.eyebrow": "Ойнауға болады",
-    "instruments.title": "Музыкалық аспап симуляторлары",
-    "instruments.intro": "Гитара, фортепиано және барабан — браузерде жиналған сэмплдер. Аспапты таңдап, пернетақтамен немесе түрту арқылы ойнаңыз.",
-    "instruments.guitar": "Гитара",
-    "instruments.guitarTag": "Алты ішек",
-    "instruments.piano": "Фортепиано",
-    "instruments.pianoTag": "Екі қатар",
-    "instruments.drums": "Барабандар",
-    "instruments.drumsTag": "Он екі пэд",
-    "guitar.ready": "Ойнауға дайын",
-    "guitar.presetAcoustic": "Акустика",
-    "guitar.presetElectric": "Электрогитара",
-    "guitar.mutedString": "Бұл аккордта ойналмайды",
-    "guitar.strumAll": "Барлық ішек",
-    "guitar.stringsLabel": "Ішектер",
-    "guitar.stringsHint": "Ішекті басыңыз немесе тінтуірдің сол жақ батырмасын ұстап, ішектердің бойымен жылжытыңыз.",
-    "guitar.chordsLabel": "Аккордтар",
-    "guitar.chordsHint": "Аккордты өзгерту үшін аккордты немесе оның пернесін басыңыз.",
-    "guitar.keysHintAcoustic": "Ішектер (6→1): / . l p [ ] · Аккордтар: q w e r t y u i a s d f g h j k z x c v b n m , · ;: барлық ішек",
-    "guitar.keysHintElectric": "Ішектер (6→1): / . l p [ ] · Аккордтар: q w e r t y u i a s d f g h j k z x c v b n m , · ;: барлық ішек",
-    "guitar.playString": "Ішекті ойнау",
-    "guitar.selectChord": "Аккордты таңдау",
-    "guitar.audioError": "Дыбысты іске қосу мүмкін болмады",
-    "piano.ready": "Ойнауға дайын",
-    "piano.hint": "Пернелерді басыңыз немесе пернетақтаны қолданыңыз. Нотаны ұстап тұру үшін пернені басып тұрыңыз.",
-    "piano.fallback": "Фортепиано пернетақтасы JavaScript қосылғанда осында пайда болады.",
-    "piano.keysHint": "Пернетақта: жоғарғы Q W E R T Y U I O P · 2 3 5 6 7 9 0 · төмен Z X C V B N M , . / · S D G H J L ;",
-    "piano.swipeHint": "Барлық диапазонды көру үшін кез келген перне қатарын шетке қарай сырғытыңыз.",
-    "piano.playNote": "Нотаны ойнау",
-    "piano.audioError": "Дыбысты іске қосу мүмкін болмады",
-    "drums.ready": "Ойнауға дайын",
-    "drums.presetStudio": "Студия",
-    "drums.presetPunch": "Панч",
-    "drums.presetLofi": "Лоу-фай",
-    "drums.kitLabel": "Он екі пэдтен тұратын жиынтық",
-    "drums.hint": "Пэдтерді немесе олардың пернелерін басыңыз. Әр соққы барабан сэмплін ойнатады.",
-    "drums.keysHint": "Пернетақта: Z C X O J K A S D P [ I",
-    "drums.kick": "Бас барабан",
-    "drums.kick2": "Бас барабан 2",
-    "drums.snare": "Кіші барабан",
-    "drums.closedHat": "Жабық хэт",
-    "drums.openHat": "Ашық хэт",
-    "drums.lowTom": "Төмен том",
-    "drums.mediumTom": "Ортаңғы том",
-    "drums.highTom": "Жоғары том",
-    "drums.crash1": "Краш 1",
-    "drums.crash2": "Краш 2",
-    "drums.ride": "Райд",
-    "drums.sticks": "Таяқшалар",
-    "drums.hit": "Соққы",
-    "drums.audioError": "Дыбысты іске қосу мүмкін болмады",
-    "arcade.dino.title": "Dino Run",
-    "arcade.dino.tag": "Шексіз жүгіріс",
-    "arcade.dino.help": "Кедергілерден секіріп өтіп, жүгіруді жалғастырыңыз.",
-    "arcade.dino.keys": "Space / ↑ / W — секіру",
-    "arcade.snake.title": "Жылан",
-    "arcade.snake.tag": "Тордағы классика",
-    "arcade.snake.help": "Жыланды тағамға апарыңыз, қабырғалар мен құйрықтан аулақ болыңыз.",
-    "arcade.snake.keys": "Бағыт пернелері / WASD — басқару",
-    "arcade.racer.title": "Жарыс",
-    "arcade.racer.tag": "Жолақтардан қашу",
-    "arcade.racer.help": "Жолақтар арасында ауысып, қарсы көліктерден аулақ болыңыз.",
-    "arcade.racer.keys": "← / → немесе A / D — басқару",
-    "arcade.score": "Ұпай",
-    "arcade.best": "Рекорд",
-    "arcade.start": "Бастау",
-    "arcade.pause": "Кідірту",
-    "arcade.resume": "Жалғастыру",
-    "arcade.restart": "Қайта",
-    "arcade.jump": "Секіру",
-    "arcade.playAgain": "Қайта ойнау",
-    "arcade.paused": "Кідіртілді.",
-    "arcade.ready": "Ойнау үшін «Бастау» түймесін басыңыз.",
-    "arcade.running": "Ойын жүріп жатыр.",
-    "arcade.gameOver": "Ойын аяқталды. Ұпай: {score}.",
-    "arcade.newBest": "Жаңа рекорд: {score}!",
-    "arcade.canvas": "{game}: ойын алаңы",
-    "arcade.pausedTitle": "Кідіртілді",
-    "arcade.gameOverTitle": "Ойын аяқталды",
-    "arcade.readyTitle": "Дайын",
-    "games.eyebrow": "Ойнау және сүйіктілер",
-    "games.sectionTitle": "Ойындар",
-    "games.sectionIntro": "Үш түпнұсқа браузерлік мини-ойынды ойнап, содан кейін өзіме ұнайтын ойындарды қараңыз.",
-    "games.favoritesEyebrow": "Сүйіктілер",
-    "games.title": "Мен ойнайтын ойындар",
-    "games.intro": "Әртүрлі әлемдерден маған ұнайтын бірнеше ойын.",
-    "games.searchLabel": "Сүйікті ойындардан іздеу",
-    "games.searchPlaceholder": "Ойын табу",
-    "games.empty": "Бұл сұрау бойынша сүйікті ойындар табылмады.",
-    "games.count": "Сүйіктілер: {count}",
-    "games.countOne": "Сүйікті: 1",
-    "games.hint": "Мәліметтер үшін картаны таңдаңыз.",
-    "games.open": "Ашу",
-    "games.dialogEyebrow": "Сүйікті ойын",
-    "games.dialogNote": "Менің сүйікті ойындарым тізіміндегі бір ойын.",
-    "games.prev": "Артқа",
-    "games.next": "Келесі",
-    "games.random": "Таңқалдыр",
-    "filters.all": "Барлық сүйіктілер",
-    "filters.actionRpg": "Экшн-RPG",
-    "filters.shooter": "Шутер",
-    "filters.sandbox": "Құмсалғыш",
-    "genres.actionRpg": "Экшн-RPG",
-    "genres.shooter": "Тактикалық шутер",
-    "genres.sandbox": "Құмсалғыш",
-    "github.eyebrow": "Нұсқаны бақылау",
-    "github.title": "GitHub-та",
-    "github.intro": "Жария код пен эксперименттер GitHub-та.",
-    "github.copy": "Сілтемені көшіру",
-    "github.copied": "Көшірілді",
-    "github.copyError": "Көшіру мүмкін болмады",
-    "github.note": "Төмендегі жария репозиторийлерді қараңыз немесе профильді ашыңыз.",
-    "github.load": "Жария репозиторийлерді жүктеу",
-    "github.loading": "Жария репозиторийлер жүктелуде…",
-    "github.open": "Профильді ашу",
-    "github.error": "Репозиторийлерді жүктеу мүмкін болмады. Профильді ашыңыз.",
-    "github.empty": "Қазір қолжетімді жария репозиторий жоқ.",
-    "github.loaded": "Көрсетілген жария репозиторий саны: {count}.",
-    "github.loadedOne": "1 жария репозиторий көрсетілді.",
-    "github.noDescription": "Сипаттама көрсетілмеген.",
-    "music.eyebrow": "Қайталап тыңдаймын",
-    "music.title": "Сүйікті музыка",
-    "footer.note": "Интернеттегі менің шағын бұрышым.",
-    "footer.top": "Жоғарыға ↑",
-    "footer.localTime": "Жергілікті уақыт",
-    "data.error": "Мазмұн файлын жүктеу мүмкін болмады. Кірістірілген ойын тізімі көрсетілді.",
-  },
-};
+for (const [language, entries] of Object.entries(pageTranslations)) {
+  if (translations[language]) Object.assign(translations[language], entries);
+}
 
 const supportedLanguages = Object.keys(translations);
 const accentOptions = ["lime", "violet", "cyan"];
@@ -553,18 +13,8 @@ const localeMap = { en: "en-GB", ru: "ru-RU", kz: "kk-KZ" };
 const state = {
   language: "en",
   accent: "lime",
-  filter: "all",
-  search: "",
-  games: [],
-  music: [],
   profile: null,
   socials: [],
-  contentLoaded: false,
-  currentGameIndex: -1,
-  lastFocusedGame: null,
-  githubRepos: [],
-  githubLoaded: false,
-  githubError: false,
 };
 
 let navigationObserver;
@@ -642,6 +92,8 @@ function text(key) {
   return translations[state.language]?.[key] ?? translations.en[key] ?? key;
 }
 
+window.siteText = text;
+
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
@@ -678,9 +130,16 @@ function initializeFx() {
 
 function translateStaticContent() {
   document.documentElement.lang = state.language === "kz" ? "kk" : state.language;
-  document.title = text("document.title");
+  const page = document.body.dataset.page ?? "home";
+  const pageTitle = text(`page.${page}.title`);
+  document.title = pageTitle === `page.${page}.title` ? text("document.title") : pageTitle;
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = text("meta.description");
+  if (description) {
+    const pageDescription = text(`page.${page}.description`);
+    description.content = pageDescription === `page.${page}.description`
+      ? text("meta.description")
+      : pageDescription;
+  }
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = text(element.dataset.i18n);
@@ -721,11 +180,9 @@ function setLanguage(language) {
   }
   translateStaticContent();
   renderProfile();
-  renderGames();
-  renderMusic();
-  renderGithubRepos();
   updateLocalTime();
   arcadeController?.refresh();
+  window.dispatchEvent(new CustomEvent("site:language", { detail: { language: state.language } }));
 }
 
 function initializeLanguage() {
@@ -781,89 +238,6 @@ function setArtTitle(element, value) {
   });
 }
 
-function renderGames() {
-  const grid = document.querySelector("#games-grid");
-  const count = document.querySelector("#games-count");
-  const empty = document.querySelector("#games-empty");
-  if (!grid || !count || !empty || !state.contentLoaded) return;
-
-  const query = state.search.trim().toLocaleLowerCase(state.language);
-  const filteredGames = state.games.filter((game) => {
-    const inGenre = state.filter === "all" || game.genre === state.filter;
-    const haystack = `${game.title} ${text(game.genreLabel)}`.toLocaleLowerCase(state.language);
-    return inGenre && haystack.includes(query);
-  });
-
-  grid.replaceChildren();
-  count.textContent = filteredGames.length === 1
-    ? text("games.countOne")
-    : text("games.count").replace("{count}", String(filteredGames.length));
-  empty.hidden = filteredGames.length > 0;
-
-  filteredGames.forEach((game, index) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "game-card";
-    card.dataset.gameId = game.id;
-    card.dataset.genre = game.genre;
-    card.setAttribute("aria-label", `${game.title} — ${text(game.genreLabel)}`);
-
-    const art = document.createElement("span");
-    art.className = `game-art art-${game.id}`;
-    art.setAttribute("aria-hidden", "true");
-    const artTitle = document.createElement("span");
-    artTitle.className = "art-title";
-    setArtTitle(artTitle, game.artTitle);
-    const artTexture = document.createElement("i");
-    art.append(artTitle, artTexture);
-
-    const info = document.createElement("span");
-    info.className = "game-card-info";
-    const metadata = document.createElement("span");
-    metadata.className = "game-meta";
-    const number = document.createElement("span");
-    number.className = "game-number";
-    number.textContent = String(index + 1).padStart(2, "0");
-    const genre = document.createElement("span");
-    genre.className = "game-genre";
-    genre.textContent = text(game.genreLabel);
-    metadata.append(number, genre);
-    const title = document.createElement("span");
-    title.className = "game-title";
-    title.textContent = game.title;
-    const open = document.createElement("span");
-    open.className = "game-open";
-    open.setAttribute("aria-hidden", "true");
-    open.textContent = `${text("games.open")} ↗`;
-    info.append(metadata, title, open);
-    card.append(art, info);
-    grid.append(card);
-  });
-}
-
-function renderMusic() {
-  const section = document.querySelector("#music");
-  const grid = document.querySelector("#music-grid");
-  if (!section || !grid || !state.contentLoaded) return;
-  section.hidden = state.music.length === 0;
-  document.querySelectorAll("[data-music-nav]").forEach((link) => {
-    link.hidden = state.music.length === 0;
-  });
-  grid.replaceChildren();
-
-  state.music.forEach((track) => {
-    const card = document.createElement("article");
-    card.className = "music-card";
-    const title = document.createElement("h3");
-    title.textContent = track.title;
-    const artist = document.createElement("p");
-    artist.textContent = track.artist;
-    card.append(title, artist);
-    grid.append(card);
-  });
-  watchNavigation();
-}
-
 function updateLocalTime() {
   const formatter = new Intl.DateTimeFormat(localeMap[state.language] ?? "en-GB", {
     hour: "2-digit",
@@ -909,9 +283,10 @@ function initializeScrollProgress() {
 function spawnPixelBurst(event) {
   if (!effectsEnabled() || event.button !== 0) return;
   const target = event.target.closest(
-    ".btn, .game-card, .arcade-card, .chord-button, .guitar-string, .drum-pad, " +
-    ".instrument-tab, .filter-chip, .piano-key, .arcade-touch-button, .repo-card, " +
-    ".copy-button, .brand-mark, .fx-toggle, .octave-button, .preset-button, .strum-all",
+    ".btn, .arcade-card, .chord-button, .guitar-string, .drum-pad, " +
+    ".instrument-tab, .piano-key, .arcade-touch-button, " +
+    ".copy-button, .brand-mark, .fx-toggle, .octave-button, .preset-button, .strum-all, " +
+    ".home-card, .favorite-card, .step-button, .sequencer-toolbar .btn",
   );
   if (!target) return;
 
@@ -947,7 +322,7 @@ function initializePixelBursts() {
 function initializeReveal() {
   const targets = [
     ...document.querySelectorAll(
-      ".section-heading, .instrument-lab, .arcade-shell, .favorites-block, .github-panel, .music-grid",
+      ".section-heading, .instrument-lab, .arcade-shell, .github-panel, .page-intro-grid, .home-grid, .favorites-list, .spotify-panel, .track-list, .sequencer-panel",
     ),
   ];
   if (!targets.length) return;
@@ -1119,6 +494,7 @@ function preloadSampleData() {
 }
 
 function scheduleSamplePreload() {
+  if (!document.querySelector("[data-instrument]")) return;
   const start = () => preloadSampleData();
   if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(start, { timeout: 2000 });
   else window.setTimeout(start, 900);
@@ -2037,7 +1413,7 @@ function initializePiano() {
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-    if (activeInstrument !== "piano" || document.body.classList.contains("arcade-playing") || document.querySelector("#game-dialog")?.open || isTypingTarget(event.target)) return;
+    if (activeInstrument !== "piano" || document.body.classList.contains("arcade-playing") || isTypingTarget(event.target)) return;
     const key = event.key.toLowerCase();
     const semitone = pianoKeyBindings.get(key);
     if (semitone === undefined) return;
@@ -2084,7 +1460,7 @@ function initializeDrums() {
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-    if (activeInstrument !== "drums" || document.body.classList.contains("arcade-playing") || document.querySelector("#game-dialog")?.open || isTypingTarget(event.target)) return;
+    if (activeInstrument !== "drums" || document.body.classList.contains("arcade-playing") || isTypingTarget(event.target)) return;
     const key = event.key.toLowerCase();
     if (!/^[a-z\[]$/.test(key)) return;
     const pad = [...document.querySelectorAll(".drum-pad")].find((candidate) => candidate.dataset.key === key);
@@ -2392,7 +1768,7 @@ function initializeGuitar() {
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     if (activeInstrument !== "guitar" || document.body.classList.contains("arcade-playing")) return;
-    if (document.querySelector("#game-dialog")?.open || isTypingTarget(event.target)) return;
+    if (isTypingTarget(event.target)) return;
     if (event.key === ";" || event.code === "Semicolon") {
       event.preventDefault();
       playAllStrings();
@@ -2407,146 +1783,8 @@ function initializeGuitar() {
 
 }
 
-function showGameAt(index, trigger) {
-  if (!state.games.length || index < 0) return;
-  state.currentGameIndex = ((index % state.games.length) + state.games.length) % state.games.length;
-  state.lastFocusedGame = trigger instanceof HTMLElement ? trigger : document.activeElement;
-  renderGameDialog();
-  const dialog = document.querySelector("#game-dialog");
-  if (dialog && !dialog.open) dialog.showModal();
-}
-
-function renderGameDialog() {
-  const game = state.games[state.currentGameIndex];
-  if (!game) return;
-
-  const dialog = document.querySelector("#game-dialog");
-  const title = document.querySelector("#dialog-title");
-  const genre = document.querySelector("#dialog-genre");
-  const art = document.querySelector("#dialog-art");
-
-  if (title) title.textContent = game.title;
-  if (genre) genre.textContent = text(game.genreLabel);
-  if (art) {
-    art.className = `dialog-art art-${game.id}`;
-    const artTitle = art.querySelector(".art-title");
-    if (artTitle) setArtTitle(artTitle, game.artTitle);
-  }
-  if (dialog) dialog.dataset.gameId = game.id;
-
-  const prev = document.querySelector("[data-dialog-prev]");
-  const next = document.querySelector("[data-dialog-next]");
-  if (prev) prev.disabled = state.games.length < 2;
-  if (next) next.disabled = state.games.length < 2;
-}
-
-function stepGame(offset) {
-  if (state.games.length < 2) return;
-  state.currentGameIndex = (state.currentGameIndex + offset + state.games.length) % state.games.length;
-  renderGameDialog();
-}
-
-function initializeGameDialog() {
-  const dialog = document.querySelector("#game-dialog");
-  if (!dialog) return;
-
-  dialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => dialog.close());
-  dialog.querySelector("[data-dialog-prev]")?.addEventListener("click", () => stepGame(-1));
-  dialog.querySelector("[data-dialog-next]")?.addEventListener("click", () => stepGame(1));
-
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      stepGame(-1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      stepGame(1);
-    }
-  });
-
-  dialog.addEventListener("close", () => {
-    if (state.lastFocusedGame && state.lastFocusedGame !== document.body && state.lastFocusedGame.isConnected) {
-      state.lastFocusedGame.focus();
-    }
-  });
-}
-
-function pickRandomGame(trigger) {
-  if (!state.games.length) return;
-  const index = Math.floor(Math.random() * state.games.length);
-  const output = document.querySelector("#random-pick");
-  if (output) output.textContent = state.games[index].title;
-  showGameAt(index, trigger);
-}
-
-function initializeGameGrid() {
-  const grid = document.querySelector("#games-grid");
-  if (!grid) return;
-
-  grid.addEventListener("click", (event) => {
-    const card = event.target instanceof Element ? event.target.closest(".game-card") : null;
-    if (!card || !grid.contains(card)) return;
-    showGameAt(state.games.findIndex((game) => game.id === card.dataset.gameId), card);
-  });
-
-  let glowFrame = 0;
-  grid.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || prefersReducedMotion() || glowFrame) return;
-    const card = event.target instanceof Element ? event.target.closest(".game-card") : null;
-    if (!card) return;
-    const { clientX, clientY } = event;
-    glowFrame = requestAnimationFrame(() => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--gx", `${((clientX - rect.left) / rect.width) * 100}%`);
-      card.style.setProperty("--gy", `${((clientY - rect.top) / rect.height) * 100}%`);
-      glowFrame = 0;
-    });
-  }, { passive: true });
-}
-
-function initializeFilters() {
-  const search = document.querySelector("#game-search");
-
-  document.querySelectorAll("[data-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.filter = button.dataset.filter ?? "all";
-      document.querySelectorAll("[data-filter]").forEach((filterButton) => {
-        const active = filterButton === button;
-        filterButton.classList.toggle("is-active", active);
-        filterButton.setAttribute("aria-pressed", String(active));
-      });
-      renderGames();
-    });
-  });
-
-  search?.addEventListener("input", () => {
-    state.search = search.value;
-    renderGames();
-  });
-
-  document.querySelectorAll("[data-random-game]").forEach((button) => {
-    button.addEventListener("click", () => pickRandomGame(button));
-  });
-}
-
 function getGithubProfile() {
   return state.socials.find((social) => social.id === "github") ?? null;
-}
-
-function getGithubUsername() {
-  const github = getGithubProfile();
-  if (github?.username && /^[A-Za-z0-9-]+$/.test(github.username)) return github.username;
-  const link = document.querySelector("[data-github-link]");
-  try {
-    const parts = new URL(link?.href ?? "").pathname.split("/").filter(Boolean);
-    return parts[0] ?? "yurililyn";
-  } catch {
-    return "yurililyn";
-  }
 }
 
 function updateGithubLinks() {
@@ -2555,103 +1793,6 @@ function updateGithubLinks() {
   document.querySelectorAll("[data-github-link]").forEach((link) => {
     link.href = github.url;
   });
-}
-
-function renderGithubRepos() {
-  const grid = document.querySelector("#github-repos");
-  const status = document.querySelector("#github-status");
-  if (!grid || !status || !state.githubLoaded) return;
-
-  grid.replaceChildren();
-
-  if (state.githubError) {
-    status.textContent = text("github.error");
-    return;
-  }
-  if (state.githubRepos.length === 0) {
-    status.textContent = text("github.empty");
-    return;
-  }
-
-  status.textContent = state.githubRepos.length === 1
-    ? text("github.loadedOne")
-    : text("github.loaded").replace("{count}", String(state.githubRepos.length));
-
-  state.githubRepos.forEach((repo) => {
-    const card = document.createElement("a");
-    card.className = "repo-card";
-    card.href = repo.html_url;
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
-
-    const title = document.createElement("h4");
-    title.textContent = repo.name;
-    const description = document.createElement("p");
-    description.textContent = typeof repo.description === "string" && repo.description.trim()
-      ? repo.description
-      : text("github.noDescription");
-    const meta = document.createElement("div");
-    meta.className = "repo-meta";
-
-    if (typeof repo.language === "string" && repo.language) {
-      const language = document.createElement("span");
-      language.textContent = repo.language;
-      meta.append(language);
-    }
-    if (Number.isFinite(repo.stargazers_count) && repo.stargazers_count > 0) {
-      const stars = document.createElement("span");
-      stars.textContent = `★ ${repo.stargazers_count}`;
-      meta.append(stars);
-    }
-    if (repo.fork === true) {
-      const fork = document.createElement("span");
-      fork.textContent = "fork";
-      meta.append(fork);
-    }
-
-    card.append(title, description, meta);
-    grid.append(card);
-  });
-}
-
-async function loadGithubRepos() {
-  const button = document.querySelector("[data-github-load]");
-  const status = document.querySelector("#github-status");
-  if (!status) return;
-
-  const username = getGithubUsername();
-  if (button) {
-    button.disabled = true;
-    button.setAttribute("aria-busy", "true");
-  }
-  status.textContent = text("github.loading");
-
-  try {
-    const response = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=6`,
-      { headers: { Accept: "application/vnd.github+json" } },
-    );
-    if (!response.ok) throw new Error(`GitHub request returned ${response.status}`);
-    const repos = await response.json();
-    if (!Array.isArray(repos)) throw new TypeError("Unexpected GitHub response");
-
-    state.githubRepos = repos.filter(
-      (repo) => repo && typeof repo.name === "string" && typeof repo.html_url === "string",
-    );
-    state.githubError = false;
-    state.githubLoaded = true;
-    renderGithubRepos();
-  } catch {
-    state.githubRepos = [];
-    state.githubError = true;
-    state.githubLoaded = true;
-    renderGithubRepos();
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.removeAttribute("aria-busy");
-    }
-  }
 }
 
 async function copyText(value) {
@@ -2692,7 +1833,6 @@ function flashCopy(button, label, success) {
 
 function initializeGithub() {
   const copyButton = document.querySelector("[data-github-copy]");
-  const loadButton = document.querySelector("[data-github-load]");
 
   copyButton?.addEventListener("click", async () => {
     const link = document.querySelector("[data-github-link]");
@@ -2704,8 +1844,6 @@ function initializeGithub() {
       flashCopy(copyButton, text("github.copyError"), false);
     }
   });
-
-  loadButton?.addEventListener("click", loadGithubRepos);
 }
 
 function initializeSettings() {
@@ -2725,7 +1863,7 @@ function initializeSettings() {
 function watchNavigation() {
   if (!("IntersectionObserver" in window)) return;
   navigationObserver?.disconnect();
-  const links = [...document.querySelectorAll(".primary-nav a")].filter((link) => !link.hidden);
+  const links = [...document.querySelectorAll(".primary-nav a")].filter((link) => !link.hidden && link.hash);
   const sections = links
     .map((link) => document.querySelector(link.hash))
     .filter(Boolean);
@@ -2750,31 +1888,18 @@ function validContent(content) {
     content.profile &&
     typeof content.profile.role?.en === "string" &&
     typeof content.profile.bio?.en === "string" &&
-    Array.isArray(content.games) &&
+    Array.isArray(content.favoriteGames ?? content.games) &&
     Array.isArray(content.music);
 }
 
 async function loadContent() {
   const status = document.querySelector("#content-status");
   try {
-    const response = await fetch("./assets/data/content.json?v=20261204-pixel-01");
+    const response = await fetch("./assets/data/content.json");
     if (!response.ok) throw new Error(`Content request returned ${response.status}`);
     const content = await response.json();
     if (!validContent(content)) throw new TypeError("Content data has an invalid structure");
 
-    state.games = content.games.filter(
-      (game) =>
-        game &&
-        typeof game.id === "string" &&
-        /^[a-z0-9-]+$/.test(game.id) &&
-        typeof game.title === "string" &&
-        typeof game.genre === "string" &&
-        typeof game.genreLabel === "string" &&
-        typeof game.artTitle === "string",
-    );
-    state.music = content.music.filter(
-      (track) => track && typeof track.title === "string" && typeof track.artist === "string",
-    );
     state.socials = Array.isArray(content.socials)
       ? content.socials.filter(
         (social) =>
@@ -2785,29 +1910,17 @@ async function loadContent() {
       )
       : [];
     state.profile = content.profile;
-    state.contentLoaded = true;
     updateGithubLinks();
   } catch {
     if (status) {
       status.hidden = false;
       status.textContent = text("data.error");
     }
-    state.games = [...document.querySelectorAll("#games-grid .game-card")].map((card) => ({
-      id: card.dataset.gameId,
-      genre: card.dataset.genre,
-      genreLabel: card.querySelector(".game-genre")?.dataset.i18n ?? "",
-      title: card.querySelector(".game-title")?.textContent ?? "",
-      artTitle: card.querySelector(".game-title")?.textContent ?? "",
-    }));
-    state.contentLoaded = true;
-    renderGames();
     watchNavigation();
     return;
   }
 
   renderProfile();
-  renderGames();
-  renderMusic();
   watchNavigation();
 }
 
@@ -2821,9 +1934,6 @@ initializeScrollProgress();
 initializePixelBursts();
 initializeReveal();
 initializeConsoleTilt();
-initializeGameDialog();
-initializeGameGrid();
-initializeFilters();
 initializeGithub();
 initializeSettings();
 scheduleSamplePreload();

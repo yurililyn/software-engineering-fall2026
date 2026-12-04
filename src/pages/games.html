@@ -1,0 +1,18 @@
+      <section class="page-intro section-shell" aria-labelledby="page-title">
+        <div class="page-intro-grid">
+          <div>
+            <p class="eyebrow"><span>02</span><span data-i18n="page.games.eyebrow">Insert coin</span></p>
+            <h1 id="page-title" data-i18n="page.games.heading">Arcade</h1>
+            <p class="page-lede" data-i18n="page.games.intro">Three original browser mini-games built for keyboard and touch. Pick a cabinet, press Start, and chase a better score.</p>
+            <a class="btn btn-primary" href="#games"><span data-i18n="page.games.start">Choose a game</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="voxel-stage" data-voxel="games" aria-hidden="true">
+            <canvas class="voxel-canvas"></canvas>
+            <span class="voxel-fallback">ARC</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="content-section section-shell games-section" aria-labelledby="games-title">
+{{arcade}}
+      </section>

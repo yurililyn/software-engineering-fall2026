@@ -1,0 +1,74 @@
+      <section class="page-intro section-shell" aria-labelledby="page-title">
+        <div class="page-intro-grid">
+          <div>
+            <p class="eyebrow"><span>04</span><span data-i18n="music.eyebrow">On repeat</span></p>
+            <h1 id="page-title" data-i18n="page.music.heading">Favorite music</h1>
+            <p class="page-lede" data-i18n="page.music.intro">A fifteen-track playlist I keep on repeat. The list is local; the official Spotify player loads only after you ask for it.</p>
+            <a class="btn btn-primary" href="#playlist"><span data-i18n="music.openPlaylist">Open the playlist</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="voxel-stage" data-voxel="music" aria-hidden="true">
+            <canvas class="voxel-canvas"></canvas>
+            <span class="voxel-fallback">PLAY</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="playlist" class="content-section section-shell" aria-labelledby="playlist-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span>01</span><span data-i18n="music.spotifyEyebrow">Official player</span></p>
+            <h2 id="playlist-title" data-i18n="music.playlistTitle">favourite - yui</h2>
+          </div>
+          <p class="section-intro" data-i18n="music.spotifyCopy">The playlist is hosted by Spotify. Nothing is requested from Spotify until you press the load button.</p>
+        </div>
+
+        <div class="panel spotify-panel">
+          <div class="spotify-facade" data-spotify-facade>
+            <div class="spotify-art" aria-hidden="true">
+              <span class="spotify-art-ring"></span>
+              <span class="spotify-art-core">♫</span>
+            </div>
+            <div class="spotify-copy">
+              <p class="panel-tag">SPT / 15</p>
+              <h3 data-i18n="music.playlistTitle">favourite - yui</h3>
+              <p data-i18n="music.spotifyNote">Fifteen tracks, one playlist. Spotify handles playback, previews, and account controls.</p>
+              <div class="spotify-actions">
+                <button type="button" class="btn btn-primary" data-spotify-load data-spotify-src="{{spotifyEmbedUrl}}" data-spotify-title="favourite - yui">
+                  <span data-i18n="music.load">Load Spotify player</span>
+                  <span aria-hidden="true">▶</span>
+                </button>
+                <a class="btn btn-ghost" href="{{spotifyPlaylistUrl}}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="music.open">Open in Spotify</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <p class="spotify-privacy" data-i18n="music.privacy">Loading the player sends a request to open.spotify.com. No account is required to preview tracks; playback limits are set by Spotify.</p>
+            </div>
+          </div>
+          <div class="spotify-frame-wrap" data-spotify-frame hidden></div>
+          <p class="spotify-fallback" data-i18n="music.unavailable">If the player does not load, use the “Open in Spotify” link above.</p>
+        </div>
+      </section>
+
+      <section id="tracks" class="content-section section-shell" aria-labelledby="tracks-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span>02</span><span data-i18n="music.tracksEyebrow">The tracklist</span></p>
+            <h2 id="tracks-title" data-i18n="music.tracksTitle">Fifteen tracks</h2>
+          </div>
+          <p class="section-intro" data-i18n="music.tracksCopy">Playlist order, artist names, and durations from the public Spotify playlist. Track names are not translated.</p>
+        </div>
+
+        <div class="track-list panel" data-track-list>
+          <div class="track-list-head" aria-hidden="true">
+            <span>#</span>
+            <span data-i18n="music.track">Track</span>
+            <span data-i18n="music.artist">Artist</span>
+            <span data-i18n="music.duration">Time</span>
+          </div>
+          <ol class="track-rows">
+{{tracks}}
+          </ol>
+        </div>
+        <p class="music-preview-note" data-i18n="music.previewNote">Spotify previews are usually about 30 seconds for free or logged-out listeners. Eligible Premium listeners can use Spotify’s full playback. This site does not host or stream audio files.</p>
+      </section>

@@ -1,147 +1,66 @@
 @startuml
-title Personal Site — Instruments, Arcade, Favorites, Language, and Visual Effects
+skinparam shadowing false
+autonumber
 
 actor Visitor
-participant "index.html\nstatic fallback UI" as Page
+participant "Page" as Page
 participant "app.js" as App
-participant "arcade.js" as Arcade
-participant "Web Audio API" as Audio
-participant "Canvas 2D" as Canvas
-database "content.json" as JSON
-collections "localStorage" as Storage
+participant "translations.js" as Trans
+participant "content.json" as Content
+participant "Page module" as Module
+participant "Spotify" as Spotify
+participant "Web Audio" as Audio
 
-== Startup ==
-Visitor -> Page : Open personal site
-Page -> App : Load ES module
-App -> Storage : Read language preference
-Storage --> App : EN / RU / KZ or unavailable
-App -> Page : Apply translated labels and default language
-App -> Page : Initialize instrument tabs and default guitar chord
-App -> Arcade : initializeArcade({ text })
-Arcade -> Canvas : Size backing store, draw idle frame
-App -> JSON : Fetch profile, games, socials, and music
-alt Valid content response
-  JSON --> App : Structured content
-  App -> App : Validate entries
-  App -> Page : Render translated profile and five favorite cards
-  App -> Page : Reveal music section only if entries exist
-else Request / data unavailable
-  JSON --> App : Failure
-  App -> Page : Keep static profile, instruments, arcade, and favorite cards
-  App -> Page : Show content status; keep built-in favorites
-end
+== Page startup ==
+Visitor -> Page : open page
+Page -> App : load module
+App -> Trans : import base dictionaries
+App -> Page : apply stored language/FX/accent
+App -> Content : fetch content
+Content --> App : profile, socials, favorites, spotify, tracks
+App -> Page : update profile and status
+Page -> Module : load page module
+Module -> App : read window.siteText
 
-== Visual effects and scroll chrome ==
-App -> Page : Initialize scroll progress and viewport reveal
-App -> Storage : Read FX preference
-Storage --> App : on / off / unavailable
-App -> Page : Apply data-fx and aria-pressed state
-Visitor -> Page : Click FX toggle
-Page -> App : applyFx(enabled)
-alt Turn effects on
-  App -> Page : Remove data-fx="off" and restore decoration
-else Turn effects off
-  App -> Page : Set data-fx="off" and reveal all content
-end
-App -> Storage : Save FX preference when available
-Visitor -> Page : Scroll the page
-Page -> App : Update scroll-progress fill
+== Language switch ==
+Visitor -> App : select EN/RU/KZ
+App -> Trans : read dictionary
+App -> Page : update text, labels, title, description
+App -> Module : dispatch site:language
+Module -> Page : refresh localized labels
 
-== Instrument tab selection ==
-Visitor -> Page : Click a tab or press Arrow / Home / End
-Page -> App : selectInstrument(id)
-App -> App : Release held piano notes when leaving piano
-App -> Page : Show one panel, update tab selection and focus state
-note over App, Page
-  Only the active instrument receives its keyboard bindings.
-end note
+== Instrument lab ==
+Visitor -> App : select instrument tab
+App -> Page : show active panel
+Visitor -> App : press key or pointer control
+App -> Audio : play local sample or synth fallback
+Audio --> Visitor : sound
 
-== Guitar input ==
-opt Preset switch
-  Visitor -> Page : Click Acoustic or Electric
-  Page -> App : applyGuitarPreset()
-  App -> App : Swap chord bank and rebuild key bindings
-  App -> Page : Highlight preset, mute unused strings
-end
-alt Chord control
-  Visitor -> Page : Click a chord or press its bank key
-  Page -> App : Select chord
-  App -> App : Update active fret shape and string notes
-  App -> Page : Highlight chord, update labels, show chord status
-else String, sweep, play-all, or Strum all
-  Visitor -> Page : Click a string / press / . l p [ ]
-  Visitor -> Page : Hold LMB and sweep across strings
-  Visitor -> Page : Press ; to play all sounding strings at once
-  Visitor -> Page : Click Strum all
-  Page -> App : Resolve current chord fret
-  App -> App : Calculate notes for sounding strings
-  App -> Audio : Play sampled strings (synth fallback; driven amp when electric)
-  App -> Page : Flash strings and show note status
-end
-note over App, Page
-  Strings display high E to low E. Chord selection is silent.
-  Instrument keys are ignored while typing, while the dialog is
-  open, or while an arcade game runs.
-end note
+== Drum sequencer ==
+Visitor -> Module : press play
+Module -> Audio : schedule drum voices
+Module -> Page : move playhead
+Visitor -> Module : toggle step or clear
+Module -> Page : update pattern and status
+Module -> Page : persist pattern in localStorage
 
-== Piano input ==
-Visitor -> Page : Press a piano key or keyboard note key
-Page -> App : pressPianoMidi(midi)
-App -> Audio : Start sampled polyphonic voice (synth fallback)
-App -> Page : Mark key pressed and show note status
-Visitor -> Page : Release key or pointer
-Page -> App : releasePianoMidi(midi)
-App -> Audio : Release voice envelope
-App -> Page : Clear pressed state
-Visitor -> Page : Change octave
-Page -> App : Re-render both keybeds across C2–E6
+== Spotify ==
+Visitor -> Module : press Load Spotify player
+Module -> Spotify : create iframe request
+Spotify --> Page : render official player
+Note over Module, Spotify : No request is made before the click.
 
-== Drum input ==
-Visitor -> Page : Tap a pad or press its letter key
-Page -> App : triggerDrum(pad)
-App -> Audio : Synthesize layered kick / snare / hat / tom / cymbal / sticks
-App -> Page : Flash pad, light LED, show hit status
+== Arcade ==
+Visitor -> Module : select game and start
+Module -> Page : show canvas and score
+Visitor -> Module : keyboard or touch input
+Module -> Page : update score and best score
+Visitor -> Module : pause, restart, or leave page
+Module -> Page : stop the previous loop
 
-== Arcade lifecycle ==
-Visitor -> Page : Select Dino Run, Snake, or Racer
-Page -> Arcade : selectGame(id)
-Arcade -> Canvas : Resize and draw idle preview
-Visitor -> Page : Press Start
-Page -> Arcade : begin()
-Arcade -> Arcade : Reset engine, set body arcade-playing, schedule frame
-loop Every animation frame while running
-  Arcade -> Arcade : Update physics / grid / traffic
-  Arcade -> Canvas : Clear and draw current frame
-  Arcade -> Page : Update score and best label
-end
-Visitor -> Page : Press Pause / Resume / Restart
-Page -> Arcade : pause() / resume() / begin()
-Arcade -> Page : Overlay title, action label, and live status
-alt Collision or end condition
-  Arcade -> Arcade : Stop loop and exit arcade-playing state
-  Arcade -> Storage : Save best score when higher and above zero
-  Arcade -> Page : Show Game over and Play again
-end
-Visitor -> Page : Hide tab or blur window
-Page -> Arcade : visibilitychange / blur
-Arcade -> Arcade : Pause loop and clear held input
-
-== Favorites search and dialog ==
-Visitor -> Page : Enter a search or select a genre
-Page -> App : Update search / filter state
-App -> App : Match title and translated genre
-App -> Page : Render matching cards, count, and no-match state
-Visitor -> Page : Select a favorite card
-Page -> App : Open native dialog with current game
-App -> Page : Render dialog art, title, genre, and navigation
-
-== Language change ==
-Visitor -> Page : Select EN / RU / KZ
-Page -> App : setLanguage(code)
-App -> App : Use EN for unsupported code
-App -> Storage : Save supported preference when available
-App -> Page : Translate interface, profile, instrument labels, arcade copy, and game genres
-App -> Arcade : refresh()
-Arcade -> Page : Refresh game title, instructions, stats, and controls
-
+== Reduced motion / FX off ==
+Visitor -> App : disable FX
+App -> Page : set root state
+Page -> Module : skip decorative motion
+Module -> Page : render static voxel frame or fallback
 @enduml

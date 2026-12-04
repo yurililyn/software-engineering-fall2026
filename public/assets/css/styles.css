@@ -861,120 +861,9 @@ h2 {
 /* Games */
 .games-section { border-top: 1px solid var(--line); }
 .games-heading { align-items: start; }
-.game-tools {
-  display: grid;
-  gap: 14px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 16px;
-}
-.game-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter-chip {
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  color: var(--muted);
-  background: var(--panel);
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  transition: border-color .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-.filter-chip:hover { border-color: var(--accent); color: var(--ink); }
-.filter-chip.is-active {
-  border-color: var(--accent);
-  color: #0a0c12;
-  background: var(--accent);
-  box-shadow: 3px 3px 0 var(--shadow);
-}
-
-.game-tool-right { display: flex; flex-wrap: wrap; gap: 10px; }
-.game-search {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 8px;
-  min-width: 160px;
-  min-height: 42px;
-  border: 1px solid var(--line);
-  padding: 0 12px;
-  background: var(--panel);
-}
-.search-icon { color: var(--accent); font-size: 18px; line-height: 1; }
-.game-search input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  color: var(--ink);
-  background: transparent;
-  font-size: 12px;
-}
-.game-search input::placeholder { color: #777b89; }
-.game-search:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
-}
-.random-button { flex: 0 0 auto; }
-
-.games-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 12px 0;
-}
-.games-count,
-.games-hint {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.games-empty { margin: 26px 0; color: var(--muted); }
 .content-status { margin: 12px 0; color: var(--muted); font-size: 12px; }
 
-.games-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-
-.game-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  color: var(--ink);
-  background: var(--panel);
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, .4);
-  cursor: pointer;
-  text-align: left;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-}
-.game-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
-  opacity: 0;
-  transition: opacity .2s ease;
-}
-.game-card:hover,
-.game-card:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, .5);
-  transform: translate(-2px, -2px);
-}
-.game-card:hover::after,
-.game-card:focus-visible::after { opacity: 1; }
-
-.game-art,
-.dialog-art {
+.game-art {
   position: relative;
   display: grid;
   place-items: center;
@@ -983,16 +872,12 @@ h2 {
 }
 .game-art { height: 178px; }
 .game-art i,
-.dialog-art i,
 .game-art::before,
-.game-art::after,
-.dialog-art::before,
-.dialog-art::after {
+.game-art::after {
   position: absolute;
   content: "";
 }
-.game-art i,
-.dialog-art i { inset: 0; opacity: .8; }
+.game-art i { inset: 0; opacity: .8; }
 
 .art-title {
   position: relative;
@@ -1006,8 +891,6 @@ h2 {
   text-shadow: 0 3px 18px rgba(0, 0, 0, .7);
   transition: transform .3s ease;
 }
-.game-card:hover .art-title { transform: scale(1.06); }
-
 .art-elden-ring { background: radial-gradient(circle at 54% 46%, #be852b 0, #553828 23%, #1b2024 66%, #151720); }
 .art-elden-ring i { background: linear-gradient(75deg, transparent 44%, rgba(248, 206, 112, .35) 45%, transparent 47%), radial-gradient(ellipse at 50% 110%, #d7a544 0, transparent 42%); }
 .art-elden-ring::before { width: 1px; height: 150%; top: -25%; left: 50%; background: rgba(255, 225, 164, .8); transform: rotate(38deg); box-shadow: 0 0 15px #e4a943; }
@@ -1023,86 +906,6 @@ h2 {
 .art-terraria { background: linear-gradient(#4297b1 0 53%, #47834d 54% 65%, #564236 66%); }
 .art-terraria i { inset: auto 0 0; height: 37%; background: repeating-linear-gradient(90deg, transparent 0 24px, rgba(15, 31, 34, .5) 25px 28px, transparent 29px 44px); }
 .art-terraria::before { width: 90px; height: 90px; top: 16px; right: 18%; border: 2px solid rgba(222, 239, 173, .7); border-radius: 50%; box-shadow: 0 0 35px rgba(222, 239, 173, .35); }
-
-.game-card-info {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px 15px 16px;
-  background: var(--panel);
-}
-.game-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.game-number { color: var(--accent); font-weight: 850; }
-.game-genre { text-align: right; }
-.game-title { font-size: 18px; font-weight: 750; letter-spacing: -.03em; }
-.game-open {
-  margin-top: 2px;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity .18s ease, transform .18s ease;
-}
-.game-card:hover .game-open,
-.game-card:focus-visible .game-open { opacity: 1; transform: translateY(0); }
-
-/* Dialog */
-.game-dialog {
-  width: min(92vw, 760px);
-  max-width: none;
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  background: transparent;
-}
-.game-dialog::backdrop {
-  background: rgba(4, 5, 10, .82);
-  backdrop-filter: blur(6px);
-}
-.dialog-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  background: var(--panel);
-  box-shadow: 10px 10px 0 rgba(0, 0, 0, .5);
-}
-.dialog-art { min-height: 230px; }
-.dialog-art .art-title { font-size: clamp(30px, 6vw, 46px); }
-.dialog-body { padding: 24px; }
-.dialog-body .eyebrow { flex-wrap: wrap; margin-bottom: 12px; }
-.dialog-body h3 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 42px); line-height: .95; letter-spacing: -.05em; }
-.dialog-body p { color: var(--muted); font-size: 14px; }
-.dialog-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 5;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  background: var(--bg);
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-}
-.dialog-close:hover { color: #0a0c12; background: var(--accent); }
-.dialog-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
 
 /* GitHub */
 .github-panel { padding: clamp(18px, 3vw, 28px); }
@@ -1144,42 +947,8 @@ h2 {
 
 .github-note { margin: 16px 0; color: var(--muted); font-size: 13px; }
 .github-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.github-status { min-height: 18px; margin: 14px 0 0; color: var(--muted); font-size: 12px; }
-
-.repo-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
-.repo-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border: 1px solid var(--line);
-  padding: 14px;
-  background: var(--bg-soft);
-  text-decoration: none;
-  transition: border-color .15s ease, transform .15s ease;
-}
-.repo-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.repo-card h4 { margin: 0; color: var(--accent); font-size: 14px; }
-.repo-card p { margin: 0; color: var(--muted); font-size: 12px; }
-.repo-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: auto;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.repo-meta span::before { content: "·"; margin-right: 6px; color: var(--line-strong); }
-
 /* Music */
 .music-section { border-top: 1px solid var(--line); }
-.music-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-.music-card { border: 1px solid var(--line); padding: 16px; background: var(--panel); }
-.music-card h3 { margin-bottom: 4px; font-size: 17px; }
-.music-card p { margin: 0; color: var(--muted); font-size: 12px; }
-
 /* Footer */
 .site-footer {
   position: relative;
@@ -1686,20 +1455,6 @@ h2 {
 }
 .arcade-touch-group[data-arcade-controls="snake"] [data-arcade-control="up"] { grid-column: 2; }
 
-/* Favorite games block */
-.favorites-block {
-  margin-top: 34px;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-.subsection-heading { margin-bottom: 16px; }
-.subsection-heading h3 { margin: 4px 0 6px; font-size: clamp(22px, 3.6vw, 32px); line-height: 1; letter-spacing: -.045em; }
-.subsection-heading p:last-child { margin: 0; color: var(--muted); font-size: 13px; }
-.favorites-block .game-art { height: 132px; }
-.favorites-block .game-card-info { gap: 4px; padding: 11px 12px 13px; }
-.favorites-block .game-title { font-size: 15px; }
-.favorites-block .games-grid { gap: 12px; }
-
 /* Motion */
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -1725,8 +1480,6 @@ h2 {
   .instrument-tab-name { font-size: 15px; }
   .drum-pads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .drum-pad { min-height: 96px; }
-  .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
@@ -1738,31 +1491,20 @@ h2 {
   .header-tools { order: 3; margin-left: 0; }
   .status-pill { display: inline-flex; }
   .guitar-controls { grid-template-columns: minmax(0, 1fr); }
-  .game-tools { grid-template-columns: 1fr auto; align-items: center; }
-  .game-tool-right { flex-wrap: nowrap; }
   .arcade-picker { grid-template-columns: 1fr; align-content: start; }
   .arcade-card { flex-direction: row; align-items: center; gap: 10px; padding: 8px; }
   .arcade-card-art { flex: 0 0 54px; height: 46px; }
   .arcade-card-copy strong { font-size: 12px; }
   .arcade-card-copy span { font-size: 8px; }
-  .dialog-card { grid-template-columns: 1fr 1fr; }
-  .dialog-art { min-height: 100%; }
 }
 
 @media (min-width: 980px) {
   .hero { padding-top: 88px; }
   .arcade-shell { grid-template-columns: 230px minmax(0, 1fr); align-items: start; gap: 18px; }
   .piano-keybed { min-width: 0; }
-  .favorites-block .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 54px; }
   .hero-console { justify-self: end; }
-  .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .game-art { height: 196px; }
-  .repo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (hover: none) {
-  .game-open { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1931,14 +1673,10 @@ body::after {
 .instrument-keys,
 .arcade-keys,
 .arcade-status,
-.games-count,
-.games-hint,
-.game-meta,
 .footer-meta,
 .arcade-stats dt,
 .console-readout span,
 .console-code,
-.repo-meta,
 .guitar-group-head h3,
 .instrument-head-note,
 .instrument-hint,
@@ -1972,8 +1710,7 @@ body::after {
 h2,
 .section-heading h2,
 .subsection-heading h3,
-.arcade-stage-head h3,
-.dialog-body h3 {
+.arcade-stage-head h3 {
   font-family: var(--pixel);
   letter-spacing: 0;
   line-height: 1.06;
@@ -1987,10 +1724,6 @@ h2,
 .subsection-heading h3,
 .arcade-stage-head h3 {
   font-size: clamp(19px, 3.4vw, 28px);
-}
-
-.dialog-body h3 {
-  font-size: clamp(24px, 4.6vw, 36px);
 }
 
 .section-intro,
@@ -2016,7 +1749,6 @@ h2,
 }
 
 .btn,
-.filter-chip,
 .preset-switch .preset-button,
 .strum-all,
 .copy-button,
@@ -2278,8 +2010,7 @@ h2,
 }
 
 .panel,
-.arcade-stage,
-.game-card {
+.arcade-stage {
   outline: 2px solid color-mix(in srgb, var(--accent) 16%, transparent);
   outline-offset: -7px;
 }
@@ -2353,8 +2084,6 @@ h2,
 .arcade-keys,
 .guitar-group-head span,
 .instrument-head-note,
-.games-hint,
-.games-count,
 .arcade-status {
   font-size: 13px;
 }
@@ -2379,14 +2108,12 @@ h2,
 }
 
 .chord-button,
-.filter-chip,
 .preset-switch,
 .preset-switch .preset-button,
 .octave-control,
 .octave-button,
 .strum-all,
 .copy-button,
-.game-search,
 .instrument-tab,
 .drum-pad,
 .arcade-card,
@@ -2551,27 +2278,6 @@ h2,
   box-shadow: 1px 1px 0 var(--shadow);
 }
 
-.game-card {
-  border: var(--edge) solid var(--line-strong);
-  box-shadow: 7px 7px 0 var(--shadow);
-}
-
-.game-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .15) 0 1px, transparent 1px 3px);
-  opacity: .32;
-}
-
-.game-card:hover,
-.game-card:focus-visible {
-  box-shadow: 9px 9px 0 var(--shadow), 0 0 0 3px var(--accent);
-  transform: translate(-2px, -2px);
-}
-
 .game-art {
   image-rendering: pixelated;
   filter: saturate(1.12) contrast(1.05);
@@ -2585,45 +2291,6 @@ h2,
   text-shadow: 3px 3px 0 rgba(0, 0, 0, .75), 0 0 18px rgba(0, 0, 0, .45);
 }
 
-.game-card:hover .art-title {
-  transform: none;
-  animation: art-flicker .3s steps(2, end) 1;
-}
-
-.game-number,
-.game-open {
-  font-family: var(--term);
-  font-size: 13px;
-}
-
-.game-title {
-  font-family: var(--pixel);
-  font-size: 13px;
-  line-height: 1.35;
-}
-
-.game-card-info {
-  border-top: 1px solid var(--line);
-  background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .018) 0 4px, transparent 4px 8px),
-    var(--panel);
-}
-
-.game-dialog {
-  border: var(--edge) solid var(--line-strong);
-}
-
-.dialog-card {
-  box-shadow: 10px 10px 0 var(--shadow), 0 0 0 3px var(--bg);
-}
-
-.dialog-close {
-  border: 2px solid var(--line-strong);
-  border-radius: 0;
-  font-family: var(--term);
-  font-size: 22px;
-}
-
 .github-panel .panel-tag,
 .github-id h3 {
   font-family: var(--pixel);
@@ -2633,32 +2300,8 @@ h2,
   font-size: 16px;
 }
 
-.github-id a,
-.github-note,
-.repo-card p {
-  font-family: var(--term);
-}
-
 .github-id a {
   font-size: 15px;
-}
-
-.repo-card {
-  border: 2px solid var(--line);
-  box-shadow: 3px 3px 0 var(--shadow);
-  background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .02) 0 4px, transparent 4px 8px),
-    var(--bg-soft);
-}
-
-.repo-card:hover {
-  box-shadow: 5px 5px 0 var(--shadow);
-}
-
-.repo-card h4 {
-  font-family: var(--pixel);
-  font-size: 11px;
-  line-height: 1.4;
 }
 
 .site-footer {

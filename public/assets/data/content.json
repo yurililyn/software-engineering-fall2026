@@ -19,7 +19,12 @@
       "url": "https://github.com/yurililyn"
     }
   ],
-  "games": [
+  "spotify": {
+    "playlistId": "586hukISre09Y4rWZLzbcP",
+    "playlistUrl": "https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP",
+    "embedUrl": "https://open.spotify.com/embed/playlist/586hukISre09Y4rWZLzbcP?utm_source=generator&theme=0"
+  },
+  "favoriteGames": [
     {
       "id": "elden-ring",
       "title": "Elden Ring",
@@ -56,5 +61,81 @@
       "artTitle": "TERRARIA"
     }
   ],
-  "music": []
+  "music": [
+    {
+      "title": "Mari",
+      "artist": "Loser64",
+      "duration": "1:49"
+    },
+    {
+      "title": "don't leave her waiting",
+      "artist": "Loser64",
+      "duration": "2:39"
+    },
+    {
+      "title": "leave",
+      "artist": "h4rtbrkr",
+      "duration": "1:41"
+    },
+    {
+      "title": "its what you do",
+      "artist": "h4rtbrkr",
+      "duration": "1:04"
+    },
+    {
+      "title": "Last Goodbye",
+      "artist": "nos3bleeed",
+      "duration": "3:06"
+    },
+    {
+      "title": "catcher",
+      "artist": "Loser64",
+      "duration": "4:01"
+    },
+    {
+      "title": "go against the grain",
+      "artist": "Eblehh",
+      "duration": "1:18"
+    },
+    {
+      "title": "Graveyard",
+      "artist": "h4rtbrkr",
+      "duration": "1:32"
+    },
+    {
+      "title": "Younger Than You",
+      "artist": "Whirr",
+      "duration": "4:29"
+    },
+    {
+      "title": "Flesh",
+      "artist": "Sleepwalk",
+      "duration": "3:16"
+    },
+    {
+      "title": "Dayflower",
+      "artist": "Cathedral Bells",
+      "duration": "2:53"
+    },
+    {
+      "title": "Once then we'll be free",
+      "artist": "Wisp",
+      "duration": "3:23"
+    },
+    {
+      "title": "Солнце в глаз",
+      "artist": "HEAVY PLANE",
+      "duration": "3:54"
+    },
+    {
+      "title": "Сон",
+      "artist": "HEAVY PLANE",
+      "duration": "3:53"
+    },
+    {
+      "title": "it's all i know",
+      "artist": "Crustsox",
+      "duration": "2:58"
+    }
+  ]
 }

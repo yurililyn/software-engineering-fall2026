@@ -1,0 +1,55 @@
+      <section class="page-intro section-shell" aria-labelledby="page-title">
+        <div class="page-intro-grid">
+          <div>
+            <p class="eyebrow"><span>01</span><span data-i18n="simulators.eyebrow">Playable stage</span></p>
+            <h1 id="page-title" data-i18n="page.simulators.heading">Instrument simulators</h1>
+            <p class="page-lede" data-i18n="page.simulators.intro">Guitar, piano, and drums are sampled and mixed in the browser. Play with keys or touch, then program a beat in the step sequencer.</p>
+            <a class="btn btn-primary" href="#sequencer"><span data-i18n="sequencer.open">Build a beat</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="voxel-stage" data-voxel="simulators" aria-hidden="true">
+            <canvas class="voxel-canvas"></canvas>
+            <span class="voxel-fallback">GTR</span>
+          </div>
+        </div>
+      </section>
+
+{{instruments}}
+
+      <section id="sequencer" class="content-section section-shell" aria-labelledby="sequencer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span>02</span><span data-i18n="sequencer.eyebrow">Step by step</span></p>
+            <h2 id="sequencer-title" data-i18n="sequencer.title">Drum sequencer</h2>
+          </div>
+          <p class="section-intro" data-i18n="sequencer.intro">Eight drum voices, sixteen steps, and a tempo you control. The pattern stays in this browser.</p>
+        </div>
+
+        <div class="panel sequencer-panel" data-sequencer>
+          <div class="sequencer-toolbar">
+            <button type="button" class="btn btn-primary btn-compact" data-seq-play>
+              <span data-seq-play-label data-i18n="sequencer.play">Play</span>
+              <span aria-hidden="true" data-seq-play-icon>▶</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-compact" data-seq-clear data-i18n="sequencer.clear">Clear</button>
+            <label class="sequencer-control">
+              <span data-i18n="sequencer.tempo">Tempo</span>
+              <input type="range" min="60" max="180" step="1" value="104" data-seq-tempo>
+              <output data-seq-tempo-output>104</output>
+              <span class="visually-hidden">BPM</span>
+            </label>
+            <label class="sequencer-control">
+              <span data-i18n="sequencer.volume">Volume</span>
+              <input type="range" min="0" max="100" step="1" value="72" data-seq-volume>
+              <output data-seq-volume-output>72</output>
+            </label>
+            <p class="sequencer-status" data-seq-status role="status" aria-live="polite" data-i18n="sequencer.ready">Ready</p>
+          </div>
+
+          <div class="sequencer-scroll">
+            <div class="sequencer-grid" data-seq-grid role="grid" aria-label="Drum pattern" data-i18n-aria-label="sequencer.gridLabel">
+              <p class="instrument-fallback" data-i18n="sequencer.fallback">The step grid appears when JavaScript is enabled.</p>
+            </div>
+          </div>
+          <p class="sequencer-hint" data-i18n="sequencer.hint">Click a step to toggle it. Use arrow keys to move between steps and Space or Enter to toggle. Playback stops when the tab is hidden.</p>
+        </div>
+      </section>

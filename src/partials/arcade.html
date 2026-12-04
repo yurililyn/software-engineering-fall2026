@@ -1,0 +1,65 @@
+        <div class="section-heading games-heading">
+          <div>
+            <p class="eyebrow"><span>02</span><span data-i18n="games.eyebrow">Playable &amp; favorites</span></p>
+            <h2 id="games-title" data-i18n="games.sectionTitle">Games</h2>
+          </div>
+          <p class="section-intro" data-i18n="games.sectionIntro">Play three original browser mini-games, then browse the titles I enjoy.</p>
+        </div>
+
+        <div class="arcade-shell">
+          <div class="arcade-picker" role="group" aria-label="Choose a playable game" data-i18n-aria-label="a11y.arcadePicker">
+            <button type="button" class="arcade-card is-active" data-arcade-game="dino" aria-pressed="true">
+              <span class="arcade-card-art arcade-art-dino" aria-hidden="true"><i></i></span>
+              <span class="arcade-card-copy"><strong data-i18n="arcade.dino.title">Dino Run</strong><span data-i18n="arcade.dino.tag">Endless runner</span></span>
+            </button>
+            <button type="button" class="arcade-card" data-arcade-game="snake" aria-pressed="false">
+              <span class="arcade-card-art arcade-art-snake" aria-hidden="true"><i></i></span>
+              <span class="arcade-card-copy"><strong data-i18n="arcade.snake.title">Snake</strong><span data-i18n="arcade.snake.tag">Grid classic</span></span>
+            </button>
+            <button type="button" class="arcade-card" data-arcade-game="racer" aria-pressed="false">
+              <span class="arcade-card-art arcade-art-racer" aria-hidden="true"><i></i></span>
+              <span class="arcade-card-copy"><strong data-i18n="arcade.racer.title">Racer</strong><span data-i18n="arcade.racer.tag">Lane dodger</span></span>
+            </button>
+          </div>
+
+          <div id="arcade-stage" class="arcade-stage" data-game="dino">
+            <div class="arcade-stage-head">
+              <div>
+                <span class="panel-tag" id="arcade-code">ARC / 01</span>
+                <h3 id="arcade-title">Dino Run</h3>
+                <p id="arcade-instructions">Jump the obstacles and keep running.</p>
+              </div>
+              <dl class="arcade-stats">
+                <div><dt data-i18n="arcade.score">Score</dt><dd id="arcade-score">0</dd></div>
+                <div><dt data-i18n="arcade.best">Best</dt><dd id="arcade-best">—</dd></div>
+              </dl>
+            </div>
+            <div class="arcade-canvas-wrap">
+              <canvas id="arcade-canvas" width="640" height="320" tabindex="0" aria-label="Dino Run game canvas">Dino Run game canvas</canvas>
+              <div id="arcade-overlay" class="arcade-overlay">
+                <p id="arcade-overlay-title">Dino Run</p>
+                <button type="button" class="btn btn-primary btn-compact" id="arcade-overlay-action" data-i18n="arcade.start">Start</button>
+              </div>
+            </div>
+            <div class="arcade-actions">
+              <button type="button" class="btn btn-ghost btn-compact" id="arcade-pause" disabled data-i18n="arcade.pause">Pause</button>
+              <button type="button" class="btn btn-ghost btn-compact" id="arcade-restart" disabled data-i18n="arcade.restart">Restart</button>
+              <p id="arcade-status" class="arcade-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="arcade-touch" aria-label="Touch controls" data-i18n-aria-label="a11y.arcadeTouch">
+              <div class="arcade-touch-group" data-arcade-controls="dino">
+                <button type="button" class="arcade-touch-button arcade-touch-wide" data-arcade-control="jump" data-i18n="arcade.jump">Jump</button>
+              </div>
+              <div class="arcade-touch-group" data-arcade-controls="snake" hidden>
+                <button type="button" class="arcade-touch-button" data-arcade-control="up" aria-label="Up" data-i18n-aria-label="a11y.up">↑</button>
+                <button type="button" class="arcade-touch-button" data-arcade-control="left" aria-label="Left" data-i18n-aria-label="a11y.left">←</button>
+                <button type="button" class="arcade-touch-button" data-arcade-control="down" aria-label="Down" data-i18n-aria-label="a11y.down">↓</button>
+                <button type="button" class="arcade-touch-button" data-arcade-control="right" aria-label="Right" data-i18n-aria-label="a11y.right">→</button>
+              </div>
+              <div class="arcade-touch-group" data-arcade-controls="racer" hidden>
+                <button type="button" class="arcade-touch-button" data-arcade-control="left" aria-label="Steer left" data-i18n-aria-label="a11y.left">←</button>
+                <button type="button" class="arcade-touch-button" data-arcade-control="right" aria-label="Steer right" data-i18n-aria-label="a11y.right">→</button>
+              </div>
+            </div>
+            <p class="arcade-keys" id="arcade-keys" data-i18n="arcade.dino.keys">Space / ↑ / W to jump</p>
+          </div>

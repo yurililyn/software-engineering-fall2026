@@ -1,104 +1,60 @@
 @startuml
-title Personal Website — Static Components, Fonts, Audio, Canvas, and Hosting
-
 skinparam componentStyle rectangle
+skinparam shadowing false
+left to right direction
 
-package "public/ — deployable static site" {
-  component "index.html\nprofile, instrument lab, arcade, favorites" as Html
-  component "assets/css/styles.css\nresponsive pixel-forge lab, arcade, and card visuals" as Css
-  component "assets/fonts/\nPixelify Sans + VT323 (SIL OFL)" as Fonts
-  component "assets/js/app.js\nlanguage, FX/scroll, instruments, favorites, GitHub" as App
-  component "assets/js/arcade.js\nDino Run, Snake, Racer engines" as Arcade
-  component "assets/data/content.json\nprofile, games, socials, music" as Data
-  component "assets/audio/\nFluidR3 GM guitar/piano + TR-707 drums" as Samples
-  component "assets/favicon.svg\nsite icon" as Icon
+actor Visitor
 
-  Html --> Css : load local stylesheet
-  Html --> Fonts : preload pixel font
-  Css --> Fonts : load @font-face files
-  Html --> App : load ES module
-  Html --> Icon : load favicon
-  App --> Arcade : import initializeArcade()
-  App --> Data : fetch structured content
-  App --> Samples : fetch local sample buffers
-  App --> Html : translate and render content
-  Arcade --> Html : read stage, canvas, and controls
-  Arcade --> Html : update score, overlay, and status
+package "Static site (public/)" {
+  component "Generated pages\nindex, simulators, games,\nfavorite-games, favorite-music, 404" as Pages
+  component "Shared app.js" as App
+  component "translations.js" as Trans
+  component "page-copy.js" as PageCopy
+  component "Page modules\nfavorites.js, music.js,\nsequencer.js" as PageModules
+  component "arcade.js" as Arcade
+  component "voxel-loader.js" as Loader
+  component "voxel.js" as Voxel
+  component "content.json" as Content
+  component "Local audio" as Audio
+  component "Local fonts" as Fonts
+  component "Local vendor\nBootstrap CSS, Three.js" as Vendor
+  component "Optional gameplay media" as Media
 }
 
-cloud "Browser Web Audio API" as Audio {
-  component "sample decode, pitch shift, and guitar amp" as GuitarSynth
-  component "polyphonic sampled piano voices" as PianoSynth
-  component "sampled drum voices and kit bus" as DrumSynth
-  component "synth fallback voices" as Fallback
-}
-App --> GuitarSynth : play string notes
-App --> PianoSynth : press / release notes
-App --> DrumSynth : trigger pads
-App --> Fallback : use when a sample fails
-
-cloud "Browser Canvas 2D" as Canvas {
-  component "shared arcade render surface" as Render
-}
-Arcade --> Render : draw game frames
-
-cloud "Browser localStorage" as Storage {
-  component "language preference" as LangPref
-  component "FX on/off preference" as FxPref
-  component "per-game best scores" as BestScores
-}
-App --> LangPref : read / write
-App --> FxPref : read / write
-Arcade --> BestScores : read / write
-
-cloud "InfinityFree" as Host {
-  component "htdocs/" as Htdocs
-  Htdocs --> Html : serve index
-  Htdocs --> Css : serve stylesheet
-  Htdocs --> Fonts : serve font files
-  Htdocs --> App : serve module
-  Htdocs --> Arcade : serve module
-  Htdocs --> Data : serve JSON
-  Htdocs --> Samples : serve audio
-  Htdocs --> Icon : serve favicon
+package "Build and verification" {
+  component "build.mjs" as Build
+  component "build-vendor.mjs" as VendorBuild
+  component "build-media.mjs" as MediaBuild
+  component "check-*.mjs" as Checks
+  component "Playwright tests" as Tests
 }
 
-cloud "jsDelivr CDN" as Cdn {
-  component "Bootstrap 5.3.3 CSS" as Bootstrap
-}
-Html --> Bootstrap : CSS framework link
+cloud "InfinityFree" as Host
+cloud "Spotify" as Spotify
 
-package "docs/ — project documentation" {
-  artifact "requirements.md" as Requirements
-  artifact "sitemap.md" as Sitemap
-  artifact "wireframes.md" as Wireframes
-  artifact "diagrams/sequence.puml" as Sequence
-  artifact "diagrams/component.puml" as Components
-  Requirements ..> Sitemap : informs
-  Requirements ..> Wireframes : informs
-  Requirements ..> Sequence : constrains
-  Requirements ..> Components : describes
-}
+Visitor --> Pages : opens
+Pages --> App : module boot
+Pages --> Loader : near viewport
+Loader --> Voxel : dynamic import
+Voxel --> Vendor : Three.js
+App --> Trans : imports
+App --> PageCopy : imports
+App --> Arcade : imports
+App --> Content : fetches
+App --> Audio : Web Audio samples
+App --> Fonts : CSS font faces
+PageModules --> App : reads window.siteText
+PageModules --> Audio : sequencer drums
+PageModules --> Spotify : iframe after click
+PageModules --> Media : optional video
 
-note right of Data
-  Music array is empty until
-  selections are supplied.
-  Instrument samples are bundled
-  locally (CC BY 3.0 / public
-  domain); arcade visuals are
-  generated locally.
-end note
-
-note right of Htdocs
-  Upload the contents of public/
-  to htdocs/. No backend, account,
-  database, or secret is needed.
-end note
-
-note bottom of Arcade
-  Games pause when hidden, blurred,
-  paused, or switched. Instrument
-  keys are blocked while a game runs.
-end note
-
+Build --> Pages : renders
+VendorBuild --> Vendor : copies/bundles
+MediaBuild --> Media : converts owner sources
+Checks --> Build : validates output
+Checks --> Pages : validates markup
+Checks --> Content : validates data
+Tests --> Pages : browser checks
+Pages --> Host : deployed to htdocs/
+Host --> Visitor : serves static files
 @enduml
