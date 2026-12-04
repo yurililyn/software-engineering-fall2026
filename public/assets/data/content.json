@@ -1,0 +1,60 @@
+{
+  "profile": {
+    "role": {
+      "en": "Beginner game developer · IT student",
+      "ru": "Начинающий гейм-разработчик · студент IT",
+      "kz": "Бастауыш гейм-әзірлеуші · IT студенті"
+    },
+    "bio": {
+      "en": "I am learning to build small browser games and interactive experiments, one project at a time.",
+      "ru": "Учусь создавать небольшие браузерные игры и интерактивные эксперименты — проект за проектом.",
+      "kz": "Шағын браузерлік ойындар мен интерактивті эксперименттер жасауды үйреніп келемін — жоба сайын."
+    }
+  },
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "username": "yurililyn",
+      "url": "https://github.com/yurililyn"
+    }
+  ],
+  "games": [
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "genre": "action-rpg",
+      "genreLabel": "genres.actionRpg",
+      "artTitle": "ELDEN RING"
+    },
+    {
+      "id": "dark-souls-iii",
+      "title": "Dark Souls III",
+      "genre": "action-rpg",
+      "genreLabel": "genres.actionRpg",
+      "artTitle": "DARK SOULS III"
+    },
+    {
+      "id": "counter-strike-2",
+      "title": "Counter-Strike 2",
+      "genre": "shooter",
+      "genreLabel": "genres.shooter",
+      "artTitle": "COUNTER-STRIKE 2"
+    },
+    {
+      "id": "minecraft",
+      "title": "Minecraft",
+      "genre": "sandbox",
+      "genreLabel": "genres.sandbox",
+      "artTitle": "MINECRAFT"
+    },
+    {
+      "id": "terraria",
+      "title": "Terraria",
+      "genre": "sandbox",
+      "genreLabel": "genres.sandbox",
+      "artTitle": "TERRARIA"
+    }
+  ],
+  "music": []
+}
