@@ -1,28 +1,33 @@
 {
   "profile": {
     "role": {
-      "en": "Beginner game developer · IT student",
-      "ru": "Начинающий гейм-разработчик · студент IT",
-      "kz": "Бастауыш гейм-әзірлеуші · IT студенті"
+      "en": "An ordinary IT student",
+      "ru": "Обычный студент IT",
+      "kz": "Қарапайым IT студенті"
     },
     "bio": {
-      "en": "I am learning to build small browser games and interactive experiments, one project at a time.",
-      "ru": "Учусь создавать небольшие браузерные игры и интерактивные эксперименты — проект за проектом.",
-      "kz": "Шағын браузерлік ойындар мен интерактивті эксперименттер жасауды үйреніп келемін — жоба сайын."
+      "en": "I'm just a guy who likes to play video games, listen to and play music, and create something new while exploring new technologies.",
+      "ru": "Я просто парень, которому нравится играть в видеоигры, слушать и играть музыку и создавать что-то новое, осваивая новые технологии.",
+      "kz": "Мен жай ғана видеоойындар ойнағанды, музыка тыңдап ойнағанды және жаңа технологияларды меңгере отырып жаңа нәрсе жасағанды ұнататын жігітпін."
     }
   },
-  "socials": [
-    {
-      "id": "github",
-      "label": "GitHub",
-      "username": "yurililyn",
-      "url": "https://github.com/yurililyn"
+  "bgm": {
+    "defaultTrack": {
+      "title": "Sunlit Clearing Ambiance & Music",
+      "artist": "Ghibli Inspired Pixel Forest",
+      "src": "./assets/audio/bgm/sunlit-clearing-ambiance.mp3"
+    },
+    "petsTrack": {
+      "title": "silly cat",
+      "artist": "Carpe; sakuracloud",
+      "src": "./assets/audio/bgm/silly-cat.mp3"
     }
-  ],
+  },
   "spotify": {
     "playlistId": "586hukISre09Y4rWZLzbcP",
     "playlistUrl": "https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP",
-    "embedUrl": "https://open.spotify.com/embed/playlist/586hukISre09Y4rWZLzbcP?utm_source=generator&theme=0"
+    "embedUrl": "https://open.spotify.com/embed/playlist/586hukISre09Y4rWZLzbcP?utm_source=generator&theme=0",
+    "iframeApiUrl": "https://open.spotify.com/embed/iframe-api/v1"
   },
   "favoriteGames": [
     {
@@ -65,77 +70,130 @@
     {
       "title": "Mari",
       "artist": "Loser64",
-      "duration": "1:49"
+      "duration": "1:49",
+      "energy": 0.68,
+      "bpm": 122,
+      "spotifyUri": "spotify:track:3kho5t1o630EuSiJUW9uVH"
     },
     {
       "title": "don't leave her waiting",
       "artist": "Loser64",
-      "duration": "2:39"
+      "duration": "2:39",
+      "energy": 0.44,
+      "bpm": 88,
+      "spotifyUri": "spotify:track:2O7PdZob76EgXfZACSQ1Z6"
     },
     {
       "title": "leave",
       "artist": "h4rtbrkr",
-      "duration": "1:41"
+      "duration": "1:41",
+      "energy": 0.72,
+      "bpm": 128,
+      "spotifyUri": "spotify:track:7AoqOkmtaIQV5xjSChQs4g"
     },
     {
       "title": "its what you do",
       "artist": "h4rtbrkr",
-      "duration": "1:04"
+      "duration": "1:04",
+      "energy": 0.88,
+      "bpm": 144,
+      "spotifyUri": "spotify:track:73aVA18SdHBWDAYcPQUNlb"
     },
     {
       "title": "Last Goodbye",
       "artist": "nos3bleeed",
-      "duration": "3:06"
+      "duration": "3:06",
+      "energy": 0.48,
+      "bpm": 92,
+      "spotifyUri": "spotify:track:5eawENMZcFUDEqs7sq3Mak"
     },
     {
       "title": "catcher",
       "artist": "Loser64",
-      "duration": "4:01"
+      "duration": "4:01",
+      "energy": 0.62,
+      "bpm": 112,
+      "spotifyUri": "spotify:track:6cN9B94HsZj4TM6osmNxxM"
     },
     {
       "title": "go against the grain",
-      "artist": "Eblehh",
-      "duration": "1:18"
+      "artist": "blehh",
+      "duration": "1:18",
+      "energy": 0.94,
+      "bpm": 154,
+      "spotifyUri": "spotify:track:30HNANkTBauUjoBofaEwJ1"
     },
     {
       "title": "Graveyard",
       "artist": "h4rtbrkr",
-      "duration": "1:32"
+      "duration": "1:32",
+      "energy": 0.86,
+      "bpm": 140,
+      "spotifyUri": "spotify:track:3IYSRYffWsYyaIAqRRb8YJ"
     },
     {
       "title": "Younger Than You",
       "artist": "Whirr",
-      "duration": "4:29"
+      "duration": "4:29",
+      "energy": 0.56,
+      "bpm": 102,
+      "spotifyUri": "spotify:track:079RTKdIkyTvNOwBzRvoh7"
     },
     {
       "title": "Flesh",
       "artist": "Sleepwalk",
-      "duration": "3:16"
+      "duration": "3:16",
+      "energy": 0.91,
+      "bpm": 148,
+      "spotifyUri": "spotify:track:4LP9nAAiWGF9Z343uIopF5"
     },
     {
       "title": "Dayflower",
       "artist": "Cathedral Bells",
-      "duration": "2:53"
+      "duration": "2:53",
+      "energy": 0.74,
+      "bpm": 126,
+      "spotifyUri": "spotify:track:3Y3uR7Fd2yVBLHmgsqmZnS"
     },
     {
       "title": "Once then we'll be free",
       "artist": "Wisp",
-      "duration": "3:23"
+      "duration": "3:23",
+      "energy": 0.54,
+      "bpm": 98,
+      "spotifyUri": "spotify:track:654f3RV4IZdpvH189db8mQ"
     },
     {
       "title": "Солнце в глаз",
       "artist": "HEAVY PLANE",
-      "duration": "3:54"
+      "duration": "3:54",
+      "energy": 0.89,
+      "bpm": 142,
+      "spotifyUri": "spotify:track:0xDqrwAXruGACldI3vKN5n"
     },
     {
       "title": "Сон",
       "artist": "HEAVY PLANE",
-      "duration": "3:53"
+      "duration": "3:53",
+      "energy": 0.42,
+      "bpm": 84,
+      "spotifyUri": "spotify:track:6OIqpRoOSa4nxyC0Z04kZu"
     },
     {
       "title": "it's all i know",
       "artist": "Crustsox",
-      "duration": "2:58"
+      "duration": "2:58",
+      "energy": 0.76,
+      "bpm": 130,
+      "spotifyUri": "spotify:track:0CmFEtVS7Qfl34wA9fZVUk"
     }
-  ]
+  ],
+  "pets": {
+    "bwCatSlots": 5,
+    "dogSlots": 5,
+    "greyCatSlots": 5
+  },
+  "photography": {
+    "slotCount": 7
+  }
 }

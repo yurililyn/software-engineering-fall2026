@@ -1,30 +1,30 @@
-      <section class="page-intro section-shell" aria-labelledby="page-title">
-        <div class="page-intro-grid">
+      <section class="page page-favorites" aria-labelledby="page-title">
+        <div class="page-head">
           <div>
-            <p class="eyebrow"><span>03</span><span data-i18n="favorites.eyebrow">Keepers</span></p>
+            <p class="kicker"><span>02</span><span data-i18n="favorites.eyebrow">Keepers</span></p>
             <h1 id="page-title" data-i18n="page.favoriteGames.heading">Favorite games</h1>
-            <p class="page-lede" data-i18n="page.favoriteGames.intro">Five worlds I keep returning to. This is a plain list: no filters, no random picker, no pop-up. Just the games and the reasons they stay installed.</p>
-            <a class="btn btn-primary" href="./games.html"><span data-i18n="page.favoriteGames.arcade">Play the arcade</span><span aria-hidden="true">→</span></a>
           </div>
-          <div class="voxel-stage" data-voxel="favorites" aria-hidden="true">
-            <canvas class="voxel-canvas"></canvas>
-            <span class="voxel-fallback">SAVE</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="favorites" class="content-section section-shell" aria-labelledby="favorites-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>01</span><span data-i18n="favorites.listEyebrow">The short list</span></p>
-            <h2 id="favorites-title" data-i18n="favorites.title">Games I play</h2>
-          </div>
-          <p class="section-intro" data-i18n="favorites.intro">Different worlds, one list. Each entry keeps a pixel-art fallback until an owner-supplied gameplay clip is added.</p>
+          <p class="favorites-head-hint" data-i18n="favorites.hoverHint">Hover a cover to preview gameplay once clips are added.</p>
         </div>
 
-        <p id="content-status" class="content-status" role="status" hidden></p>
-        <div id="favorites-list" class="favorites-list" data-favorites-list aria-label="Favorite games" data-i18n-aria-label="favorites.listLabel">
+        <div class="favorites-stage">
+          <div class="favorites-grid" data-favorites-grid role="list" aria-label="Favorite games" data-i18n-aria-label="favorites.listLabel">
 {{favoriteGames}}
+          </div>
+
+          <aside class="favorite-bar" data-favorite-detail aria-live="polite">
+            <div class="favorite-bar-meta">
+              <p class="panel-tag">SELECTED / <span data-favorite-index>01</span><span class="favorite-total"> / {{favoriteCount}}</span></p>
+              <div class="favorite-bar-heading">
+                <h2 data-favorite-title>Elden Ring</h2>
+                <p class="favorite-genre" data-favorite-genre>Action RPG</p>
+              </div>
+            </div>
+            <p class="favorite-note" data-i18n="favorites.note">No ranking, no scores, no fake metrics. These are simply the games I enjoy.</p>
+            <div class="carousel-controls">
+              <button type="button" class="icon-button" data-carousel-prev aria-label="Previous game" data-i18n-aria-label="a11y.previous">←</button>
+              <button type="button" class="icon-button" data-carousel-next aria-label="Next game" data-i18n-aria-label="a11y.next">→</button>
+            </div>
+          </aside>
         </div>
-        <p class="favorites-note" data-i18n="favorites.note">No ranking, no scores, no fake metrics. These are simply the games I enjoy.</p>
       </section>

@@ -3,9 +3,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="{{description}}">
-    <meta name="theme-color" content="#07060d">
+    <meta name="theme-color" content="#0b0c0f">
 {{robots}}
     <meta property="og:title" content="{{title}}">
     <meta property="og:description" content="{{description}}">
@@ -30,10 +30,13 @@
     <link rel="stylesheet" href="./assets/css/pages.css?v={{assetVersion}}">
   </head>
   <body data-page="{{page}}">
+    <div class="pixel-field" aria-hidden="true"><canvas id="pixel-field"></canvas></div>
+    <div class="page-transition" data-page-transition aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     {{header}}
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" class="app-main" tabindex="-1">
 {{content}}
     </main>
+{{bgmWidget}}
     {{footer}}
     {{scripts}}
   </body>

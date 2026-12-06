@@ -1,0 +1,46 @@
+      <section class="page page-photography" aria-labelledby="page-title">
+        <div class="landscape-backdrop" aria-hidden="true">
+          <canvas class="landscape-canvas" data-landscape-canvas width="320" height="180"></canvas>
+        </div>
+
+        <div class="page-head">
+          <div>
+            <p class="kicker"><span>05</span><span data-i18n="photography.eyebrow">Through the lens</span></p>
+            <h1 id="page-title" data-i18n="page.photography.heading">Photography</h1>
+            <p class="photography-subtitle" data-i18n="photography.subtitle">Photos I take just to capture the beauty of this world.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="mini-button photography-strip-toggle" data-photo-strip-toggle aria-pressed="false" data-i18n="photography.hideStrip">Hide photos</button>
+            <div class="mood-switch" role="group" aria-label="Landscape sky mood" data-i18n-aria-label="a11y.landscapeMood">
+              <button type="button" class="mood-button is-active" data-mood="sunset" aria-pressed="true" data-i18n="photography.moodSunset">Sunset</button>
+              <button type="button" class="mood-button" data-mood="night" aria-pressed="false" data-i18n="photography.moodNight">Night</button>
+              <button type="button" class="mood-button" data-mood="dawn" aria-pressed="false" data-i18n="photography.moodDawn">Dawn</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="photography-view-spacer" aria-hidden="true"></div>
+
+        <div class="photography-workspace" data-photography-strip>
+          <div class="photo-grid photography-grid" data-photography-grid>
+{{photoSlots}}
+          </div>
+        </div>
+
+        <div class="photo-lightbox" data-photo-lightbox role="dialog" aria-modal="true" aria-labelledby="photo-lightbox-title" hidden>
+          <div class="photo-lightbox-backdrop" data-lightbox-close></div>
+          <div class="photo-lightbox-panel">
+            <div class="photo-lightbox-head">
+              <h2 id="photo-lightbox-title" class="photo-lightbox-title" data-lightbox-title></h2>
+              <button type="button" class="icon-button" data-lightbox-close aria-label="Close preview" data-i18n-aria-label="a11y.closePreview">×</button>
+            </div>
+            <div class="photo-lightbox-stage">
+              <img class="lightbox-img" data-lightbox-img src="" alt="">
+            </div>
+            <div class="photo-lightbox-actions">
+              <button type="button" class="mini-button" data-lightbox-prev data-i18n="a11y.previous">Previous</button>
+              <button type="button" class="mini-button" data-lightbox-next data-i18n="a11y.next">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>

@@ -1,35 +1,26 @@
     <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="./index.html" aria-label="Khan Maksim home">
-          <span class="brand-mark" aria-hidden="true">KM</span>
-          <span class="brand-text">
-            <span class="brand-name">Khan Maksim</span>
-            <span class="brand-tag">Arcade</span>
-          </span>
-        </a>
+      <a class="brand" href="./index.html" aria-label="My Personal Site home" data-i18n-aria-label="a11y.brandHome">
+        <span class="brand-mark" aria-hidden="true">KM</span>
+        <span class="brand-name" data-i18n="brand.title">My Personal Site</span>
+      </a>
 
-        <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
+      <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
 {{nav}}
-        </nav>
+      </nav>
 
-        <div class="header-tools">
-          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status.online">Online</span></p>
-          <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
-            <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
-          </button>
-          <div class="accent-switcher" role="group" aria-label="Accent color" data-i18n-aria-label="a11y.accent">
-            <button type="button" data-accent="lime" aria-pressed="true" aria-label="Lime accent" data-i18n-aria-label="a11y.accentLime"><span></span></button>
-            <button type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent" data-i18n-aria-label="a11y.accentViolet"><span></span></button>
-            <button type="button" data-accent="cyan" aria-pressed="false" aria-label="Cyan accent" data-i18n-aria-label="a11y.accentCyan"><span></span></button>
-          </div>
-          <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <button type="button" data-language="ru" aria-pressed="false">RU</button>
-            <button type="button" data-language="kz" aria-pressed="false">KZ</button>
-          </div>
+      <div class="header-tools">
+        <button type="button" class="sfx-toggle" data-sfx-toggle aria-pressed="true" aria-label="Toggle sound effects" data-i18n-aria-label="a11y.sfx">
+          <span class="sfx-toggle-dot" aria-hidden="true"></span><span>SFX</span>
+        </button>
+        <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
+          <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
+        </button>
+        <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+          <button type="button" data-language="kz" aria-pressed="false">KZ</button>
         </div>
       </div>
     </header>

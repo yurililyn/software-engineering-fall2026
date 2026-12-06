@@ -1,0 +1,91 @@
+      <section class="page page-pets" aria-labelledby="page-title">
+        <div class="page-head">
+          <div>
+            <p class="kicker"><span>04</span><span data-i18n="pets.eyebrow">Furry friends</span></p>
+            <h1 id="page-title" data-i18n="page.pets.heading">My Pets</h1>
+          </div>
+          <div class="pets-hud">
+            <span class="pet-counter" aria-live="polite"><span data-i18n="pets.counter">Pets given</span>: <strong data-pet-count>0</strong></span>
+            <button type="button" class="mini-button pet-tool-btn" data-pets-treat>
+              <svg class="pet-tool-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="#14101c" d="M2 5h3v1h6V5h3v2h-1v2h1v2h-3v-1H5v1H2V9h1V7H2z"/>
+                <path fill="#d4ccc0" d="M3 6h2v1h6V6h2v1h-1v2h1v1h-2V9H5v1H3V9h1V7H3z"/>
+                <path fill="#ebe5da" d="M3 6h2v1H3zm8 0h2v1h-2zM5 7h6v1H5z"/>
+              </svg>
+              <span data-i18n="pets.treat">Toss treat</span>
+            </button>
+            <button type="button" class="mini-button pet-tool-btn" data-pets-toy>
+              <svg class="pet-tool-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="#14101c" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"/>
+                <path fill="#a36e82" d="M5 3h6v1h2v7h-1v1h-1v1H5v-1H4v-1H3V4h2z"/>
+                <path fill="#c99eae" d="M5 4h3v1H5zm-1 2h2v1H4zm4-1h3v1H8z"/>
+                <path fill="#6e4254" d="M4 9h3v1H4zm3-2h4v1H7zm1 3h4v1H8z"/>
+                <path fill="#c99eae" d="M12 12h2v1h1v1h-2v-1h-1z"/>
+              </svg>
+              <span data-i18n="pets.toy">Yarn ball</span>
+            </button>
+            <button type="button" class="mini-button" data-pets-call data-i18n="pets.call">Call pets</button>
+            <button type="button" class="mini-button" data-pets-sound aria-pressed="true" data-i18n="pets.soundOn">Sound: On</button>
+          </div>
+        </div>
+
+        <div class="pets-workspace">
+          <div class="pets-banner">
+            <div class="pets-tabs" role="tablist" aria-label="Pet photo collections" data-i18n-aria-label="a11y.petTabs">
+              <button type="button" id="pets-tab-bw-cat" class="pets-tab is-active" role="tab" aria-selected="true" aria-controls="pets-panel-bw-cat" data-pets-tab="bw-cat" data-i18n="pets.tabBwCat">Tosha</button>
+              <button type="button" id="pets-tab-dog" class="pets-tab" role="tab" aria-selected="false" aria-controls="pets-panel-dog" data-pets-tab="dog" data-i18n="pets.tabDog">Motya</button>
+              <button type="button" id="pets-tab-grey-cat" class="pets-tab" role="tab" aria-selected="false" aria-controls="pets-panel-grey-cat" data-pets-tab="grey-cat" data-i18n="pets.tabGreyCat">Zyabrick</button>
+            </div>
+            <div class="pets-profile-pill" data-pet-profile>
+              <span class="pets-profile-dot" aria-hidden="true"></span>
+              <span data-pet-bio data-i18n="pets.bioBwCat">Tuxedo boss · naps loudly</span>
+              <span class="pets-mood-tag" data-pet-mood data-i18n="pets.moodWalk">Exploring</span>
+            </div>
+            <p class="pets-tip" data-i18n="pets.tip">Click Tosha, Motya, or Zyabrick to pet them, drag them around, or toss a treat and yarn ball.</p>
+          </div>
+
+          <div class="pets-gallery-scroll">
+            <div id="pets-panel-bw-cat" class="photo-grid" role="tabpanel" aria-labelledby="pets-tab-bw-cat" data-pets-panel="bw-cat">
+{{bwCatSlots}}
+            </div>
+            <div id="pets-panel-dog" class="photo-grid" role="tabpanel" aria-labelledby="pets-tab-dog" data-pets-panel="dog" hidden>
+{{dogSlots}}
+            </div>
+            <div id="pets-panel-grey-cat" class="photo-grid" role="tabpanel" aria-labelledby="pets-tab-grey-cat" data-pets-panel="grey-cat" hidden>
+{{greyCatSlots}}
+            </div>
+          </div>
+        </div>
+
+        <div class="pet-playground" data-pet-playground>
+          <button type="button" class="pet-entity" data-pet="bw-cat" aria-label="Pet or drag Tosha" data-i18n-aria-label="a11y.petBwCat">
+            <span class="pet-bubble" data-pet-bubble aria-live="polite"></span>
+            <canvas class="pet-canvas" width="24" height="24" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" class="pet-entity" data-pet="dog" aria-label="Pet or drag Motya" data-i18n-aria-label="a11y.petDog">
+            <span class="pet-bubble" data-pet-bubble aria-live="polite"></span>
+            <canvas class="pet-canvas" width="24" height="24" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" class="pet-entity is-small" data-pet="grey-cat" aria-label="Pet or drag Zyabrick" data-i18n-aria-label="a11y.petGreyCat">
+            <span class="pet-bubble" data-pet-bubble aria-live="polite"></span>
+            <canvas class="pet-canvas" width="24" height="24" aria-hidden="true"></canvas>
+          </button>
+        </div>
+
+        <div class="photo-lightbox" data-photo-lightbox role="dialog" aria-modal="true" aria-labelledby="pets-lightbox-title" hidden>
+          <div class="photo-lightbox-backdrop" data-lightbox-close></div>
+          <div class="photo-lightbox-panel">
+            <div class="photo-lightbox-head">
+              <h2 id="pets-lightbox-title" class="photo-lightbox-title" data-lightbox-title></h2>
+              <button type="button" class="icon-button" data-lightbox-close aria-label="Close preview" data-i18n-aria-label="a11y.closePreview">×</button>
+            </div>
+            <div class="photo-lightbox-stage">
+              <img class="lightbox-img" data-lightbox-img src="" alt="">
+            </div>
+            <div class="photo-lightbox-actions">
+              <button type="button" class="mini-button" data-lightbox-prev data-i18n="a11y.previous">Previous</button>
+              <button type="button" class="mini-button" data-lightbox-next data-i18n="a11y.next">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>

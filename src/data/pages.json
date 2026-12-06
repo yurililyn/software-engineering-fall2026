@@ -3,33 +3,25 @@
     "file": "index.html",
     "nav": "home",
     "i18nKey": "home",
-    "title": "Khan Maksim — Game & Instrument Lab",
-    "description": "The personal lab of Khan Maksim: beginner game developer, IT student, and music instrument tinkerer.",
+    "title": "My Personal Site — Khan Maksim",
+    "description": "The personal site of Khan Maksim: interactive experiments, instrument simulators, favorite games, music, pets, and photography.",
     "script": null
   },
   "simulators": {
     "file": "simulators.html",
     "nav": "simulators",
     "i18nKey": "simulators",
-    "title": "Instrument Simulators — Khan Maksim",
+    "title": "Instrument Simulators — My Personal Site",
     "description": "Play a sampled guitar, piano, and drum kit, then build a beat in the browser step sequencer.",
     "script": "sequencer.js"
-  },
-  "games": {
-    "file": "games.html",
-    "nav": "arcade",
-    "i18nKey": "games",
-    "title": "Arcade — Khan Maksim",
-    "description": "Three original browser mini-games: Dino Run, Snake, and Racer.",
-    "script": null
   },
   "favoriteGames": {
     "file": "favorite-games.html",
     "source": "favorite-games",
     "nav": "favorites",
     "i18nKey": "favoriteGames",
-    "title": "Favorite Games — Khan Maksim",
-    "description": "Five games Khan Maksim keeps returning to, with room for owner-supplied gameplay backgrounds.",
+    "title": "Favorite Games — My Personal Site",
+    "description": "Five favorite games displayed side by side with cover artwork and hover gameplay video support.",
     "script": "favorites.js"
   },
   "music": {
@@ -37,16 +29,32 @@
     "source": "favorite-music",
     "nav": "music",
     "i18nKey": "music",
-    "title": "Favorite Music — Khan Maksim",
-    "description": "A fifteen-track playlist on repeat, with an optional click-to-load Spotify player.",
+    "title": "Favorite Music — My Personal Site",
+    "description": "A fifteen-track pixel cassette shelf on repeat, with an optional click-to-load Spotify player.",
     "script": "music.js"
+  },
+  "pets": {
+    "file": "pets.html",
+    "nav": "pets",
+    "i18nKey": "pets",
+    "title": "My Pets — My Personal Site",
+    "description": "An interactive pixel cat and dog playground alongside photo frames for my pets and favorite cats and dogs.",
+    "script": "pets.js"
+  },
+  "photography": {
+    "file": "photography.html",
+    "nav": "photography",
+    "i18nKey": "photography",
+    "title": "Photography — My Personal Site",
+    "description": "An animated pixel landscape view framing personal photography captured around the world.",
+    "script": "photography.js"
   },
   "404": {
     "file": "404.html",
     "nav": null,
     "i18nKey": "notFound",
-    "title": "Page Not Found — Khan Maksim",
-    "description": "This page does not exist. Return to Khan Maksim's personal site.",
+    "title": "Page Not Found — My Personal Site",
+    "description": "This page does not exist. Return to My Personal Site.",
     "robots": "noindex",
     "script": null
   }
