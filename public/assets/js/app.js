@@ -1,5 +1,9 @@
-import { initializeArcade } from "./arcade.js";
+import { initializeBgPlayer } from "./bg-player.js";
+import { initializePageTransition } from "./page-transition.js";
+import { initializePixelField } from "./pixel-field.js";
 import { pageTranslations } from "./page-copy.js";
+import { initializeSfx } from "./sfx.js";
+import { initializeTextFx } from "./text-fx.js";
 import { translations } from "./translations.js";
 
 for (const [language, entries] of Object.entries(pageTranslations)) {
@@ -7,36 +11,61 @@ for (const [language, entries] of Object.entries(pageTranslations)) {
 }
 
 const supportedLanguages = Object.keys(translations);
-const accentOptions = ["lime", "violet", "cyan"];
-const localeMap = { en: "en-GB", ru: "ru-RU", kz: "kk-KZ" };
-
 const state = {
   language: "en",
-  accent: "lime",
   profile: null,
-  socials: [],
 };
 
-let navigationObserver;
 let audioContext;
 let instrumentCompressor;
 let activeChordButton = null;
 let guitarPreset = "acoustic";
+let guitarDistortion = false;
 let guitarBindings = new Map();
 let guitarDragActive = false;
 const pluckBufferCache = new Map();
 let guitarBus = null;
+const activeGuitarVoices = [];
 let noiseBufferCache = null;
-let activeInstrument = "guitar";
+let activeInstrument = "overview";
 let pianoBaseOctave = 4;
+let pianoMode = "chords";
 let pianoStatusMidi = null;
 let pianoStatusKey = "";
+const pianoChordHeld = new Map();
+const pianoChordPointerHeld = new Map();
+const pianoChordMap = new Map([
+  ["q", { name: "E", semitones: [-8, -4, -1, 4] }],
+  ["w", { name: "F", semitones: [-7, -3, 0, 5] }],
+  ["e", { name: "F#", semitones: [-6, -2, 1, 6] }],
+  ["r", { name: "G", semitones: [-5, -1, 2, 7] }],
+  ["t", { name: "Em", semitones: [-8, -5, -1, 4] }],
+  ["y", { name: "Fm", semitones: [-7, -4, 0, 5] }],
+  ["u", { name: "F#m", semitones: [-6, -3, 1, 6] }],
+  ["i", { name: "Gm", semitones: [-5, -2, 2, 7] }],
+  ["a", { name: "G#", semitones: [-4, 0, 3, 8] }],
+  ["s", { name: "A", semitones: [-3, 1, 4, 9] }],
+  ["d", { name: "A#", semitones: [-2, 2, 5, 10] }],
+  ["f", { name: "B", semitones: [-1, 3, 6, 11] }],
+  ["g", { name: "G#m", semitones: [-4, -1, 3, 8] }],
+  ["h", { name: "Am", semitones: [-3, 0, 4, 9] }],
+  ["j", { name: "A#m", semitones: [-2, 1, 5, 10] }],
+  ["k", { name: "Bm", semitones: [-1, 2, 6, 11] }],
+  ["z", { name: "C", semitones: [0, 4, 7, 12] }],
+  ["x", { name: "C#", semitones: [1, 5, 8, 13] }],
+  ["c", { name: "D", semitones: [2, 6, 9, 14] }],
+  ["v", { name: "D#", semitones: [3, 7, 10, 15] }],
+  ["b", { name: "Cm", semitones: [0, 3, 7, 12] }],
+  ["n", { name: "C#m", semitones: [1, 4, 8, 13] }],
+  ["m", { name: "Dm", semitones: [2, 5, 9, 14] }],
+  [",", { name: "D#m", semitones: [3, 6, 10, 15] }],
+]);
 let drumStatusPad = null;
 let drumPreset = "studio";
 let drumBus = null;
-let drumImpulseCache = null;
 const saturationCurveCache = new Map();
 const guitarSampleNotes = [40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84];
+const guitarElectricSampleNotes = [40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84];
 const pianoSampleNotes = [36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88];
 const drumSampleMap = {
   kick: { file: "kick", gain: 0.95 },
@@ -59,7 +88,6 @@ const sampleFetchPromises = new Map();
 const sampleDecodePromises = new Map();
 const sampleFailures = new Set();
 let samplePreloadStarted = false;
-let arcadeController = null;
 const pianoVoices = new Map();
 const pianoKeyboardHeld = new Set();
 const pianoPointerHeld = new Map();
@@ -94,6 +122,12 @@ function text(key) {
 
 window.siteText = text;
 
+function emitInstrument(instrument, action, detail = {}) {
+  window.dispatchEvent(new CustomEvent("studio:instrument", {
+    detail: { instrument, action, ...detail },
+  }));
+}
+
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
@@ -116,6 +150,7 @@ function applyFx(enabled, persist = true) {
       // The choice still applies for the current visit.
     }
   }
+  window.dispatchEvent(new CustomEvent("site:fx", { detail: { enabled: on } }));
 }
 
 function initializeFx() {
@@ -180,8 +215,6 @@ function setLanguage(language) {
   }
   translateStaticContent();
   renderProfile();
-  updateLocalTime();
-  arcadeController?.refresh();
   window.dispatchEvent(new CustomEvent("site:language", { detail: { language: state.language } }));
 }
 
@@ -195,32 +228,6 @@ function initializeLanguage() {
   setLanguage(savedLanguage);
 }
 
-function applyAccent(accent, persist = true) {
-  const next = accentOptions.includes(accent) ? accent : "lime";
-  state.accent = next;
-  document.documentElement.dataset.accent = next;
-  document.querySelectorAll(".accent-switcher button[data-accent]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.accent === next));
-  });
-  if (persist) {
-    try {
-      localStorage.setItem("personal-site-accent", next);
-    } catch {
-      // The accent still applies for the current visit.
-    }
-  }
-}
-
-function initializeAccent() {
-  let savedAccent = "lime";
-  try {
-    savedAccent = localStorage.getItem("personal-site-accent") ?? "lime";
-  } catch {
-    savedAccent = "lime";
-  }
-  applyAccent(savedAccent, false);
-}
-
 function renderProfile() {
   const profile = state.profile;
   if (!profile) return;
@@ -228,154 +235,6 @@ function renderProfile() {
   const bio = document.querySelector("#profile-bio");
   if (role) role.textContent = profile.role[state.language] ?? profile.role.en;
   if (bio) bio.textContent = profile.bio[state.language] ?? profile.bio.en;
-}
-
-function setArtTitle(element, value) {
-  element.replaceChildren();
-  String(value).split(/\s+/).filter(Boolean).forEach((word, index) => {
-    if (index > 0) element.append(document.createElement("br"));
-    element.append(document.createTextNode(word));
-  });
-}
-
-function updateLocalTime() {
-  const formatter = new Intl.DateTimeFormat(localeMap[state.language] ?? "en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
-  const value = formatter.format(new Date());
-  const headerTime = document.querySelector("#local-time");
-  const footerTime = document.querySelector("#local-time-footer");
-  if (headerTime) headerTime.textContent = value;
-  if (footerTime) footerTime.textContent = value;
-}
-
-function initializeClock() {
-  updateLocalTime();
-  window.setInterval(updateLocalTime, 1000);
-}
-
-function initializeScrollProgress() {
-  const fill = document.querySelector("#scroll-progress-fill");
-  if (!fill) return;
-  let queued = false;
-
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    fill.style.setProperty("--progress", progress.toFixed(4));
-    queued = false;
-  };
-
-  const queueUpdate = () => {
-    if (queued) return;
-    queued = true;
-    window.requestAnimationFrame(update);
-  };
-
-  window.addEventListener("scroll", queueUpdate, { passive: true });
-  window.addEventListener("resize", queueUpdate);
-  update();
-}
-
-function spawnPixelBurst(event) {
-  if (!effectsEnabled() || event.button !== 0) return;
-  const target = event.target.closest(
-    ".btn, .arcade-card, .chord-button, .guitar-string, .drum-pad, " +
-    ".instrument-tab, .piano-key, .arcade-touch-button, " +
-    ".copy-button, .brand-mark, .fx-toggle, .octave-button, .preset-button, .strum-all, " +
-    ".home-card, .favorite-card, .step-button, .sequencer-toolbar .btn",
-  );
-  if (!target) return;
-
-  const rect = target.getBoundingClientRect();
-  const x = Number.isFinite(event.clientX) ? event.clientX : rect.left + rect.width / 2;
-  const y = Number.isFinite(event.clientY) ? event.clientY : rect.top + rect.height / 2;
-  const burst = document.createElement("span");
-  burst.className = "pixel-burst";
-  burst.style.left = `${x}px`;
-  burst.style.top = `${y}px`;
-  burst.setAttribute("aria-hidden", "true");
-
-  const colors = ["var(--accent)", "var(--accent-2)", "var(--accent-3)"];
-  for (let index = 0; index < 12; index += 1) {
-    const shard = document.createElement("i");
-    const angle = (Math.PI * 2 * index) / 12 + (Math.random() - 0.5) * 0.35;
-    const distance = 16 + Math.random() * 30;
-    shard.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-    shard.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
-    shard.style.setProperty("--delay", `${index * 14}ms`);
-    shard.style.setProperty("--shard-color", colors[index % colors.length]);
-    burst.appendChild(shard);
-  }
-
-  document.body.appendChild(burst);
-  window.setTimeout(() => burst.remove(), 760);
-}
-
-function initializePixelBursts() {
-  document.addEventListener("pointerdown", spawnPixelBurst);
-}
-
-function initializeReveal() {
-  const targets = [
-    ...document.querySelectorAll(
-      ".section-heading, .instrument-lab, .arcade-shell, .github-panel, .page-intro-grid, .home-grid, .favorites-list, .spotify-panel, .track-list, .sequencer-panel",
-    ),
-  ];
-  if (!targets.length) return;
-
-  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
-    targets.forEach((element) => element.classList.add("is-revealed"));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-revealed");
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-
-  targets.forEach((element, index) => {
-    element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
-    if (element.getBoundingClientRect().top < window.innerHeight * 0.94) {
-      element.classList.add("is-revealed");
-      return;
-    }
-    element.classList.add("reveal");
-    observer.observe(element);
-  });
-
-  window.setTimeout(() => {
-    document.querySelectorAll(".reveal:not(.is-revealed)").forEach((element) => {
-      element.classList.add("is-revealed");
-    });
-  }, 4000);
-}
-
-function initializeConsoleTilt() {
-  const consoleElement = document.querySelector(".hero-console");
-  if (!consoleElement) return;
-
-  consoleElement.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || prefersReducedMotion()) return;
-    const rect = consoleElement.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    consoleElement.style.setProperty("--ry", `${x * 8}deg`);
-    consoleElement.style.setProperty("--rx", `${-y * 8}deg`);
-  });
-
-  const reset = () => {
-    consoleElement.style.removeProperty("--ry");
-    consoleElement.style.removeProperty("--rx");
-  };
-  consoleElement.addEventListener("pointerleave", reset);
-  consoleElement.addEventListener("pointercancel", reset);
 }
 
 function getAudioContext() {
@@ -482,6 +341,9 @@ function preloadSampleData() {
   const urls = [];
   guitarSampleNotes.forEach((note) => {
     urls.push(instrumentSampleUrl("guitar/acoustic", `${note}.mp3`));
+    urls.push(instrumentSampleUrl("guitar/distortion", `${note}.mp3`));
+  });
+  guitarElectricSampleNotes.forEach((note) => {
     urls.push(instrumentSampleUrl("guitar/electric", `${note}.mp3`));
   });
   pianoSampleNotes.forEach((note) => urls.push(instrumentSampleUrl("piano", `${note}.mp3`)));
@@ -548,6 +410,32 @@ function getPluckBuffer(context, frequency) {
   return buffer;
 }
 
+function registerGuitarVoice(context, gain, stopFn, start, end) {
+  const now = context.currentTime;
+  for (let i = activeGuitarVoices.length - 1; i >= 0; i -= 1) {
+    if (activeGuitarVoices[i].end <= now) activeGuitarVoices.splice(i, 1);
+  }
+  const maxVoices = guitarPreset === "electric" && guitarDistortion ? 8 : 10;
+  while (activeGuitarVoices.length >= maxVoices) {
+    const oldest = activeGuitarVoices.shift();
+    if (!oldest) break;
+    try {
+      const cutAt = Math.max(now, oldest.start);
+      if (typeof oldest.gain.gain.cancelAndHoldAtTime === "function") {
+        oldest.gain.gain.cancelAndHoldAtTime(cutAt);
+      } else {
+        oldest.gain.gain.cancelScheduledValues(cutAt);
+      }
+      oldest.gain.gain.setValueAtTime(Math.max(0.0001, oldest.gain.gain.value), cutAt);
+      oldest.gain.gain.exponentialRampToValueAtTime(0.0001, cutAt + 0.018);
+      oldest.stopFn(cutAt + 0.022);
+    } catch {
+      // Voice already stopped.
+    }
+  }
+  activeGuitarVoices.push({ gain, stopFn, start, end });
+}
+
 function getGuitarBus(context) {
   if (guitarBus && guitarBus.context === context) return guitarBus;
   const input = context.createGain();
@@ -564,147 +452,198 @@ function getGuitarBus(context) {
   const master = context.createGain();
   master.gain.value = 0.9;
   input.connect(highpass).connect(compressor).connect(master).connect(getInstrumentOutput(context));
-  guitarBus = { context, input, highpass, compressor, master };
+
+  // Shared acoustic tone chain (zero per-note filter allocation)
+  const acousticInput = context.createGain();
+  const body = context.createBiquadFilter();
+  body.type = "peaking";
+  body.frequency.value = 112;
+  body.Q.value = 1.05;
+  body.gain.value = 1.3;
+  const warmth = context.createBiquadFilter();
+  warmth.type = "peaking";
+  warmth.frequency.value = 225;
+  warmth.Q.value = 1.3;
+  warmth.gain.value = 0.7;
+  const acPresence = context.createBiquadFilter();
+  acPresence.type = "peaking";
+  acPresence.frequency.value = 3100;
+  acPresence.Q.value = 1.1;
+  acPresence.gain.value = 1.5;
+  const air = context.createBiquadFilter();
+  air.type = "lowpass";
+  air.frequency.value = 11200;
+  air.Q.value = 0.5;
+  acousticInput.connect(body).connect(warmth).connect(acPresence).connect(air).connect(input);
+
+  // Shared dry clean electric chain tuned for real recorded Karoryfer electric guitar samples
+  const electricCleanInput = context.createGain();
+  const elHp = context.createBiquadFilter();
+  elHp.type = "highpass";
+  elHp.frequency.value = 78;
+  elHp.Q.value = 0.65;
+  const elWarm = context.createBiquadFilter();
+  elWarm.type = "peaking";
+  elWarm.frequency.value = 210;
+  elWarm.Q.value = 0.85;
+  elWarm.gain.value = 1.6;
+  const elSparkle = context.createBiquadFilter();
+  elSparkle.type = "peaking";
+  elSparkle.frequency.value = 2700;
+  elSparkle.Q.value = 0.9;
+  elSparkle.gain.value = 1.4;
+  const elCab = context.createBiquadFilter();
+  elCab.type = "lowpass";
+  elCab.frequency.value = 6400;
+  elCab.Q.value = 0.6;
+  const elTrim = context.createGain();
+  elTrim.gain.value = 0.62;
+  electricCleanInput
+    .connect(elHp)
+    .connect(elWarm)
+    .connect(elSparkle)
+    .connect(elCab)
+    .connect(elTrim)
+    .connect(input);
+
+  // Shared balanced cabinet chain for real FluidR3 GM distortion guitar samples (warm, clean, controlled level)
+  const electricDistInput = context.createGain();
+  const distHp = context.createBiquadFilter();
+  distHp.type = "highpass";
+  distHp.frequency.value = 95;
+  distHp.Q.value = 0.7;
+  const cabLow = context.createBiquadFilter();
+  cabLow.type = "peaking";
+  cabLow.frequency.value = 165;
+  cabLow.Q.value = 0.9;
+  cabLow.gain.value = 2.0;
+  const distMidPush = context.createBiquadFilter();
+  distMidPush.type = "peaking";
+  distMidPush.frequency.value = 1150;
+  distMidPush.Q.value = 0.95;
+  distMidPush.gain.value = 1.6;
+  const distShaper = context.createWaveShaper();
+  distShaper.curve = getSaturationCurve(context, 1.4);
+  distShaper.oversample = "2x";
+  const cabFizzCut = context.createBiquadFilter();
+  cabFizzCut.type = "lowpass";
+  cabFizzCut.frequency.value = 4300;
+  cabFizzCut.Q.value = 0.68;
+  const distTrim = context.createGain();
+  distTrim.gain.value = 0.46;
+  electricDistInput
+    .connect(distHp)
+    .connect(cabLow)
+    .connect(distMidPush)
+    .connect(distShaper)
+    .connect(cabFizzCut)
+    .connect(distTrim)
+    .connect(input);
+
+  guitarBus = {
+    context,
+    input,
+    highpass,
+    compressor,
+    master,
+    acousticInput,
+    electricCleanInput,
+    electricDistInput,
+  };
   return guitarBus;
+}
+
+function getGuitarTargetInput(bus, preset, distorted) {
+  if (preset !== "electric") return bus.acousticInput;
+  return distorted ? bus.electricDistInput : bus.electricCleanInput;
 }
 
 function playAcousticNote(context, bus, frequency, start, volume) {
   const source = context.createBufferSource();
   source.buffer = getPluckBuffer(context, frequency);
   const duration = Math.min(source.buffer.duration, 1.35);
-  const body = context.createBiquadFilter();
-  body.type = "peaking";
-  body.frequency.value = 116;
-  body.Q.value = 1.05;
-  body.gain.value = 1.6;
-  const warmth = context.createBiquadFilter();
-  warmth.type = "peaking";
-  warmth.frequency.value = 235;
-  warmth.Q.value = 1.3;
-  warmth.gain.value = 1;
-  const presence = context.createBiquadFilter();
-  presence.type = "peaking";
-  presence.frequency.value = 2900;
-  presence.Q.value = 1.1;
-  presence.gain.value = 2;
-  const air = context.createBiquadFilter();
-  air.type = "lowpass";
-  air.frequency.value = 11000;
-  air.Q.value = 0.5;
+  const end = start + duration;
   const gain = context.createGain();
   gain.gain.setValueAtTime(0.0001, start);
   gain.gain.exponentialRampToValueAtTime(volume, start + 0.005);
   gain.gain.exponentialRampToValueAtTime(volume * 0.5, start + duration * 0.42);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  source.connect(body).connect(warmth).connect(presence).connect(air).connect(gain).connect(bus.input);
+  gain.gain.exponentialRampToValueAtTime(0.0001, end);
+  source.connect(gain).connect(bus.acousticInput);
   source.start(start);
-  source.stop(start + duration + 0.02);
+  source.stop(end + 0.02);
+  registerGuitarVoice(context, gain, (t) => source.stop(t), start, end + 0.02);
 }
 
-function playElectricNote(context, bus, frequency, start, volume) {
-  const duration = 1;
-  const highpass = context.createBiquadFilter();
-  highpass.type = "highpass";
-  highpass.frequency.value = 95;
-  highpass.Q.value = 0.7;
-  const preGain = context.createGain();
-  preGain.gain.value = 0.55;
-  const shaper = context.createWaveShaper();
-  shaper.curve = getSaturationCurve(context, 1.7);
-  shaper.oversample = "4x";
-  const presence = context.createBiquadFilter();
-  presence.type = "peaking";
-  presence.frequency.value = 1800;
-  presence.Q.value = 0.8;
-  presence.gain.value = 1.8;
-  const cab = context.createBiquadFilter();
-  cab.type = "lowpass";
-  cab.frequency.value = 5200;
-  cab.Q.value = 0.7;
-  const trim = context.createGain();
-  trim.gain.value = 0.6;
+function playElectricNote(context, bus, frequency, start, volume, distorted) {
+  const duration = distorted ? 1.25 : 1.35;
+  const end = start + duration;
   const gain = context.createGain();
+  const peak = distorted ? volume * 0.65 : volume * 0.72;
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + 0.005);
-  gain.gain.exponentialRampToValueAtTime(volume * 0.45, start + duration * 0.35);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  gain.gain.exponentialRampToValueAtTime(peak, start + 0.006);
+  gain.gain.exponentialRampToValueAtTime(peak * (distorted ? 0.56 : 0.44), start + duration * 0.42);
+  gain.gain.exponentialRampToValueAtTime(0.0001, end);
+  gain.connect(getGuitarTargetInput(bus, "electric", distorted));
 
-  [-6, 6].forEach((detune) => {
+  const voices = [
+    { type: "triangle", detune: -3, gain: 0.56 },
+    { type: "sawtooth", detune: 3, gain: 0.24 },
+  ];
+  const oscs = voices.map((v) => {
     const oscillator = context.createOscillator();
-    oscillator.type = "sawtooth";
+    oscillator.type = v.type;
     oscillator.frequency.value = frequency;
-    oscillator.detune.value = detune;
+    oscillator.detune.value = v.detune;
     const level = context.createGain();
-    level.gain.value = 0.5;
-    oscillator.connect(level).connect(highpass);
+    level.gain.value = v.gain;
+    oscillator.connect(level).connect(gain);
     oscillator.start(start);
-    oscillator.stop(start + duration + 0.05);
+    oscillator.stop(end + 0.03);
+    return oscillator;
   });
-  highpass.connect(preGain).connect(shaper).connect(presence).connect(cab).connect(trim).connect(gain).connect(bus.input);
+  registerGuitarVoice(context, gain, (t) => oscs.forEach((o) => o.stop(t)), start, end + 0.03);
 }
 
-function playGuitarSample(context, bus, buffer, rate, start, volume, preset) {
+function getGuitarSampleConfig(preset, distorted) {
+  if (preset !== "electric") {
+    return { folder: "guitar/acoustic", notes: guitarSampleNotes };
+  }
+  if (distorted) {
+    return { folder: "guitar/distortion", notes: guitarSampleNotes };
+  }
+  return { folder: "guitar/electric", notes: guitarElectricSampleNotes };
+}
+
+function playGuitarSample(context, bus, buffer, rate, start, volume, preset, distorted) {
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.playbackRate.value = rate;
 
-  const sustainLimit = preset === "electric" ? 0.85 : 1.35;
+  const sustainLimit = preset === "electric" ? (distorted ? 1.55 : 1.75) : 1.5;
   const audible = Math.min(buffer.duration / rate, sustainLimit);
   const end = start + audible;
+  const peak = preset === "electric" ? (distorted ? volume * 0.72 : volume * 0.8) : volume;
   const gain = context.createGain();
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + 0.004);
-  gain.gain.exponentialRampToValueAtTime(volume * (preset === "electric" ? 0.3 : 0.55), start + audible * 0.42);
+  gain.gain.exponentialRampToValueAtTime(peak, start + 0.004);
+  gain.gain.exponentialRampToValueAtTime(
+    peak * (preset === "electric" ? (distorted ? 0.52 : 0.46) : 0.55),
+    start + audible * 0.5,
+  );
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
-  if (preset === "electric") {
-    const highpass = context.createBiquadFilter();
-    highpass.type = "highpass";
-    highpass.frequency.value = 100;
-    highpass.Q.value = 0.7;
-    const preGain = context.createGain();
-    preGain.gain.value = 0.55;
-    const shaper = context.createWaveShaper();
-    shaper.curve = getSaturationCurve(context, 1.7);
-    shaper.oversample = "4x";
-    const presence = context.createBiquadFilter();
-    presence.type = "peaking";
-    presence.frequency.value = 1800;
-    presence.Q.value = 0.8;
-    presence.gain.value = 1.6;
-    const cab = context.createBiquadFilter();
-    cab.type = "lowpass";
-    cab.frequency.value = 5400;
-    cab.Q.value = 0.7;
-    const trim = context.createGain();
-    trim.gain.value = 0.6;
-    source.connect(highpass).connect(preGain).connect(shaper).connect(presence).connect(cab).connect(trim).connect(gain);
-  } else {
-    const body = context.createBiquadFilter();
-    body.type = "peaking";
-    body.frequency.value = 110;
-    body.Q.value = 1.05;
-    body.gain.value = 1.2;
-    const warmth = context.createBiquadFilter();
-    warmth.type = "peaking";
-    warmth.frequency.value = 220;
-    warmth.Q.value = 1.3;
-    warmth.gain.value = 0.6;
-    const presence = context.createBiquadFilter();
-    presence.type = "peaking";
-    presence.frequency.value = 3200;
-    presence.Q.value = 1.1;
-    presence.gain.value = 1.4;
-    const air = context.createBiquadFilter();
-    air.type = "lowpass";
-    air.frequency.value = 11500;
-    air.Q.value = 0.5;
-    source.connect(body).connect(warmth).connect(presence).connect(air).connect(gain);
-  }
-
-  gain.connect(bus.input);
+  source.connect(gain).connect(getGuitarTargetInput(bus, preset, distorted));
   source.start(start);
   source.stop(end + 0.02);
+  source.addEventListener("ended", () => {
+    try {
+      source.disconnect();
+      gain.disconnect();
+    } catch {
+      // Already cleaned up.
+    }
+  }, { once: true });
+  registerGuitarVoice(context, gain, (t) => source.stop(t), start, end + 0.02);
 }
 
 async function playPluck(frequency, delay = 0, volume = 0.42, startTime = null) {
@@ -727,18 +666,19 @@ async function playPluck(frequency, delay = 0, volume = 0.42, startTime = null) 
   }
 
   const midi = Math.round(69 + 12 * Math.log2(frequency / 440));
-  const folder = guitarPreset === "electric" ? "guitar/electric" : "guitar/acoustic";
-  const sampleNote = nearestSampleNote(guitarSampleNotes, midi);
-  const buffer = await getSampleBuffer(context, instrumentSampleUrl(folder, `${sampleNote}.mp3`));
+  const distorted = guitarPreset === "electric" && guitarDistortion;
+  const sampleConfig = getGuitarSampleConfig(guitarPreset, distorted);
+  const sampleNote = nearestSampleNote(sampleConfig.notes, midi);
+  const buffer = await getSampleBuffer(context, instrumentSampleUrl(sampleConfig.folder, `${sampleNote}.mp3`));
 
   const start = Number.isFinite(startTime)
     ? Math.max(startTime, context.currentTime + 0.004)
     : context.currentTime + Math.max(0, delay);
   const bus = getGuitarBus(context);
   if (buffer) {
-    playGuitarSample(context, bus, buffer, 2 ** ((midi - sampleNote) / 12), start, volume, guitarPreset);
+    playGuitarSample(context, bus, buffer, 2 ** ((midi - sampleNote) / 12), start, volume, guitarPreset, distorted);
   } else if (guitarPreset === "electric") {
-    playElectricNote(context, bus, frequency, start, volume);
+    playElectricNote(context, bus, frequency, start, volume, distorted);
   } else {
     playAcousticNote(context, bus, frequency, start, volume);
   }
@@ -872,15 +812,15 @@ function setPianoKeyPressed(keyLabel, pressed) {
   });
 }
 
-async function startPianoVoice(context, midi) {
+async function startPianoVoice(context, midi, startTime = null, volumeScale = 1) {
   const sampleNote = nearestSampleNote(pianoSampleNotes, midi);
   const buffer = await getSampleBuffer(context, instrumentSampleUrl("piano", `${sampleNote}.mp3`));
-  if (!buffer) return startPianoSynthVoice(context, midi);
-  return startPianoSampleVoice(context, buffer, 2 ** ((midi - sampleNote) / 12));
+  if (!buffer) return startPianoSynthVoice(context, midi, startTime, volumeScale);
+  return startPianoSampleVoice(context, buffer, 2 ** ((midi - sampleNote) / 12), startTime, volumeScale);
 }
 
-function startPianoSampleVoice(context, buffer, rate) {
-  const now = context.currentTime + 0.004;
+function startPianoSampleVoice(context, buffer, rate, startTime = null, volumeScale = 1) {
+  const now = Number.isFinite(startTime) ? Math.max(startTime, context.currentTime + 0.004) : context.currentTime + 0.004;
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.playbackRate.value = rate;
@@ -889,8 +829,9 @@ function startPianoSampleVoice(context, buffer, rate) {
   tone.frequency.value = 15000;
   tone.Q.value = 0.4;
   const gain = context.createGain();
+  const peak = Math.max(0.01, 0.3 * volumeScale);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.3, now + 0.005);
+  gain.gain.exponentialRampToValueAtTime(peak, now + 0.005);
   source.connect(tone).connect(gain).connect(getInstrumentOutput(context));
   const audible = buffer.duration / rate;
   source.start(now);
@@ -901,7 +842,7 @@ function startPianoSampleVoice(context, buffer, rate) {
     release(delay = 0) {
       if (released) return;
       released = true;
-      const releaseAt = context.currentTime + Math.max(0, delay);
+      const releaseAt = Math.max(now + 0.03, context.currentTime + Math.max(0, delay));
       if (typeof gain.gain.cancelAndHoldAtTime === "function") gain.gain.cancelAndHoldAtTime(releaseAt);
       else gain.gain.cancelScheduledValues(releaseAt);
       gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), releaseAt);
@@ -919,8 +860,8 @@ function startPianoSampleVoice(context, buffer, rate) {
   };
 }
 
-function startPianoSynthVoice(context, midi) {
-  const now = context.currentTime;
+function startPianoSynthVoice(context, midi, startTime = null, volumeScale = 1) {
+  const now = Number.isFinite(startTime) ? Math.max(startTime, context.currentTime + 0.004) : context.currentTime;
   const frequency = midiToFrequency(midi);
   const filter = context.createBiquadFilter();
   filter.type = "lowpass";
@@ -928,9 +869,11 @@ function startPianoSynthVoice(context, midi) {
   filter.Q.value = 0.45;
 
   const gain = context.createGain();
+  const peak = Math.max(0.01, 0.24 * volumeScale);
+  const sustain = Math.max(0.005, 0.075 * volumeScale);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.24, now + 0.007);
-  gain.gain.exponentialRampToValueAtTime(0.075, now + 0.24);
+  gain.gain.exponentialRampToValueAtTime(peak, now + 0.007);
+  gain.gain.exponentialRampToValueAtTime(sustain, now + 0.24);
 
   const partials = [
     { ratio: 1, type: "triangle", level: 0.6, detune: 0 },
@@ -1007,12 +950,16 @@ async function pressPianoMidi(midi, keyLabel, button) {
   }
   pianoVoices.get(midi)?.release(0.01);
   pianoVoices.set(midi, voice);
+  const semitone = midi - (pianoBaseOctave + 1) * 12;
+  emitInstrument("piano", "press", { note: midiToNoteName(midi), midi, semitone });
   if (button) button.classList.add("is-pressed");
 }
 
 function releasePianoMidi(midi, keyLabel) {
   setPianoKeyPressed(keyLabel, false);
   if (isPianoMidiHeld(midi)) return;
+  const semitone = midi - (pianoBaseOctave + 1) * 12;
+  emitInstrument("piano", "release", { midi, semitone });
   const voice = pianoVoices.get(midi);
   if (voice) {
     voice.release();
@@ -1020,12 +967,120 @@ function releasePianoMidi(midi, keyLabel) {
   }
 }
 
+function setPianoMidiVisual(midi, pressed) {
+  document.querySelectorAll(`.piano-key[data-midi="${midi}"]`).forEach((el) => {
+    el.classList.toggle("is-pressed", pressed);
+  });
+}
+
+function findPianoChordButton(key) {
+  return [...document.querySelectorAll(".piano-chord-btn")].find((el) => el.dataset.key?.toLowerCase() === key) ?? null;
+}
+
+function isMidiHeldByPianoChord(midi) {
+  for (const entry of pianoChordHeld.values()) {
+    if (entry.midis.some((item) => item.midi === midi)) return true;
+  }
+  return false;
+}
+
+async function pressPianoChord(key, button = null) {
+  const chord = pianoChordMap.get(key);
+  if (!chord) return;
+  const btn = button ?? findPianoChordButton(key);
+  if (btn) btn.classList.add("is-pressed");
+  const status = document.querySelector("#piano-status");
+  if (status) status.textContent = `${chord.name} · ${key.toUpperCase()}`;
+
+  const context = getAudioContext();
+  if (!context) {
+    if (status) status.textContent = text("piano.audioError");
+    return;
+  }
+  if (context.state === "suspended") {
+    try {
+      await context.resume();
+    } catch {
+      if (status) status.textContent = text("piano.audioError");
+      return;
+    }
+  }
+  if (context.state !== "running") return;
+
+  releasePianoChord(key, true);
+  const startBase = context.currentTime + 0.008;
+  const entry = { voices: [], midis: [], timers: [], releaseTimer: null, pressedAt: performance.now(), button: btn };
+  pianoChordHeld.set(key, entry);
+
+  chord.semitones.forEach((semi, idx) => {
+    const midi = getPianoMidi(semi);
+    const delaySec = idx * 0.032;
+    const noteStart = startBase + delaySec;
+    entry.midis.push({ midi, semi });
+    const visTimer = window.setTimeout(() => {
+      if (pianoChordHeld.get(key) !== entry) return;
+      setPianoMidiVisual(midi, true);
+      emitInstrument("piano", "press", { note: midiToNoteName(midi), midi, semitone: semi });
+    }, Math.round(delaySec * 1000));
+    entry.timers.push(visTimer);
+
+    startPianoVoice(context, midi, noteStart, 0.78).then((voice) => {
+      if (!voice) return;
+      if (pianoChordHeld.get(key) !== entry) {
+        voice.release(0);
+        return;
+      }
+      entry.voices.push(voice);
+    });
+  });
+}
+
+function finalizePianoChordRelease(key, entry) {
+  if (pianoChordHeld.get(key) === entry) pianoChordHeld.delete(key);
+  if (entry.releaseTimer) {
+    window.clearTimeout(entry.releaseTimer);
+    entry.releaseTimer = null;
+  }
+  if (entry.button) entry.button.classList.remove("is-pressed");
+  entry.timers.forEach((id) => window.clearTimeout(id));
+  entry.voices.forEach((voice) => voice.release());
+  entry.midis.forEach(({ midi, semi }) => {
+    if (!isMidiHeldByPianoChord(midi) && !isPianoMidiHeld(midi)) {
+      setPianoMidiVisual(midi, false);
+      emitInstrument("piano", "release", { midi, semitone: semi });
+    }
+  });
+}
+
+function releasePianoChord(key, immediate = false) {
+  const entry = pianoChordHeld.get(key);
+  const btn = entry?.button ?? findPianoChordButton(key);
+  if (!entry) {
+    if (btn) btn.classList.remove("is-pressed");
+    return;
+  }
+  if (entry.releaseTimer) {
+    window.clearTimeout(entry.releaseTimer);
+    entry.releaseTimer = null;
+  }
+  const minBloomMs = 340;
+  const remaining = immediate ? 0 : Math.max(0, minBloomMs - (performance.now() - entry.pressedAt));
+  if (remaining > 16) {
+    entry.releaseTimer = window.setTimeout(() => finalizePianoChordRelease(key, entry), remaining);
+    return;
+  }
+  finalizePianoChordRelease(key, entry);
+}
+
 function stopAllPianoNotes() {
   pianoKeyboardHeld.clear();
   pianoPointerHeld.clear();
+  pianoChordPointerHeld.clear();
+  for (const key of [...pianoChordHeld.keys()]) releasePianoChord(key, true);
   pianoVoices.forEach((voice) => voice.release());
   pianoVoices.clear();
-  document.querySelectorAll(".piano-key.is-pressed").forEach((key) => key.classList.remove("is-pressed"));
+  emitInstrument("piano", "releaseAll");
+  document.querySelectorAll(".piano-key.is-pressed, .piano-chord-btn.is-pressed").forEach((key) => key.classList.remove("is-pressed"));
   pianoStatusMidi = null;
   pianoStatusKey = "";
   setPianoStatus();
@@ -1044,67 +1099,36 @@ function getNoiseBuffer(context) {
 
 const drumPresets = {
   studio: {
-    room: 0.14,
-    roomTone: 7200,
-    lowpass: 12500,
+    lowpass: 14200,
     highpass: 28,
-    drive: 1.5,
+    drive: 1.24,
     master: 0.9,
-    decay: 1,
+    decay: 1.24,
+    hatDecay: 1.38,
     pitch: 1,
-    compressor: { threshold: -18, knee: 14, ratio: 3.4, attack: 0.004, release: 0.18 },
+    compressor: { threshold: -18, knee: 16, ratio: 3, attack: 0.005, release: 0.24 },
   },
   punch: {
-    room: 0.05,
-    roomTone: 5200,
-    lowpass: 15000,
-    highpass: 42,
-    drive: 2.4,
-    master: 0.96,
-    decay: 0.72,
-    pitch: 1.05,
-    compressor: { threshold: -24, knee: 8, ratio: 6, attack: 0.002, release: 0.12 },
+    lowpass: 15500,
+    highpass: 34,
+    drive: 1.68,
+    master: 0.92,
+    decay: 1.06,
+    hatDecay: 1.3,
+    pitch: 1.03,
+    compressor: { threshold: -21, knee: 12, ratio: 4.2, attack: 0.003, release: 0.18 },
   },
   lofi: {
-    room: 0.34,
-    roomTone: 3800,
-    lowpass: 5200,
-    highpass: 70,
-    drive: 2.8,
-    master: 0.82,
-    decay: 1.14,
-    pitch: 0.94,
-    compressor: { threshold: -16, knee: 18, ratio: 2.5, attack: 0.01, release: 0.28 },
+    lowpass: 6200,
+    highpass: 56,
+    drive: 1.9,
+    master: 0.85,
+    decay: 1.36,
+    hatDecay: 1.45,
+    pitch: 0.95,
+    compressor: { threshold: -16, knee: 20, ratio: 2.4, attack: 0.01, release: 0.3 },
   },
 };
-
-function createDrumImpulse(context) {
-  if (drumImpulseCache && drumImpulseCache.sampleRate === context.sampleRate) {
-    return drumImpulseCache.buffer;
-  }
-  const duration = 1.6;
-  const length = Math.floor(context.sampleRate * duration);
-  const buffer = context.createBuffer(2, length, context.sampleRate);
-  const reflections = [
-    [0.011, 0.5],
-    [0.023, -0.34],
-    [0.037, 0.27],
-    [0.058, -0.19],
-  ];
-  for (let channel = 0; channel < 2; channel += 1) {
-    const data = buffer.getChannelData(channel);
-    for (let index = 0; index < length; index += 1) {
-      const progress = index / length;
-      data[index] = (Math.random() * 2 - 1) * Math.pow(1 - progress, 2.6) * 0.55;
-    }
-    reflections.forEach(([time, gain]) => {
-      const position = Math.floor((time + channel * 0.004) * context.sampleRate);
-      if (position < length) data[position] += gain;
-    });
-  }
-  drumImpulseCache = { sampleRate: context.sampleRate, buffer };
-  return buffer;
-}
 
 function getSaturationCurve(context, drive) {
   const cacheKey = `${context.sampleRate}:${drive}`;
@@ -1127,8 +1151,6 @@ function applyDrumBusPreset() {
   const compressor = drumBus.compressor;
   drumBus.highpass.frequency.value = kit.highpass;
   drumBus.lowpass.frequency.value = kit.lowpass;
-  drumBus.sendFilter.frequency.value = kit.roomTone;
-  drumBus.wet.gain.value = kit.room;
   drumBus.master.gain.value = kit.master;
   drumBus.shaper.curve = getSaturationCurve(drumBus.context, kit.drive);
   compressor.threshold.value = kit.compressor.threshold;
@@ -1148,193 +1170,286 @@ function getDrumBus(context) {
   lowpass.type = "lowpass";
   lowpass.Q.value = 0.6;
   const shaper = context.createWaveShaper();
-  shaper.oversample = "2x";
+  shaper.oversample = "none";
   const compressor = context.createDynamicsCompressor();
   const master = context.createGain();
-  const send = context.createGain();
-  const sendFilter = context.createBiquadFilter();
-  sendFilter.type = "lowpass";
-  sendFilter.Q.value = 0.7;
-  const convolver = context.createConvolver();
-  convolver.buffer = createDrumImpulse(context);
-  const wet = context.createGain();
   input.connect(highpass).connect(lowpass).connect(shaper).connect(compressor).connect(master).connect(getInstrumentOutput(context));
-  input.connect(send).connect(sendFilter).connect(convolver).connect(wet).connect(master);
-  drumBus = { context, input, highpass, lowpass, shaper, compressor, master, sendFilter, wet };
+  drumBus = { context, input, highpass, lowpass, shaper, compressor, master, panners: new Map() };
   applyDrumBusPreset();
   return drumBus;
 }
 
 function connectDrumOutput(context, node, pan = 0) {
-  const { input } = getDrumBus(context);
+  const bus = getDrumBus(context);
   if (pan && typeof context.createStereoPanner === "function") {
-    const panner = context.createStereoPanner();
-    panner.pan.value = Math.max(-1, Math.min(1, pan));
-    node.connect(panner).connect(input);
+    const clamped = Math.max(-1, Math.min(1, pan));
+    const key = clamped.toFixed(2);
+    let panner = bus.panners.get(key);
+    if (!panner) {
+      panner = context.createStereoPanner();
+      panner.pan.value = clamped;
+      panner.connect(bus.input);
+      bus.panners.set(key, panner);
+    }
+    node.connect(panner);
     return;
   }
-  node.connect(input);
+  node.connect(bus.input);
 }
 
-function playNoiseBurst(context, { duration, volume, type, frequency, q = 0.8, delay = 0, pan = 0 }) {
-  const start = context.currentTime + delay;
+function scheduleSoftFade(gainParam, start, peak, duration, attack = 0.004) {
+  const safePeak = Math.max(0.0002, peak);
+  const safeDuration = Math.max(0.03, duration);
+  const atkEnd = start + Math.min(attack, safeDuration * 0.2);
+  const midPoint = start + safeDuration * 0.46;
+  const softTail = start + safeDuration * 0.82;
+  const end = start + safeDuration;
+  gainParam.setValueAtTime(0.0001, start);
+  gainParam.exponentialRampToValueAtTime(safePeak, atkEnd);
+  gainParam.exponentialRampToValueAtTime(Math.max(0.00015, safePeak * 0.42), midPoint);
+  gainParam.exponentialRampToValueAtTime(Math.max(0.0001, safePeak * 0.09), softTail);
+  gainParam.exponentialRampToValueAtTime(0.0001, end);
+  gainParam.linearRampToValueAtTime(0, end + 0.015);
+  return end + 0.02;
+}
+
+function playNoiseBurst(context, { duration, volume, type, frequency, q = 0.8, delay = 0, pan = 0, startTime = null }) {
+  const start = Number.isFinite(startTime) ? startTime + delay : context.currentTime + delay;
   const source = context.createBufferSource();
   source.buffer = getNoiseBuffer(context);
+  source.loop = duration > 0.9;
   const filter = context.createBiquadFilter();
   filter.type = type;
   filter.frequency.value = frequency;
   filter.Q.value = q;
   const gain = context.createGain();
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + 0.0025);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  const stopAt = scheduleSoftFade(gain.gain, start, volume, duration, 0.005);
   source.connect(filter).connect(gain);
   connectDrumOutput(context, gain, pan);
   source.start(start);
-  source.stop(start + duration + 0.02);
+  source.stop(stopAt);
+  source.addEventListener("ended", () => {
+    try {
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+    } catch {
+      // Cleaned up.
+    }
+  }, { once: true });
 }
 
-function playToneSweep(context, { from, to, duration, volume, type = "sine", delay = 0, attack = 0.005, pan = 0 }) {
-  const start = context.currentTime + delay;
+function playToneSweep(context, { from, to, duration, volume, type = "sine", delay = 0, attack = 0.006, pan = 0, startTime = null }) {
+  const start = Number.isFinite(startTime) ? startTime + delay : context.currentTime + delay;
   const oscillator = context.createOscillator();
   oscillator.type = type;
   oscillator.frequency.setValueAtTime(from, start);
-  oscillator.frequency.exponentialRampToValueAtTime(to, start + duration);
+  oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, to), start + duration * 0.85);
   const gain = context.createGain();
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + attack);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  const stopAt = scheduleSoftFade(gain.gain, start, volume, duration, attack);
   oscillator.connect(gain);
   connectDrumOutput(context, gain, pan);
   oscillator.start(start);
-  oscillator.stop(start + duration + 0.03);
+  oscillator.stop(stopAt);
+  oscillator.addEventListener("ended", () => {
+    try {
+      oscillator.disconnect();
+      gain.disconnect();
+    } catch {
+      // Cleaned up.
+    }
+  }, { once: true });
 }
 
-function playMetallic(context, { base, duration, volume, highpass = 6000, delay = 0, pan = 0 }) {
-  const start = context.currentTime + delay;
+function playMetallic(context, { base, duration, volume, highpass = 6000, delay = 0, pan = 0, startTime = null }) {
+  const start = Number.isFinite(startTime) ? startTime + delay : context.currentTime + delay;
   const filter = context.createBiquadFilter();
   filter.type = "highpass";
   filter.frequency.value = highpass;
-  filter.Q.value = 0.7;
+  filter.Q.value = 0.65;
   const gain = context.createGain();
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + 0.002);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  const stopAt = scheduleSoftFade(gain.gain, start, volume, duration, 0.006);
   const mix = context.createGain();
-  mix.gain.value = 0.12;
-  const ratios = [1, 1.3423, 1.2312, 1.6532, 1.9523, 2.1523];
+  mix.gain.value = 0.16;
+  const ratios = [1, 1.3423, 1.6532, 2.094];
   ratios.forEach((ratio, index) => {
     const oscillator = context.createOscillator();
-    oscillator.type = index % 2 === 0 ? "square" : "sawtooth";
+    oscillator.type = index % 2 === 0 ? "square" : "triangle";
     oscillator.frequency.value = base * ratio;
     oscillator.connect(mix);
     oscillator.start(start);
-    oscillator.stop(start + duration + 0.02);
+    oscillator.stop(stopAt);
+    if (index === 0) {
+      oscillator.addEventListener("ended", () => {
+        try {
+          mix.disconnect();
+          filter.disconnect();
+          gain.disconnect();
+        } catch {
+          // Cleaned up.
+        }
+      }, { once: true });
+    }
   });
   mix.connect(filter).connect(gain);
   connectDrumOutput(context, gain, pan);
 }
 
-function playDrumSample(context, buffer, drum) {
+function playDrumSustainTail(context, drum, start, kit, volumeScale = 1) {
+  const d = kit.decay;
+  const p = kit.pitch;
+  const v = (amount) => Math.max(0.0002, amount * volumeScale);
+  switch (drum) {
+    case "kick":
+      playToneSweep(context, { from: 74 * p, to: 36 * p, duration: 0.54 * d, volume: v(0.25), delay: 0.012, attack: 0.018, startTime: start });
+      break;
+    case "kick-2":
+      playToneSweep(context, { from: 90 * p, to: 42 * p, duration: 0.45 * d, volume: v(0.22), delay: 0.01, attack: 0.016, startTime: start });
+      break;
+    case "ride":
+      playMetallic(context, { base: 465 * p, duration: 1.48 * d, volume: v(0.105), highpass: 5600, delay: 0.018, pan: 0.26, startTime: start });
+      playNoiseBurst(context, { duration: 1.18 * d, volume: v(0.05), type: "bandpass", frequency: 7600, q: 1.0, delay: 0.018, pan: 0.26, startTime: start });
+      break;
+    case "crash-1":
+      playMetallic(context, { base: 300 * p, duration: 1.95 * d, volume: v(0.12), highpass: 4100, delay: 0.02, pan: -0.18, startTime: start });
+      playNoiseBurst(context, { duration: 1.7 * d, volume: v(0.08), type: "highpass", frequency: 3900, delay: 0.02, pan: -0.18, startTime: start });
+      break;
+    case "crash-2":
+      playMetallic(context, { base: 268 * p, duration: 2.15 * d, volume: v(0.115), highpass: 4400, delay: 0.02, pan: 0.18, startTime: start });
+      playNoiseBurst(context, { duration: 1.85 * d, volume: v(0.075), type: "highpass", frequency: 4200, delay: 0.02, pan: 0.18, startTime: start });
+      break;
+    case "snare":
+      playNoiseBurst(context, { duration: 0.34 * d, volume: v(0.07), type: "bandpass", frequency: 1950, q: 0.72, delay: 0.014, startTime: start });
+      break;
+    case "low-tom":
+      playToneSweep(context, { from: 104 * p, to: 58 * p, duration: 0.52 * d, volume: v(0.15), delay: 0.012, pan: -0.22, startTime: start });
+      break;
+    case "medium-tom":
+      playToneSweep(context, { from: 146 * p, to: 82 * p, duration: 0.44 * d, volume: v(0.135), delay: 0.012, pan: 0.05, startTime: start });
+      break;
+    case "high-tom":
+      playToneSweep(context, { from: 196 * p, to: 110 * p, duration: 0.38 * d, volume: v(0.125), delay: 0.012, pan: 0.24, startTime: start });
+      break;
+    default:
+      break;
+  }
+}
+
+function playDrumSample(context, buffer, drum, startTime = null, volumeScale = 1) {
   const config = drumSampleMap[drum] ?? {};
   const kit = drumPresets[drumPreset] ?? drumPresets.studio;
-  const rate = (config.rate ?? 1) * kit.pitch;
-  const duration = buffer.duration / rate;
-  const audible = Math.max(0.04, duration * Math.min(1, kit.decay));
-  const start = context.currentTime + 0.004;
+  const isHat = drum === "closed-hat" || drum === "open-hat";
+  const hatStretch = drum === "closed-hat" ? 0.84 : drum === "open-hat" ? 0.88 : 1;
+  const rate = (config.rate ?? 1) * kit.pitch * hatStretch;
+  const duration = Math.max(0.05, buffer.duration / rate);
+  const start = Number.isFinite(startTime) ? startTime : context.currentTime + 0.004;
   const velocity = 0.94 + Math.random() * 0.06;
-  const level = (config.gain ?? 0.7) * velocity;
+  const level = Math.max(0.0002, (config.gain ?? 0.7) * velocity * volumeScale);
 
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.playbackRate.value = rate;
   const gain = context.createGain();
+  // Smooth soft fade-out across the tail of every sampled drum hit (longer natural ring for hi-hats)
+  const fadeStart = start + duration * (isHat ? 0.74 : 0.42);
+  const fadeMid = start + duration * (isHat ? 0.91 : 0.78);
+  const end = start + duration;
   gain.gain.setValueAtTime(level, start);
-  if (kit.decay < 1) {
-    gain.gain.setValueAtTime(level, start + Math.max(0.02, audible - 0.03));
-    gain.gain.linearRampToValueAtTime(0.0001, start + audible);
-  }
+  gain.gain.setValueAtTime(level, fadeStart);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.00015, level * (isHat ? 0.36 : 0.28)), fadeMid);
+  gain.gain.exponentialRampToValueAtTime(0.0001, end + (isHat ? 0.035 : 0));
+  gain.gain.linearRampToValueAtTime(0, end + (isHat ? 0.055 : 0.015));
   source.connect(gain);
   connectDrumOutput(context, gain, config.pan ?? 0);
   source.start(start);
-  source.stop(start + audible + 0.02);
+  source.stop(end + (isHat ? 0.06 : 0.02));
+  source.addEventListener("ended", () => {
+    try {
+      source.disconnect();
+      gain.disconnect();
+    } catch {
+      // Cleaned up.
+    }
+  }, { once: true });
+  playDrumSustainTail(context, drum, start, kit, volumeScale);
 }
 
-async function triggerDrumVoice(context, drum) {
+async function triggerDrumVoice(context, drum, startTime = null, volumeScale = 1) {
   const config = drumSampleMap[drum];
   if (config) {
     const file = config.files ? config.files[Math.floor(Math.random() * config.files.length)] : config.file;
     const buffer = await getSampleBuffer(context, instrumentSampleUrl("drums", `${file}.wav`));
     if (buffer) {
-      playDrumSample(context, buffer, drum);
+      playDrumSample(context, buffer, drum, startTime, volumeScale);
       return;
     }
   }
 
   const kit = drumPresets[drumPreset] ?? drumPresets.studio;
   const d = kit.decay;
+  const h = kit.hatDecay ?? d;
   const p = kit.pitch;
-  const velocity = 0.94 + Math.random() * 0.06;
+  const velocity = (0.94 + Math.random() * 0.06) * volumeScale;
   const level = (value) => value * velocity;
 
   switch (drum) {
     case "kick":
-      playToneSweep(context, { from: 148 * p, to: 42 * p, duration: 0.36 * d, volume: level(0.8), attack: 0.002 });
-      playToneSweep(context, { from: 74 * p, to: 32 * p, duration: 0.28 * d, volume: level(0.25), type: "triangle" });
-      playNoiseBurst(context, { duration: 0.016, volume: level(0.16), type: "highpass", frequency: 1900 });
+      playToneSweep(context, { from: 148 * p, to: 38 * p, duration: 0.56 * d, volume: level(0.8), attack: 0.002, startTime });
+      playToneSweep(context, { from: 76 * p, to: 32 * p, duration: 0.44 * d, volume: level(0.28), type: "triangle", startTime });
+      playNoiseBurst(context, { duration: 0.018, volume: level(0.16), type: "highpass", frequency: 1900, startTime });
       break;
     case "kick-2":
-      playToneSweep(context, { from: 172 * p, to: 50 * p, duration: 0.28 * d, volume: level(0.72), attack: 0.002 });
-      playNoiseBurst(context, { duration: 0.012, volume: level(0.2), type: "bandpass", frequency: 2300, q: 1.2 });
+      playToneSweep(context, { from: 172 * p, to: 46 * p, duration: 0.46 * d, volume: level(0.72), attack: 0.002, startTime });
+      playNoiseBurst(context, { duration: 0.014, volume: level(0.2), type: "bandpass", frequency: 2300, q: 1.2, startTime });
       break;
     case "snare":
-      playNoiseBurst(context, { duration: 0.22 * d, volume: level(0.32), type: "bandpass", frequency: 1700, q: 0.7 });
-      playNoiseBurst(context, { duration: 0.09 * d, volume: level(0.12), type: "highpass", frequency: 6200 });
-      playToneSweep(context, { from: 186 * p, to: 148 * p, duration: 0.14 * d, volume: level(0.2), type: "triangle", attack: 0.001 });
-      playToneSweep(context, { from: 300 * p, to: 250 * p, duration: 0.1 * d, volume: level(0.1), type: "triangle", attack: 0.001 });
+      playNoiseBurst(context, { duration: 0.34 * d, volume: level(0.32), type: "bandpass", frequency: 1700, q: 0.7, startTime });
+      playNoiseBurst(context, { duration: 0.14 * d, volume: level(0.12), type: "highpass", frequency: 6200, startTime });
+      playToneSweep(context, { from: 186 * p, to: 148 * p, duration: 0.2 * d, volume: level(0.2), type: "triangle", attack: 0.001, startTime });
+      playToneSweep(context, { from: 300 * p, to: 250 * p, duration: 0.14 * d, volume: level(0.1), type: "triangle", attack: 0.001, startTime });
       break;
     case "closed-hat":
-      playMetallic(context, { base: 340 * p, duration: 0.055 * d, volume: level(0.18), highpass: 7600, pan: 0.16 });
-      playNoiseBurst(context, { duration: 0.045 * d, volume: level(0.07), type: "highpass", frequency: 8200, pan: 0.16 });
+      playMetallic(context, { base: 340 * p, duration: 0.36 * h, volume: level(0.17), highpass: 7200, pan: 0.16, startTime });
+      playNoiseBurst(context, { duration: 0.34 * h, volume: level(0.085), type: "highpass", frequency: 7800, pan: 0.16, startTime });
       break;
     case "open-hat":
-      playMetallic(context, { base: 330 * p, duration: 0.36 * d, volume: level(0.14), highpass: 6800, pan: 0.16 });
-      playNoiseBurst(context, { duration: 0.28 * d, volume: level(0.05), type: "highpass", frequency: 7600, pan: 0.16 });
+      playMetallic(context, { base: 330 * p, duration: 1.28 * h, volume: level(0.15), highpass: 6200, pan: 0.16, startTime });
+      playNoiseBurst(context, { duration: 1.15 * h, volume: level(0.08), type: "highpass", frequency: 7000, pan: 0.16, startTime });
       break;
     case "low-tom":
-      playToneSweep(context, { from: 126 * p, to: 62 * p, duration: 0.36 * d, volume: level(0.52), pan: -0.22 });
-      playToneSweep(context, { from: 252 * p, to: 124 * p, duration: 0.22 * d, volume: level(0.1), type: "triangle", pan: -0.22 });
-      playNoiseBurst(context, { duration: 0.04, volume: level(0.06), type: "lowpass", frequency: 600, pan: -0.22 });
+      playToneSweep(context, { from: 126 * p, to: 62 * p, duration: 0.52 * d, volume: level(0.52), pan: -0.22, startTime });
+      playToneSweep(context, { from: 252 * p, to: 124 * p, duration: 0.32 * d, volume: level(0.1), type: "triangle", pan: -0.22, startTime });
+      playNoiseBurst(context, { duration: 0.045, volume: level(0.06), type: "lowpass", frequency: 600, pan: -0.22, startTime });
       break;
     case "medium-tom":
-      playToneSweep(context, { from: 172 * p, to: 86 * p, duration: 0.3 * d, volume: level(0.48), pan: 0.05 });
-      playToneSweep(context, { from: 344 * p, to: 172 * p, duration: 0.18 * d, volume: level(0.09), type: "triangle", pan: 0.05 });
-      playNoiseBurst(context, { duration: 0.035, volume: level(0.055), type: "lowpass", frequency: 700, pan: 0.05 });
+      playToneSweep(context, { from: 172 * p, to: 86 * p, duration: 0.44 * d, volume: level(0.48), pan: 0.05, startTime });
+      playToneSweep(context, { from: 344 * p, to: 172 * p, duration: 0.26 * d, volume: level(0.09), type: "triangle", pan: 0.05, startTime });
+      playNoiseBurst(context, { duration: 0.04, volume: level(0.055), type: "lowpass", frequency: 700, pan: 0.05, startTime });
       break;
     case "high-tom":
-      playToneSweep(context, { from: 224 * p, to: 114 * p, duration: 0.26 * d, volume: level(0.44), pan: 0.24 });
-      playToneSweep(context, { from: 448 * p, to: 228 * p, duration: 0.16 * d, volume: level(0.08), type: "triangle", pan: 0.24 });
-      playNoiseBurst(context, { duration: 0.03, volume: level(0.05), type: "lowpass", frequency: 800, pan: 0.24 });
+      playToneSweep(context, { from: 224 * p, to: 114 * p, duration: 0.38 * d, volume: level(0.44), pan: 0.24, startTime });
+      playToneSweep(context, { from: 448 * p, to: 228 * p, duration: 0.24 * d, volume: level(0.08), type: "triangle", pan: 0.24, startTime });
+      playNoiseBurst(context, { duration: 0.035, volume: level(0.05), type: "lowpass", frequency: 800, pan: 0.24, startTime });
       break;
     case "crash-1":
-      playMetallic(context, { base: 300 * p, duration: 0.95 * d, volume: level(0.15), highpass: 4200, pan: -0.18 });
-      playNoiseBurst(context, { duration: 0.7 * d, volume: level(0.1), type: "highpass", frequency: 3800, pan: -0.18 });
-      playNoiseBurst(context, { duration: 0.45 * d, volume: level(0.05), type: "bandpass", frequency: 8600, q: 1.2, pan: -0.18 });
+      playMetallic(context, { base: 300 * p, duration: 1.9 * d, volume: level(0.16), highpass: 4100, pan: -0.18, startTime });
+      playNoiseBurst(context, { duration: 1.55 * d, volume: level(0.11), type: "highpass", frequency: 3800, pan: -0.18, startTime });
+      playNoiseBurst(context, { duration: 1.05 * d, volume: level(0.055), type: "bandpass", frequency: 8600, q: 1.2, pan: -0.18, startTime });
       break;
     case "crash-2":
-      playMetallic(context, { base: 260 * p, duration: 1.2 * d, volume: level(0.14), highpass: 4600, pan: 0.18 });
-      playNoiseBurst(context, { duration: 0.9 * d, volume: level(0.09), type: "highpass", frequency: 4300, pan: 0.18 });
-      playNoiseBurst(context, { duration: 0.6 * d, volume: level(0.045), type: "bandpass", frequency: 9400, q: 1.1, pan: 0.18 });
+      playMetallic(context, { base: 260 * p, duration: 2.15 * d, volume: level(0.15), highpass: 4500, pan: 0.18, startTime });
+      playNoiseBurst(context, { duration: 1.8 * d, volume: level(0.1), type: "highpass", frequency: 4200, pan: 0.18, startTime });
+      playNoiseBurst(context, { duration: 1.2 * d, volume: level(0.05), type: "bandpass", frequency: 9400, q: 1.1, startTime, pan: 0.18 });
       break;
     case "ride":
-      playMetallic(context, { base: 470 * p, duration: 0.75 * d, volume: level(0.12), highpass: 6200, pan: 0.26 });
-      playNoiseBurst(context, { duration: 0.55 * d, volume: level(0.05), type: "bandpass", frequency: 7800, q: 1.3, pan: 0.26 });
-      playToneSweep(context, { from: 1080 * p, to: 990 * p, duration: 0.36 * d, volume: level(0.035), pan: 0.26 });
+      playMetallic(context, { base: 470 * p, duration: 1.45 * d, volume: level(0.14), highpass: 5800, pan: 0.26, startTime });
+      playNoiseBurst(context, { duration: 1.15 * d, volume: level(0.065), type: "bandpass", frequency: 7600, q: 1.2, pan: 0.26, startTime });
+      playToneSweep(context, { from: 1080 * p, to: 990 * p, duration: 0.85 * d, volume: level(0.04), pan: 0.26, startTime });
       break;
     case "sticks":
-      playNoiseBurst(context, { duration: 0.025, volume: level(0.22), type: "bandpass", frequency: 2500, q: 1.6, pan: -0.08 });
-      playNoiseBurst(context, { duration: 0.022, volume: level(0.17), type: "bandpass", frequency: 3300, q: 1.8, delay: 0.052, pan: 0.08 });
-      playToneSweep(context, { from: 1720 * p, to: 1480 * p, duration: 0.045, volume: level(0.05), type: "triangle", pan: -0.08 });
+      playNoiseBurst(context, { duration: 0.032, volume: level(0.22), type: "bandpass", frequency: 2500, q: 1.6, pan: -0.08, startTime });
+      playNoiseBurst(context, { duration: 0.028, volume: level(0.17), type: "bandpass", frequency: 3300, q: 1.8, delay: 0.052, pan: 0.08, startTime });
+      playToneSweep(context, { from: 1720 * p, to: 1480 * p, duration: 0.06, volume: level(0.05), type: "triangle", pan: -0.08, startTime });
       break;
     default:
       break;
@@ -1350,7 +1465,7 @@ function flashDrumPad(pad) {
 }
 
 async function triggerDrum(pad) {
-  if (!pad || document.body.classList.contains("arcade-playing")) return;
+  if (!pad) return;
   drumStatusPad = pad;
   setDrumsStatus(pad);
   flashDrumPad(pad);
@@ -1370,6 +1485,7 @@ async function triggerDrum(pad) {
     }
   }
   if (context.state !== "running" || activeInstrument !== "drums") return;
+  emitInstrument("drums", "hit", { pad: pad.dataset.drum });
   await triggerDrumVoice(context, pad.dataset.drum);
 }
 
@@ -1388,7 +1504,7 @@ function initializePiano() {
   keybeds.forEach((keybed) => {
     keybed.addEventListener("pointerdown", (event) => {
       const key = event.target instanceof Element ? event.target.closest(".piano-key") : null;
-      if (!key || activeInstrument !== "piano" || document.body.classList.contains("arcade-playing")) return;
+      if (!key || activeInstrument !== "piano") return;
       event.preventDefault();
       const midi = Number(key.dataset.midi);
       if (!Number.isFinite(midi)) return;
@@ -1398,6 +1514,46 @@ function initializePiano() {
     });
     keybed.addEventListener("pointerup", releasePointer);
     keybed.addEventListener("pointercancel", releasePointer);
+  });
+
+  document.querySelectorAll("[data-piano-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = button.dataset.pianoMode;
+      if (!["chords", "notes"].includes(next) || next === pianoMode) return;
+      stopAllPianoNotes();
+      pianoMode = next;
+      document.querySelectorAll("[data-piano-mode]").forEach((btn) => {
+        const active = btn.dataset.pianoMode === pianoMode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
+  document.querySelectorAll(".piano-chord-btn").forEach((button) => {
+    const key = button.dataset.key?.toLowerCase();
+    if (!key) return;
+    button.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      event.preventDefault();
+      pianoChordPointerHeld.set(event.pointerId, key);
+      button.setPointerCapture?.(event.pointerId);
+      pressPianoChord(key, button);
+    });
+    const endChordPointer = (event) => {
+      const heldKey = pianoChordPointerHeld.get(event.pointerId);
+      if (!heldKey) return;
+      pianoChordPointerHeld.delete(event.pointerId);
+      releasePianoChord(heldKey);
+    };
+    button.addEventListener("pointerup", endChordPointer);
+    button.addEventListener("pointercancel", endChordPointer);
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      pressPianoChord(key, button);
+      window.setTimeout(() => releasePianoChord(key), 420);
+    });
   });
 
   document.querySelectorAll("[data-piano-octave]").forEach((button) => {
@@ -1413,8 +1569,13 @@ function initializePiano() {
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-    if (activeInstrument !== "piano" || document.body.classList.contains("arcade-playing") || isTypingTarget(event.target)) return;
+    if (activeInstrument !== "piano" || isTypingTarget(event.target)) return;
     const key = event.key.toLowerCase();
+    if (pianoMode === "chords" && pianoChordMap.has(key)) {
+      event.preventDefault();
+      pressPianoChord(key);
+      return;
+    }
     const semitone = pianoKeyBindings.get(key);
     if (semitone === undefined) return;
     event.preventDefault();
@@ -1424,6 +1585,10 @@ function initializePiano() {
 
   document.addEventListener("keyup", (event) => {
     const key = event.key.toLowerCase();
+    if (pianoChordHeld.has(key)) {
+      releasePianoChord(key);
+      return;
+    }
     if (!pianoKeyboardHeld.has(key)) return;
     pianoKeyboardHeld.delete(key);
     const semitone = pianoKeyBindings.get(key);
@@ -1460,7 +1625,7 @@ function initializeDrums() {
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-    if (activeInstrument !== "drums" || document.body.classList.contains("arcade-playing") || isTypingTarget(event.target)) return;
+    if (activeInstrument !== "drums" || isTypingTarget(event.target)) return;
     const key = event.key.toLowerCase();
     if (!/^[a-z\[]$/.test(key)) return;
     const pad = [...document.querySelectorAll(".drum-pad")].find((candidate) => candidate.dataset.key === key);
@@ -1485,32 +1650,41 @@ function translateInstrumentLabels() {
   setDrumsStatus();
 }
 
-function selectInstrument(instrument) {
-  if (!["guitar", "piano", "drums"].includes(instrument)) return;
-  if (activeInstrument === "piano" && instrument !== "piano") stopAllPianoNotes();
-  if (instrument !== "guitar") guitarDragActive = false;
-  activeInstrument = instrument;
+function selectInstrument(instrument, allowToggleBack = false) {
+  if (!["overview", "guitar", "piano", "drums"].includes(instrument)) return;
+  const next = allowToggleBack && activeInstrument === instrument ? "overview" : instrument;
+  if (activeInstrument === "piano" && next !== "piano") stopAllPianoNotes();
+  if (next !== "guitar") guitarDragActive = false;
+  activeInstrument = next;
+  document.body.dataset.activeInstrument = next;
+  emitInstrument(next, "select", { preset: guitarPreset });
   document.querySelectorAll(".instrument-tab").forEach((tab) => {
-    const active = tab.dataset.instrument === instrument;
+    const active = tab.dataset.instrument === next;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
+    tab.tabIndex = active || (next === "overview" && tab.dataset.instrument === "guitar") ? 0 : -1;
+  });
+  document.querySelectorAll("[data-instrument-overview]").forEach((btn) => {
+    const isAll = next === "overview";
+    btn.classList.toggle("is-active", isAll);
+    btn.setAttribute("aria-pressed", String(isAll));
   });
   document.querySelectorAll(".instrument-panel").forEach((panel) => {
-    panel.hidden = panel.id !== `panel-${instrument}`;
+    panel.hidden = panel.id !== `panel-${next}`;
   });
-  if (instrument === "piano") {
+  if (next === "piano") {
     updatePianoRange();
     setPianoStatus();
-  } else if (instrument === "drums") {
+  } else if (next === "drums") {
     setDrumsStatus();
   }
 }
 
 function initializeInstrumentTabs() {
   const tabs = [...document.querySelectorAll(".instrument-tab")];
+  if (!tabs.length) return;
   tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => selectInstrument(tab.dataset.instrument));
+    tab.addEventListener("click", () => selectInstrument(tab.dataset.instrument, true));
     tab.addEventListener("keydown", (event) => {
       let nextIndex = index;
       if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
@@ -1520,10 +1694,92 @@ function initializeInstrumentTabs() {
       else return;
       event.preventDefault();
       tabs[nextIndex].focus();
-      selectInstrument(tabs[nextIndex].dataset.instrument);
+      selectInstrument(tabs[nextIndex].dataset.instrument, false);
     });
   });
+  document.querySelectorAll("[data-instrument-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => selectInstrument(btn.dataset.instrumentPick, false));
+  });
+  document.querySelectorAll("[data-instrument-overview]").forEach((btn) => {
+    btn.addEventListener("click", () => selectInstrument("overview", false));
+  });
+  selectInstrument("overview", false);
 }
+
+window.studioAudio = {
+  async ensureContext() {
+    const ctx = getAudioContext();
+    if (!ctx) return null;
+    if (ctx.state === "suspended") {
+      try {
+        await ctx.resume();
+      } catch {
+        return null;
+      }
+    }
+    return ctx.state === "running" ? ctx : null;
+  },
+  async playDrum(pad, volumeScale = 0.85, when = null) {
+    const ctx = await this.ensureContext();
+    if (!ctx) return;
+    const mapped = pad === "crash" ? "crash-1" : pad;
+    emitInstrument("drums", "hit", { pad: mapped });
+    await triggerDrumVoice(ctx, mapped, when, volumeScale);
+  },
+  async playPiano(midi, duration = 0.28, volumeScale = 0.72, when = null) {
+    const ctx = await this.ensureContext();
+    if (!ctx) return;
+    const semitone = midi - (pianoBaseOctave + 1) * 12;
+    const startDelayMs = Number.isFinite(when) ? Math.max(0, (when - ctx.currentTime) * 1000) : 0;
+    window.setTimeout(() => {
+      emitInstrument("piano", "press", { note: midiToNoteName(midi), midi, semitone });
+    }, startDelayMs);
+    const voice = await startPianoVoice(ctx, midi, when, volumeScale);
+    if (voice) {
+      const delayMs = Math.max(40, startDelayMs + duration * 1000);
+      window.setTimeout(() => {
+        voice.release();
+        emitInstrument("piano", "release", { midi, semitone });
+      }, delayMs);
+    }
+  },
+  async playPianoChord(midis, duration = 0.44, volumeScale = 0.62, when = null) {
+    const ctx = await this.ensureContext();
+    if (!ctx || !Array.isArray(midis) || !midis.length) return;
+    const baseTime = Number.isFinite(when) ? Math.max(when, ctx.currentTime + 0.005) : ctx.currentTime + 0.006;
+    midis.forEach((midi, idx) => {
+      this.playPiano(midi, duration, volumeScale, baseTime + idx * 0.028);
+    });
+  },
+  async playGuitarChord(frets, preset = "acoustic", distorted = false, volumeScale = 0.16, when = null) {
+    const ctx = await this.ensureContext();
+    if (!ctx) return;
+    const startBase = Number.isFinite(when) ? Math.max(when, ctx.currentTime + 0.005) : ctx.currentTime + 0.006;
+    const bus = getGuitarBus(ctx);
+    const isDist = preset === "electric" && distorted;
+    const sampleConfig = getGuitarSampleConfig(preset, isDist);
+    let voiceIdx = 0;
+    frets.forEach((fret, stringIdx) => {
+      if (fret === null || fret === undefined) return;
+      const midi = guitarTuningMidi[stringIdx] + fret;
+      const freq = midiToFrequency(midi);
+      const start = startBase + voiceIdx * 0.028;
+      const sampleNote = nearestSampleNote(sampleConfig.notes, midi);
+      const url = instrumentSampleUrl(sampleConfig.folder, `${sampleNote}.mp3`);
+      getSampleBuffer(ctx, url).then((buffer) => {
+        if (buffer) {
+          playGuitarSample(ctx, bus, buffer, 2 ** ((midi - sampleNote) / 12), Math.max(start, ctx.currentTime + 0.002), volumeScale, preset, isDist);
+        } else if (preset === "electric") {
+          playElectricNote(ctx, bus, freq, Math.max(start, ctx.currentTime + 0.002), volumeScale, isDist);
+        } else {
+          playAcousticNote(ctx, bus, freq, Math.max(start, ctx.currentTime + 0.002), volumeScale);
+        }
+      });
+      voiceIdx += 1;
+    });
+    emitInstrument("guitar", "strum", { preset, distorted: isDist, string: 1 });
+  },
+};
 
 function initializeInstruments() {
   initializeInstrumentTabs();
@@ -1600,19 +1856,32 @@ function playString(button) {
   if (state.muted) return;
   playPluck(state.frequency, 0, 0.42);
   flashString(button);
+  emitInstrument("guitar", "pluck", {
+    note: state.note,
+    string: index + 1,
+    preset: guitarPreset,
+    distorted: guitarPreset === "electric" && guitarDistortion,
+  });
   setGuitarStatus(`${state.note} · ${button.dataset.key}`);
 }
 
 function strumCurrentChord() {
-  if (document.body.classList.contains("arcade-playing")) return;
   const strings = getStringButtons().sort((a, b) => Number(a.dataset.stringIndex) - Number(b.dataset.stringIndex));
+  const distorted = guitarPreset === "electric" && guitarDistortion;
   let voice = 0;
   strings.forEach((button) => {
     const state = getStringState(Number(button.dataset.stringIndex));
     if (state.muted) return;
-    const delay = voice * 0.06;
-    playPluck(state.frequency, delay, 0.17);
+    const delay = voice * (distorted ? 0.032 : 0.044);
+    playPluck(state.frequency, delay, distorted ? 0.16 : 0.17);
     flashString(button, delay * 1000);
+    emitInstrument("guitar", "strum", {
+      note: state.note,
+      string: Number(button.dataset.stringIndex) + 1,
+      preset: guitarPreset,
+      distorted,
+      isChordRoot: voice === 0,
+    });
     voice += 1;
   });
   if (activeChordButton) {
@@ -1621,7 +1890,6 @@ function strumCurrentChord() {
 }
 
 async function playAllStrings() {
-  if (document.body.classList.contains("arcade-playing")) return;
   const context = getAudioContext();
   if (!context) {
     setGuitarStatus(text("guitar.audioError"));
@@ -1639,12 +1907,24 @@ async function playAllStrings() {
     setGuitarStatus(text("guitar.audioError"));
     return;
   }
-  const startAt = context.currentTime + 0.02;
-  getStringButtons().forEach((button) => {
+  const startAt = context.currentTime + 0.014;
+  const distorted = guitarPreset === "electric" && guitarDistortion;
+  const sorted = getStringButtons().sort((a, b) => Number(a.dataset.stringIndex) - Number(b.dataset.stringIndex));
+  let voice = 0;
+  sorted.forEach((button) => {
     const state = getStringState(Number(button.dataset.stringIndex));
     if (state.muted) return;
-    playPluck(state.frequency, 0, 0.17, startAt);
-    flashString(button, 20);
+    const microGap = voice * (distorted ? 0.026 : 0.032);
+    playPluck(state.frequency, 0, distorted ? 0.16 : 0.17, startAt + microGap);
+    flashString(button, Math.round((0.014 + microGap) * 1000));
+    emitInstrument("guitar", "strum", {
+      note: state.note,
+      string: Number(button.dataset.stringIndex) + 1,
+      preset: guitarPreset,
+      distorted,
+      isChordRoot: voice === 0,
+    });
+    voice += 1;
   });
   if (activeChordButton) {
     setGuitarStatus(`${activeChordButton.dataset.chord} · ;`);
@@ -1680,9 +1960,32 @@ function updateGuitarKeysHint() {
   hint.textContent = text(guitarPreset === "electric" ? "guitar.keysHintElectric" : "guitar.keysHintAcoustic");
 }
 
+function syncDistortionUi() {
+  const isElectric = guitarPreset === "electric";
+  const active = isElectric && guitarDistortion;
+  document.body.dataset.guitarDistortion = active ? "on" : "off";
+  document.querySelectorAll("button[data-guitar-distortion]").forEach((button) => {
+    button.disabled = !isElectric;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function setGuitarDistortion(enabled) {
+  if (guitarPreset !== "electric") return;
+  const next = Boolean(enabled);
+  if (next === guitarDistortion) return;
+  guitarDistortion = next;
+  syncDistortionUi();
+  window.siteSfx?.("stomp");
+  emitInstrument("guitar", "distortion", { preset: guitarPreset, distorted: guitarDistortion });
+}
+
 function applyGuitarPreset(preset) {
   if (!["acoustic", "electric"].includes(preset) || preset === guitarPreset) return;
   guitarPreset = preset;
+  if (preset !== "electric") guitarDistortion = false;
+  document.body.dataset.guitarPreset = preset;
   document.querySelectorAll("[data-guitar-preset]").forEach((button) => {
     const active = button.dataset.guitarPreset === preset;
     button.classList.toggle("is-active", active);
@@ -1691,11 +1994,13 @@ function applyGuitarPreset(preset) {
   document.querySelectorAll(".guitar-chords").forEach((bank) => {
     bank.hidden = bank.dataset.chordBank !== preset;
   });
+  syncDistortionUi();
   rebuildGuitarBindings();
   updateGuitarKeysHint();
   const chords = getPresetChordButtons();
   const first = chords.find((button) => preset === "acoustic" && button.dataset.chord === "G") ?? chords[0];
-  if (first) selectChord(first);
+  if (first) selectChord(first, false);
+  emitInstrument("guitar", "preset", { preset, distorted: guitarPreset === "electric" && guitarDistortion });
 }
 
 function renderChordShapes() {
@@ -1748,8 +2053,46 @@ function initializeGuitar() {
   document.querySelectorAll("[data-guitar-preset]").forEach((button) => {
     button.addEventListener("click", () => applyGuitarPreset(button.dataset.guitarPreset));
   });
+  document.querySelectorAll("button[data-guitar-distortion]").forEach((button) => {
+    button.addEventListener("click", () => setGuitarDistortion(!guitarDistortion));
+  });
+  syncDistortionUi();
 
   document.querySelector("[data-strum-all]")?.addEventListener("click", strumCurrentChord);
+
+  window.addEventListener("studio:scene-action", (event) => {
+    const detail = event.detail ?? {};
+    const inOverview = activeInstrument === "overview" || document.body.dataset.loopOpen === "true";
+    if (detail.action === "toggle-distortion") {
+      if (!inOverview && activeInstrument !== "guitar") selectInstrument("guitar");
+      if (guitarPreset !== "electric") {
+        applyGuitarPreset("electric");
+        setGuitarDistortion(true);
+      } else {
+        setGuitarDistortion(!guitarDistortion);
+      }
+    } else if (detail.action === "strum-guitar") {
+      if (!inOverview && activeInstrument !== "guitar") selectInstrument("guitar");
+      strumCurrentChord();
+    } else if (detail.action === "hit-drum" && detail.pad) {
+      if (inOverview) {
+        window.studioAudio?.playDrum(detail.pad, 0.92);
+      } else {
+        if (activeInstrument !== "drums") selectInstrument("drums");
+        const pad = document.querySelector(`.drum-pad[data-drum="${detail.pad}"]`);
+        if (pad) triggerDrum(pad);
+      }
+    } else if (detail.action === "play-piano") {
+      const midi = Number(detail.midi) || getPianoMidi(0);
+      if (inOverview) {
+        window.studioAudio?.playPiano(midi, 0.34, 0.85);
+      } else {
+        if (activeInstrument !== "piano") selectInstrument("piano");
+        pressPianoMidi(midi, "");
+        window.setTimeout(() => releasePianoMidi(midi, ""), 260);
+      }
+    }
+  });
 
   window.addEventListener("pointerup", () => {
     guitarDragActive = false;
@@ -1767,7 +2110,7 @@ function initializeGuitar() {
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-    if (activeInstrument !== "guitar" || document.body.classList.contains("arcade-playing")) return;
+    if (activeInstrument !== "guitar") return;
     if (isTypingTarget(event.target)) return;
     if (event.key === ";" || event.code === "Semicolon") {
       event.preventDefault();
@@ -1783,103 +2126,15 @@ function initializeGuitar() {
 
 }
 
-function getGithubProfile() {
-  return state.socials.find((social) => social.id === "github") ?? null;
-}
-
-function updateGithubLinks() {
-  const github = getGithubProfile();
-  if (!github) return;
-  document.querySelectorAll("[data-github-link]").forEach((link) => {
-    link.href = github.url;
-  });
-}
-
-async function copyText(value) {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(value);
-      return;
-    } catch {
-      // Fall through to the legacy copy path.
-    }
-  }
-  await new Promise((resolve, reject) => {
-    const area = document.createElement("textarea");
-    area.value = value;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.append(area);
-    area.select();
-    const copied = typeof document.execCommand === "function" && document.execCommand("copy");
-    area.remove();
-    if (copied) resolve();
-    else reject(new Error("Copy command failed"));
-  });
-}
-
-function flashCopy(button, label, success) {
-  const span = button.querySelector("[data-i18n]");
-  if (!span) return;
-  span.textContent = label;
-  button.classList.toggle("is-copied", success);
-  window.clearTimeout(button.copyTimer);
-  button.copyTimer = window.setTimeout(() => {
-    span.textContent = text("github.copy");
-    button.classList.remove("is-copied");
-  }, 1600);
-}
-
-function initializeGithub() {
-  const copyButton = document.querySelector("[data-github-copy]");
-
-  copyButton?.addEventListener("click", async () => {
-    const link = document.querySelector("[data-github-link]");
-    if (!link?.href) return;
-    try {
-      await copyText(link.href);
-      flashCopy(copyButton, text("github.copied"), true);
-    } catch {
-      flashCopy(copyButton, text("github.copyError"), false);
-    }
-  });
-}
-
 function initializeSettings() {
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.dataset.language));
-  });
-  document.querySelectorAll(".accent-switcher button[data-accent]").forEach((button) => {
-    button.addEventListener("click", () => applyAccent(button.dataset.accent));
   });
   document.querySelectorAll("[data-fx-toggle]").forEach((button) => {
     button.addEventListener("click", () => {
       applyFx(document.documentElement.dataset.fx === "off");
     });
   });
-}
-
-function watchNavigation() {
-  if (!("IntersectionObserver" in window)) return;
-  navigationObserver?.disconnect();
-  const links = [...document.querySelectorAll(".primary-nav a")].filter((link) => !link.hidden && link.hash);
-  const sections = links
-    .map((link) => document.querySelector(link.hash))
-    .filter(Boolean);
-
-  navigationObserver = new IntersectionObserver((entries) => {
-    const current = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!current) return;
-    links.forEach((link) => {
-      if (link.hash === `#${current.target.id}`) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-15% 0px -70%", threshold: [0.05, 0.25, 0.5] });
-
-  sections.forEach((section) => navigationObserver.observe(section));
 }
 
 function validContent(content) {
@@ -1900,42 +2155,27 @@ async function loadContent() {
     const content = await response.json();
     if (!validContent(content)) throw new TypeError("Content data has an invalid structure");
 
-    state.socials = Array.isArray(content.socials)
-      ? content.socials.filter(
-        (social) =>
-          social &&
-          typeof social.id === "string" &&
-          typeof social.url === "string" &&
-          social.url.startsWith("https://github.com/"),
-      )
-      : [];
     state.profile = content.profile;
-    updateGithubLinks();
+    renderProfile();
+    window.dispatchEvent(new CustomEvent("site:content", { detail: { content } }));
   } catch {
     if (status) {
       status.hidden = false;
       status.textContent = text("data.error");
     }
-    watchNavigation();
     return;
   }
-
-  renderProfile();
-  watchNavigation();
 }
 
 initializeFx();
-initializeAccent();
+initializeSfx();
+initializeBgPlayer();
+initializePageTransition();
+initializePixelField();
 initializeLanguage();
+initializeTextFx();
 initializeInstruments();
 initializeGuitar();
-initializeClock();
-initializeScrollProgress();
-initializePixelBursts();
-initializeReveal();
-initializeConsoleTilt();
-initializeGithub();
 initializeSettings();
 scheduleSamplePreload();
-arcadeController = initializeArcade({ text });
 loadContent();
