@@ -69,8 +69,8 @@ const guitarElectricSampleNotes = [40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 7
 const pianoSampleNotes = [36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88];
 const drumSampleMap = {
   kick: { file: "kick", gain: 0.95 },
-  "kick-2": { file: "kick-2", gain: 0.88 },
-  snare: { files: ["snare", "snare-alt"], gain: 0.72 },
+  "kick-2": { file: "kick", gain: 0.95 },
+  snare: { file: "snare", gain: 0.85, rate: 0.94 },
   "closed-hat": { file: "closed-hat", gain: 0.34, pan: 0.16 },
   "open-hat": { file: "open-hat", gain: 0.36, pan: 0.16 },
   "low-tom": { file: "low-tom", gain: 0.68, pan: -0.22 },
@@ -79,7 +79,7 @@ const drumSampleMap = {
   "crash-1": { file: "crash-1", gain: 0.55, pan: -0.18 },
   "crash-2": { file: "crash-1", gain: 0.55, pan: 0.18, rate: 0.94 },
   ride: { file: "ride", gain: 0.42, pan: 0.26 },
-  sticks: { file: "sticks", gain: 0.6, pan: -0.08 },
+  sticks: { file: "sticks", gain: 0.78, pan: -0.06 },
 };
 const sampleRootUrl = new URL("../audio/", import.meta.url);
 const sampleDataCache = new Map();
@@ -506,35 +506,38 @@ function getGuitarBus(context) {
     .connect(elTrim)
     .connect(input);
 
-  // Shared balanced cabinet chain for real FluidR3 GM distortion guitar samples (warm, clean, controlled level)
+  // Deeper, heavier high-gain distortion pedal chain with tight low-bass cut
   const electricDistInput = context.createGain();
   const distHp = context.createBiquadFilter();
   distHp.type = "highpass";
-  distHp.frequency.value = 95;
-  distHp.Q.value = 0.7;
+  distHp.frequency.value = 185;
+  distHp.Q.value = 0.75;
   const cabLow = context.createBiquadFilter();
   cabLow.type = "peaking";
-  cabLow.frequency.value = 165;
-  cabLow.Q.value = 0.9;
-  cabLow.gain.value = 2.0;
+  cabLow.frequency.value = 280;
+  cabLow.Q.value = 0.85;
+  cabLow.gain.value = 1.8;
   const distMidPush = context.createBiquadFilter();
   distMidPush.type = "peaking";
-  distMidPush.frequency.value = 1150;
-  distMidPush.Q.value = 0.95;
-  distMidPush.gain.value = 1.6;
+  distMidPush.frequency.value = 680;
+  distMidPush.Q.value = 0.85;
+  distMidPush.gain.value = 3.2;
+  const distPreGain = context.createGain();
+  distPreGain.gain.value = 2.6;
   const distShaper = context.createWaveShaper();
-  distShaper.curve = getSaturationCurve(context, 1.4);
-  distShaper.oversample = "2x";
+  distShaper.curve = getSaturationCurve(context, 4.4);
+  distShaper.oversample = "4x";
   const cabFizzCut = context.createBiquadFilter();
   cabFizzCut.type = "lowpass";
-  cabFizzCut.frequency.value = 4300;
-  cabFizzCut.Q.value = 0.68;
+  cabFizzCut.frequency.value = 2850;
+  cabFizzCut.Q.value = 0.72;
   const distTrim = context.createGain();
-  distTrim.gain.value = 0.46;
+  distTrim.gain.value = 0.44;
   electricDistInput
     .connect(distHp)
     .connect(cabLow)
     .connect(distMidPush)
+    .connect(distPreGain)
     .connect(distShaper)
     .connect(cabFizzCut)
     .connect(distTrim)
@@ -1107,16 +1110,6 @@ const drumPresets = {
     hatDecay: 1.38,
     pitch: 1,
     compressor: { threshold: -18, knee: 16, ratio: 3, attack: 0.005, release: 0.24 },
-  },
-  punch: {
-    lowpass: 15500,
-    highpass: 34,
-    drive: 1.68,
-    master: 0.92,
-    decay: 1.06,
-    hatDecay: 1.3,
-    pitch: 1.03,
-    compressor: { threshold: -21, knee: 12, ratio: 4.2, attack: 0.003, release: 0.18 },
   },
   lofi: {
     lowpass: 6200,

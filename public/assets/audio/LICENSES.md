@@ -25,12 +25,13 @@ licenses below. The site never hotlinks or streams remote audio.
   silence, faded smoothly at the tail, and re-encoded to 128 kbps MP3 for fast
   static delivery.
 
-## Tonejs/audio Acoustic Kit & Kit8 + open-drums TR-707 cymbals
+## Tonejs/audio Acoustic Kit + DrumGizmo DRSKit + open-drums TR-707 cymbals
 
 - Files: `drums/*.wav`
-- Acoustic kit & Kit8 (`kick.wav`, `kick-2.wav`, `snare.wav`, `snare-alt.wav`, `closed-hat.wav`, `low-tom.wav`, `medium-tom.wav`, `high-tom.wav`): Tone.js Audio repository (<https://github.com/Tonejs/audio>), CC BY 3.0 / MIT.
-- Cymbals & sticks (`open-hat.wav`, `crash-1.wav`, `ride.wav`, `sticks.wav`): `open-drums` TR-707 by Francois Dion (<https://github.com/fluid-music/open-drums>), public domain.
-- Changes: converted to 44.1 kHz 16-bit WAV and renamed by pad role; `crash-1.wav` is reused for the second crash pad with a slight playback-rate change.
+- Acoustic kit (`kick.wav`, `closed-hat.wav`, `low-tom.wav`, `medium-tom.wav`, `high-tom.wav`): Tone.js Audio repository (<https://github.com/Tonejs/audio>), CC BY 3.0 / MIT.
+- Real studio acoustic snare & stick rim click (`snare.wav`, `sticks.wav`): DrumGizmo DRSKit (<https://github.com/sfzinstruments/DrumGizmo.DRSKit>), CC BY 3.0.
+- Cymbals (`open-hat.wav`, `crash-1.wav`, `ride.wav`): `open-drums` TR-707 by Francois Dion (<https://github.com/fluid-music/open-drums>), public domain.
+- Changes: converted to 44.1 kHz 16-bit WAV and renamed by pad role; `kick-2` shares `kick.wav`, and `crash-1.wav` is reused for the second crash pad with a slight playback-rate change.
 
 ## Site owner local background music
 
