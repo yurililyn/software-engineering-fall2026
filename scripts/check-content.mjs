@@ -24,19 +24,18 @@ for (const language of languages) {
   requireText(content.profile.bio?.[language], `profile.bio.${language}`);
 }
 
-if (!Array.isArray(content.socials) || content.socials.length !== 1) fail("socials must contain exactly one GitHub entry");
-const github = content.socials[0];
-if (github.id !== "github" || github.username !== "yurililyn") fail("GitHub social entry is invalid");
-if (github.url !== "https://github.com/yurililyn") fail("GitHub URL is invalid");
+if (content.socials) fail("socials must stay removed from the deployable content");
 
 const spotify = content.spotify;
 if (!spotify || typeof spotify !== "object") fail("spotify metadata is missing");
 requireText(spotify.playlistId, "spotify.playlistId");
 requireText(spotify.playlistUrl, "spotify.playlistUrl");
 requireText(spotify.embedUrl, "spotify.embedUrl");
+requireText(spotify.iframeApiUrl, "spotify.iframeApiUrl");
 if (spotify.playlistId !== "586hukISre09Y4rWZLzbcP") fail("unexpected Spotify playlist id");
 if (!spotify.playlistUrl.includes(`/playlist/${spotify.playlistId}`)) fail("Spotify playlist URL does not match the playlist id");
 if (!spotify.embedUrl.includes(`/embed/playlist/${spotify.playlistId}`)) fail("Spotify embed URL does not match the playlist id");
+if (spotify.iframeApiUrl !== "https://open.spotify.com/embed/iframe-api/v1") fail("unexpected Spotify iFrame API URL");
 
 if (!Array.isArray(content.favoriteGames) || content.favoriteGames.length !== expectedGames.length) {
   fail(`favoriteGames must contain ${expectedGames.length} entries`);
@@ -65,7 +64,9 @@ for (const [index, track] of content.music.entries()) {
   requireText(track.title, `${label}.title`);
   requireText(track.artist, `${label}.artist`);
   requireText(track.duration, `${label}.duration`);
+  requireText(track.spotifyUri, `${label}.spotifyUri`);
   if (!/^\d+:\d{2}$/.test(track.duration)) fail(`${label}.duration must use m:ss`);
+  if (!/^spotify:track:[A-Za-z0-9]{22}$/.test(track.spotifyUri)) fail(`${label}.spotifyUri is invalid`);
   const key = `${track.title}\u0000${track.artist}`;
   if (trackKeys.has(key)) fail(`duplicate track: ${track.title} by ${track.artist}`);
   trackKeys.add(key);
@@ -80,7 +81,7 @@ if (/(?:^|[^a-z])(rating|review|hours played|followers|subscribers|stars)(?:[^a-
 
 const urls = [...raw.matchAll(/https?:\/\/[^"\s]+/g)].map((match) => match[0]);
 for (const url of urls) {
-  if (!/^https:\/\/(?:github\.com\/yurililyn|open\.spotify\.com\/)/.test(url)) {
+  if (!/^https:\/\/(?:open\.spotify\.com|www\.youtube(?:-nocookie)?\.com)\//.test(url)) {
     fail(`unapproved remote URL: ${url}`);
   }
 }

@@ -58,12 +58,13 @@ for (const file of await walk(path.join(ROOT, "public"), ".html")) {
 
 const jsFiles = [
   "public/assets/js/app.js",
-  "public/assets/js/arcade.js",
+  "public/assets/js/bg-player.js",
   "public/assets/js/favorites.js",
   "public/assets/js/music.js",
+  "public/assets/js/pets.js",
+  "public/assets/js/photography.js",
   "public/assets/js/sequencer.js",
-  "public/assets/js/voxel.js",
-  "public/assets/js/voxel-loader.js",
+  "public/assets/js/sfx.js",
 ];
 for (const relative of jsFiles) {
   const source = await readFile(path.join(ROOT, relative), "utf8");

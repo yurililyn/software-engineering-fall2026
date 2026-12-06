@@ -3,18 +3,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A fifteen-track playlist on repeat, with an optional click-to-load Spotify player.">
-    <meta name="theme-color" content="#07060d">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="A fifteen-track pixel cassette shelf on repeat, with an optional click-to-load Spotify player.">
+    <meta name="theme-color" content="#0b0c0f">
 
-    <meta property="og:title" content="Favorite Music — Khan Maksim">
-    <meta property="og:description" content="A fifteen-track playlist on repeat, with an optional click-to-load Spotify player.">
+    <meta property="og:title" content="Favorite Music — My Personal Site">
+    <meta property="og:description" content="A fifteen-track pixel cassette shelf on repeat, with an optional click-to-load Spotify player.">
     <meta property="og:type" content="website">
-    <title>Favorite Music — Khan Maksim</title>
+    <title>Favorite Music — My Personal Site</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <link rel="preload" href="./assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/pixelify-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css?v=c1bd765691cc">
+    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css?v=83f7fb68b09c">
     <script>
       (function () {
         var root = document.documentElement;
@@ -26,232 +26,518 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./assets/css/styles.css?v=c1bd765691cc">
-    <link rel="stylesheet" href="./assets/css/pages.css?v=c1bd765691cc">
+    <link rel="stylesheet" href="./assets/css/styles.css?v=83f7fb68b09c">
+    <link rel="stylesheet" href="./assets/css/pages.css?v=83f7fb68b09c">
   </head>
   <body data-page="music">
+    <div class="pixel-field" aria-hidden="true"><canvas id="pixel-field"></canvas></div>
+    <div class="page-transition" data-page-transition aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="./index.html" aria-label="Khan Maksim home">
-          <span class="brand-mark" aria-hidden="true">KM</span>
-          <span class="brand-text">
-            <span class="brand-name">Khan Maksim</span>
-            <span class="brand-tag">Arcade</span>
-          </span>
-        </a>
+      <a class="brand" href="./index.html" aria-label="My Personal Site home" data-i18n-aria-label="a11y.brandHome">
+        <span class="brand-mark" aria-hidden="true">KM</span>
+        <span class="brand-name" data-i18n="brand.title">My Personal Site</span>
+      </a>
 
-        <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
+      <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
           <a href="./index.html" data-i18n="nav.home">Home</a>
           <a href="./simulators.html" data-i18n="nav.simulators">Simulators</a>
-          <a href="./games.html" data-i18n="nav.arcade">Arcade</a>
-          <a href="./favorite-games.html" data-i18n="nav.favorites">Favorites</a>
+          <a href="./favorite-games.html" data-i18n="nav.favorites">Favorite Games</a>
           <a href="./favorite-music.html" data-i18n="nav.music" aria-current="page">Music</a>
-        </nav>
+          <a href="./pets.html" data-i18n="nav.pets">My Pets</a>
+          <a href="./photography.html" data-i18n="nav.photography">Photography</a>
+      </nav>
 
-        <div class="header-tools">
-          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status.online">Online</span></p>
-          <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
-            <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
-          </button>
-          <div class="accent-switcher" role="group" aria-label="Accent color" data-i18n-aria-label="a11y.accent">
-            <button type="button" data-accent="lime" aria-pressed="true" aria-label="Lime accent" data-i18n-aria-label="a11y.accentLime"><span></span></button>
-            <button type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent" data-i18n-aria-label="a11y.accentViolet"><span></span></button>
-            <button type="button" data-accent="cyan" aria-pressed="false" aria-label="Cyan accent" data-i18n-aria-label="a11y.accentCyan"><span></span></button>
-          </div>
-          <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <button type="button" data-language="ru" aria-pressed="false">RU</button>
-            <button type="button" data-language="kz" aria-pressed="false">KZ</button>
-          </div>
+      <div class="header-tools">
+        <button type="button" class="sfx-toggle" data-sfx-toggle aria-pressed="true" aria-label="Toggle sound effects" data-i18n-aria-label="a11y.sfx">
+          <span class="sfx-toggle-dot" aria-hidden="true"></span><span>SFX</span>
+        </button>
+        <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
+          <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
+        </button>
+        <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+          <button type="button" data-language="kz" aria-pressed="false">KZ</button>
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1">
-      <section class="page-intro section-shell" aria-labelledby="page-title">
-        <div class="page-intro-grid">
+    <main id="main-content" class="app-main" tabindex="-1">
+      <section class="page page-music" aria-labelledby="page-title">
+        <div class="page-head">
           <div>
-            <p class="eyebrow"><span>04</span><span data-i18n="music.eyebrow">On repeat</span></p>
+            <p class="kicker"><span>03</span><span data-i18n="music.eyebrow">On repeat</span></p>
             <h1 id="page-title" data-i18n="page.music.heading">Favorite music</h1>
-            <p class="page-lede" data-i18n="page.music.intro">A fifteen-track playlist I keep on repeat. The list is local; the official Spotify player loads only after you ask for it.</p>
-            <a class="btn btn-primary" href="#playlist"><span data-i18n="music.openPlaylist">Open the playlist</span><span aria-hidden="true">↓</span></a>
           </div>
-          <div class="voxel-stage" data-voxel="music" aria-hidden="true">
-            <canvas class="voxel-canvas"></canvas>
-            <span class="voxel-fallback">PLAY</span>
+          <div class="page-head-actions">
+            <button type="button" class="mini-button" data-spotify-load data-spotify-src="https://open.spotify.com/embed/playlist/586hukISre09Y4rWZLzbcP?utm_source=generator&amp;theme=0" data-spotify-title="favourite - yui" data-iframe-api-url="https://open.spotify.com/embed/iframe-api/v1">
+              <span data-i18n="music.load">Load Spotify player</span><span aria-hidden="true">▶</span>
+            </button>
+            <a class="mini-link" href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer"><span data-i18n="music.open">Open in Spotify</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </section>
 
-      <section id="playlist" class="content-section section-shell" aria-labelledby="playlist-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>01</span><span data-i18n="music.spotifyEyebrow">Official player</span></p>
-            <h2 id="playlist-title" data-i18n="music.playlistTitle">favourite - yui</h2>
+        <div class="music-layout">
+          <div class="scene-stage music-stage" data-scene="music" aria-hidden="true">
+            <canvas class="scene-canvas"></canvas>
+            <span class="scene-fallback scene-fallback-music"><i></i><i></i><i></i></span>
           </div>
-          <p class="section-intro" data-i18n="music.spotifyCopy">The playlist is hosted by Spotify. Nothing is requested from Spotify until you press the load button.</p>
-        </div>
 
-        <div class="panel spotify-panel">
-          <div class="spotify-facade" data-spotify-facade>
-            <div class="spotify-art" aria-hidden="true">
-              <span class="spotify-art-ring"></span>
-              <span class="spotify-art-core">♫</span>
+          <aside class="now-playing" data-now-playing>
+            <p class="panel-tag"><span data-i18n="music.nowPlaying">Now playing</span> / <span data-track-count>15</span></p>
+            <p class="now-title" data-now-title data-i18n="music.selectTrack">Select a cassette</p>
+            <p class="now-artist" data-now-artist data-i18n="music.localList">The list is local. Playback is optional.</p>
+            <p class="now-status" data-now-status role="status" aria-live="polite"></p>
+            <div class="playback-actions">
+              <button type="button" class="icon-button" data-playback-prev aria-label="Previous track" data-i18n-aria-label="a11y.previous" disabled>←</button>
+              <button type="button" class="mini-button" data-playback-toggle disabled><span data-i18n="music.play">Play</span><span aria-hidden="true">▶</span></button>
+              <button type="button" class="icon-button" data-playback-next aria-label="Next track" data-i18n-aria-label="a11y.next" disabled>→</button>
             </div>
-            <div class="spotify-copy">
-              <p class="panel-tag">SPT / 15</p>
-              <h3 data-i18n="music.playlistTitle">favourite - yui</h3>
-              <p data-i18n="music.spotifyNote">Fifteen tracks, one playlist. Spotify handles playback, previews, and account controls.</p>
-              <div class="spotify-actions">
-                <button type="button" class="btn btn-primary" data-spotify-load data-spotify-src="https://open.spotify.com/embed/playlist/586hukISre09Y4rWZLzbcP?utm_source=generator&amp;theme=0" data-spotify-title="favourite - yui">
-                  <span data-i18n="music.load">Load Spotify player</span>
-                  <span aria-hidden="true">▶</span>
-                </button>
-                <a class="btn btn-ghost" href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="music.open">Open in Spotify</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+            <div class="spotify-dock" data-spotify-frame hidden>
+              <div class="spotify-dock-head">
+                <span class="panel-tag">SPT / <span data-track-count>15</span></span>
+                <div class="spotify-dock-actions">
+                  <a href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
+                  <button type="button" class="spotify-dock-close" data-spotify-close aria-label="Close preview" data-i18n-aria-label="a11y.closePreview">×</button>
+                </div>
               </div>
-              <p class="spotify-privacy" data-i18n="music.privacy">Loading the player sends a request to open.spotify.com. No account is required to preview tracks; playback limits are set by Spotify.</p>
+              <div class="spotify-controller" data-spotify-controller></div>
             </div>
-          </div>
-          <div class="spotify-frame-wrap" data-spotify-frame hidden></div>
-          <p class="spotify-fallback" data-i18n="music.unavailable">If the player does not load, use the “Open in Spotify” link above.</p>
+            <div class="now-visual" data-now-visual aria-hidden="true">
+              <canvas class="music-wave-canvas" data-music-wave width="160" height="36"></canvas>
+              <div class="now-progress"><span class="now-progress-bar" data-music-progress></span></div>
+              <div class="now-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="now-visual-foot"><span>WAVE / OUTPUT</span><span data-music-meta>STEREO / PIXEL</span></div>
+            </div>
+            <div class="now-queue">
+              <p class="panel-tag">QUEUE / <span data-track-count>15</span></p>
+              <ol class="queue-list" data-track-queue aria-label="Track queue" data-i18n-aria-label="music.queueLabel">
+              <li class="queue-track" data-queue-index="0">
+                <span class="queue-index">01</span>
+                <span class="queue-copy"><strong>Mari</strong><small>Loser64</small></span>
+                <span class="queue-duration">1:49</span>
+              </li>
+              <li class="queue-track" data-queue-index="1">
+                <span class="queue-index">02</span>
+                <span class="queue-copy"><strong>don't leave her waiting</strong><small>Loser64</small></span>
+                <span class="queue-duration">2:39</span>
+              </li>
+              <li class="queue-track" data-queue-index="2">
+                <span class="queue-index">03</span>
+                <span class="queue-copy"><strong>leave</strong><small>h4rtbrkr</small></span>
+                <span class="queue-duration">1:41</span>
+              </li>
+              <li class="queue-track" data-queue-index="3">
+                <span class="queue-index">04</span>
+                <span class="queue-copy"><strong>its what you do</strong><small>h4rtbrkr</small></span>
+                <span class="queue-duration">1:04</span>
+              </li>
+              <li class="queue-track" data-queue-index="4">
+                <span class="queue-index">05</span>
+                <span class="queue-copy"><strong>Last Goodbye</strong><small>nos3bleeed</small></span>
+                <span class="queue-duration">3:06</span>
+              </li>
+              <li class="queue-track" data-queue-index="5">
+                <span class="queue-index">06</span>
+                <span class="queue-copy"><strong>catcher</strong><small>Loser64</small></span>
+                <span class="queue-duration">4:01</span>
+              </li>
+              <li class="queue-track" data-queue-index="6">
+                <span class="queue-index">07</span>
+                <span class="queue-copy"><strong>go against the grain</strong><small>blehh</small></span>
+                <span class="queue-duration">1:18</span>
+              </li>
+              <li class="queue-track" data-queue-index="7">
+                <span class="queue-index">08</span>
+                <span class="queue-copy"><strong>Graveyard</strong><small>h4rtbrkr</small></span>
+                <span class="queue-duration">1:32</span>
+              </li>
+              <li class="queue-track" data-queue-index="8">
+                <span class="queue-index">09</span>
+                <span class="queue-copy"><strong>Younger Than You</strong><small>Whirr</small></span>
+                <span class="queue-duration">4:29</span>
+              </li>
+              <li class="queue-track" data-queue-index="9">
+                <span class="queue-index">10</span>
+                <span class="queue-copy"><strong>Flesh</strong><small>Sleepwalk</small></span>
+                <span class="queue-duration">3:16</span>
+              </li>
+              <li class="queue-track" data-queue-index="10">
+                <span class="queue-index">11</span>
+                <span class="queue-copy"><strong>Dayflower</strong><small>Cathedral Bells</small></span>
+                <span class="queue-duration">2:53</span>
+              </li>
+              <li class="queue-track" data-queue-index="11">
+                <span class="queue-index">12</span>
+                <span class="queue-copy"><strong>Once then we'll be free</strong><small>Wisp</small></span>
+                <span class="queue-duration">3:23</span>
+              </li>
+              <li class="queue-track" data-queue-index="12">
+                <span class="queue-index">13</span>
+                <span class="queue-copy"><strong>Солнце в глаз</strong><small>HEAVY PLANE</small></span>
+                <span class="queue-duration">3:54</span>
+              </li>
+              <li class="queue-track" data-queue-index="13">
+                <span class="queue-index">14</span>
+                <span class="queue-copy"><strong>Сон</strong><small>HEAVY PLANE</small></span>
+                <span class="queue-duration">3:53</span>
+              </li>
+              <li class="queue-track" data-queue-index="14">
+                <span class="queue-index">15</span>
+                <span class="queue-copy"><strong>it's all i know</strong><small>Crustsox</small></span>
+                <span class="queue-duration">2:58</span>
+              </li>
+              </ol>
+            </div>
+            <p class="music-privacy" data-i18n="music.privacy">Loading the player sends a request to open.spotify.com. Nothing is requested from Spotify until you press the load button.</p>
+            <p class="music-privacy"><span data-i18n="music.previewNote">Spotify previews are usually about 30 seconds for free or logged-out listeners. Eligible Premium listeners can use Spotify’s full playback. This site does not host or stream audio files.</span> <a href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer" data-i18n="music.open">Open in Spotify</a></p>
+          </aside>
         </div>
-      </section>
 
-      <section id="tracks" class="content-section section-shell" aria-labelledby="tracks-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>02</span><span data-i18n="music.tracksEyebrow">The tracklist</span></p>
-            <h2 id="tracks-title" data-i18n="music.tracksTitle">Fifteen tracks</h2>
+        <div class="cassette-shelf" data-cassette-carousel role="region" aria-roledescription="carousel" aria-label="Playlist cassettes" data-i18n-aria-label="music.cassettesLabel">
+          <div class="cassette-track" data-cassette-track>
+            <a class="cassette cassette-tone-1" href="https://open.spotify.com/track/3kho5t1o630EuSiJUW9uVH" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="0" data-track-uri="spotify:track:3kho5t1o630EuSiJUW9uVH" data-track-url="https://open.spotify.com/track/3kho5t1o630EuSiJUW9uVH" data-track-title="Mari" data-track-artist="Loser64" data-track-duration="1:49" data-track-energy="0.68" data-track-bpm="122" aria-label="Play Mari by Loser64 on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Mari</span>
+                  <span class="cassette-artist">Loser64</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>01</span><span>1:49</span></span>
+            </a>
+            <a class="cassette cassette-tone-2" href="https://open.spotify.com/track/2O7PdZob76EgXfZACSQ1Z6" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="1" data-track-uri="spotify:track:2O7PdZob76EgXfZACSQ1Z6" data-track-url="https://open.spotify.com/track/2O7PdZob76EgXfZACSQ1Z6" data-track-title="don't leave her waiting" data-track-artist="Loser64" data-track-duration="2:39" data-track-energy="0.44" data-track-bpm="88" aria-label="Play don't leave her waiting by Loser64 on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">don't leave her waiting</span>
+                  <span class="cassette-artist">Loser64</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>02</span><span>2:39</span></span>
+            </a>
+            <a class="cassette cassette-tone-3" href="https://open.spotify.com/track/7AoqOkmtaIQV5xjSChQs4g" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="2" data-track-uri="spotify:track:7AoqOkmtaIQV5xjSChQs4g" data-track-url="https://open.spotify.com/track/7AoqOkmtaIQV5xjSChQs4g" data-track-title="leave" data-track-artist="h4rtbrkr" data-track-duration="1:41" data-track-energy="0.72" data-track-bpm="128" aria-label="Play leave by h4rtbrkr on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">leave</span>
+                  <span class="cassette-artist">h4rtbrkr</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>03</span><span>1:41</span></span>
+            </a>
+            <a class="cassette cassette-tone-4" href="https://open.spotify.com/track/73aVA18SdHBWDAYcPQUNlb" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="3" data-track-uri="spotify:track:73aVA18SdHBWDAYcPQUNlb" data-track-url="https://open.spotify.com/track/73aVA18SdHBWDAYcPQUNlb" data-track-title="its what you do" data-track-artist="h4rtbrkr" data-track-duration="1:04" data-track-energy="0.88" data-track-bpm="144" aria-label="Play its what you do by h4rtbrkr on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">its what you do</span>
+                  <span class="cassette-artist">h4rtbrkr</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>04</span><span>1:04</span></span>
+            </a>
+            <a class="cassette cassette-tone-5" href="https://open.spotify.com/track/5eawENMZcFUDEqs7sq3Mak" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="4" data-track-uri="spotify:track:5eawENMZcFUDEqs7sq3Mak" data-track-url="https://open.spotify.com/track/5eawENMZcFUDEqs7sq3Mak" data-track-title="Last Goodbye" data-track-artist="nos3bleeed" data-track-duration="3:06" data-track-energy="0.48" data-track-bpm="92" aria-label="Play Last Goodbye by nos3bleeed on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Last Goodbye</span>
+                  <span class="cassette-artist">nos3bleeed</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>05</span><span>3:06</span></span>
+            </a>
+            <a class="cassette cassette-tone-1" href="https://open.spotify.com/track/6cN9B94HsZj4TM6osmNxxM" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="5" data-track-uri="spotify:track:6cN9B94HsZj4TM6osmNxxM" data-track-url="https://open.spotify.com/track/6cN9B94HsZj4TM6osmNxxM" data-track-title="catcher" data-track-artist="Loser64" data-track-duration="4:01" data-track-energy="0.62" data-track-bpm="112" aria-label="Play catcher by Loser64 on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">catcher</span>
+                  <span class="cassette-artist">Loser64</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>06</span><span>4:01</span></span>
+            </a>
+            <a class="cassette cassette-tone-2" href="https://open.spotify.com/track/30HNANkTBauUjoBofaEwJ1" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="6" data-track-uri="spotify:track:30HNANkTBauUjoBofaEwJ1" data-track-url="https://open.spotify.com/track/30HNANkTBauUjoBofaEwJ1" data-track-title="go against the grain" data-track-artist="blehh" data-track-duration="1:18" data-track-energy="0.94" data-track-bpm="154" aria-label="Play go against the grain by blehh on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">go against the grain</span>
+                  <span class="cassette-artist">blehh</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>07</span><span>1:18</span></span>
+            </a>
+            <a class="cassette cassette-tone-3" href="https://open.spotify.com/track/3IYSRYffWsYyaIAqRRb8YJ" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="7" data-track-uri="spotify:track:3IYSRYffWsYyaIAqRRb8YJ" data-track-url="https://open.spotify.com/track/3IYSRYffWsYyaIAqRRb8YJ" data-track-title="Graveyard" data-track-artist="h4rtbrkr" data-track-duration="1:32" data-track-energy="0.86" data-track-bpm="140" aria-label="Play Graveyard by h4rtbrkr on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Graveyard</span>
+                  <span class="cassette-artist">h4rtbrkr</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>08</span><span>1:32</span></span>
+            </a>
+            <a class="cassette cassette-tone-4" href="https://open.spotify.com/track/079RTKdIkyTvNOwBzRvoh7" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="8" data-track-uri="spotify:track:079RTKdIkyTvNOwBzRvoh7" data-track-url="https://open.spotify.com/track/079RTKdIkyTvNOwBzRvoh7" data-track-title="Younger Than You" data-track-artist="Whirr" data-track-duration="4:29" data-track-energy="0.56" data-track-bpm="102" aria-label="Play Younger Than You by Whirr on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Younger Than You</span>
+                  <span class="cassette-artist">Whirr</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>09</span><span>4:29</span></span>
+            </a>
+            <a class="cassette cassette-tone-5" href="https://open.spotify.com/track/4LP9nAAiWGF9Z343uIopF5" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="9" data-track-uri="spotify:track:4LP9nAAiWGF9Z343uIopF5" data-track-url="https://open.spotify.com/track/4LP9nAAiWGF9Z343uIopF5" data-track-title="Flesh" data-track-artist="Sleepwalk" data-track-duration="3:16" data-track-energy="0.91" data-track-bpm="148" aria-label="Play Flesh by Sleepwalk on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Flesh</span>
+                  <span class="cassette-artist">Sleepwalk</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>10</span><span>3:16</span></span>
+            </a>
+            <a class="cassette cassette-tone-1" href="https://open.spotify.com/track/3Y3uR7Fd2yVBLHmgsqmZnS" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="10" data-track-uri="spotify:track:3Y3uR7Fd2yVBLHmgsqmZnS" data-track-url="https://open.spotify.com/track/3Y3uR7Fd2yVBLHmgsqmZnS" data-track-title="Dayflower" data-track-artist="Cathedral Bells" data-track-duration="2:53" data-track-energy="0.74" data-track-bpm="126" aria-label="Play Dayflower by Cathedral Bells on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Dayflower</span>
+                  <span class="cassette-artist">Cathedral Bells</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>11</span><span>2:53</span></span>
+            </a>
+            <a class="cassette cassette-tone-2" href="https://open.spotify.com/track/654f3RV4IZdpvH189db8mQ" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="11" data-track-uri="spotify:track:654f3RV4IZdpvH189db8mQ" data-track-url="https://open.spotify.com/track/654f3RV4IZdpvH189db8mQ" data-track-title="Once then we'll be free" data-track-artist="Wisp" data-track-duration="3:23" data-track-energy="0.54" data-track-bpm="98" aria-label="Play Once then we'll be free by Wisp on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Once then we'll be free</span>
+                  <span class="cassette-artist">Wisp</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>12</span><span>3:23</span></span>
+            </a>
+            <a class="cassette cassette-tone-3" href="https://open.spotify.com/track/0xDqrwAXruGACldI3vKN5n" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="12" data-track-uri="spotify:track:0xDqrwAXruGACldI3vKN5n" data-track-url="https://open.spotify.com/track/0xDqrwAXruGACldI3vKN5n" data-track-title="Солнце в глаз" data-track-artist="HEAVY PLANE" data-track-duration="3:54" data-track-energy="0.89" data-track-bpm="142" aria-label="Play Солнце в глаз by HEAVY PLANE on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Солнце в глаз</span>
+                  <span class="cassette-artist">HEAVY PLANE</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>13</span><span>3:54</span></span>
+            </a>
+            <a class="cassette cassette-tone-4" href="https://open.spotify.com/track/6OIqpRoOSa4nxyC0Z04kZu" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="13" data-track-uri="spotify:track:6OIqpRoOSa4nxyC0Z04kZu" data-track-url="https://open.spotify.com/track/6OIqpRoOSa4nxyC0Z04kZu" data-track-title="Сон" data-track-artist="HEAVY PLANE" data-track-duration="3:53" data-track-energy="0.42" data-track-bpm="84" aria-label="Play Сон by HEAVY PLANE on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">Сон</span>
+                  <span class="cassette-artist">HEAVY PLANE</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>14</span><span>3:53</span></span>
+            </a>
+            <a class="cassette cassette-tone-5" href="https://open.spotify.com/track/0CmFEtVS7Qfl34wA9fZVUk" target="_blank" rel="noopener noreferrer" data-cassette data-track-index="14" data-track-uri="spotify:track:0CmFEtVS7Qfl34wA9fZVUk" data-track-url="https://open.spotify.com/track/0CmFEtVS7Qfl34wA9fZVUk" data-track-title="it's all i know" data-track-artist="Crustsox" data-track-duration="2:58" data-track-energy="0.76" data-track-bpm="130" aria-label="Play it's all i know by Crustsox on Spotify">
+              <span class="cassette-shell" aria-hidden="true">
+                <span class="cassette-screw screw-a"></span><span class="cassette-screw screw-b"></span><span class="cassette-screw screw-c"></span><span class="cassette-screw screw-d"></span>
+                <span class="cassette-label">
+                  <span class="cassette-stripe"></span>
+                  <span class="cassette-title">it's all i know</span>
+                  <span class="cassette-artist">Crustsox</span>
+                </span>
+                <span class="cassette-window">
+                  <span class="cassette-reel"><i></i></span>
+                  <span class="cassette-tape"></span>
+                  <span class="cassette-reel"><i></i></span>
+                </span>
+                <span class="cassette-bridge">
+                  <span class="cassette-hole"></span>
+                  <span class="cassette-ridge"></span>
+                  <span class="cassette-hole"></span>
+                </span>
+              </span>
+              <span class="cassette-meta"><span>15</span><span>2:58</span></span>
+            </a>
           </div>
-          <p class="section-intro" data-i18n="music.tracksCopy">Playlist order, artist names, and durations from the public Spotify playlist. Track names are not translated.</p>
         </div>
-
-        <div class="track-list panel" data-track-list>
-          <div class="track-list-head" aria-hidden="true">
-            <span>#</span>
-            <span data-i18n="music.track">Track</span>
-            <span data-i18n="music.artist">Artist</span>
-            <span data-i18n="music.duration">Time</span>
-          </div>
-          <ol class="track-rows">
-            <li class="track-row">
-              <span class="track-number">01</span>
-              <span class="track-title">Mari</span>
-              <span class="track-artist">Loser64</span>
-              <span class="track-duration">1:49</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">02</span>
-              <span class="track-title">don't leave her waiting</span>
-              <span class="track-artist">Loser64</span>
-              <span class="track-duration">2:39</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">03</span>
-              <span class="track-title">leave</span>
-              <span class="track-artist">h4rtbrkr</span>
-              <span class="track-duration">1:41</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">04</span>
-              <span class="track-title">its what you do</span>
-              <span class="track-artist">h4rtbrkr</span>
-              <span class="track-duration">1:04</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">05</span>
-              <span class="track-title">Last Goodbye</span>
-              <span class="track-artist">nos3bleeed</span>
-              <span class="track-duration">3:06</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">06</span>
-              <span class="track-title">catcher</span>
-              <span class="track-artist">Loser64</span>
-              <span class="track-duration">4:01</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">07</span>
-              <span class="track-title">go against the grain</span>
-              <span class="track-artist">Eblehh</span>
-              <span class="track-duration">1:18</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">08</span>
-              <span class="track-title">Graveyard</span>
-              <span class="track-artist">h4rtbrkr</span>
-              <span class="track-duration">1:32</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">09</span>
-              <span class="track-title">Younger Than You</span>
-              <span class="track-artist">Whirr</span>
-              <span class="track-duration">4:29</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">10</span>
-              <span class="track-title">Flesh</span>
-              <span class="track-artist">Sleepwalk</span>
-              <span class="track-duration">3:16</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">11</span>
-              <span class="track-title">Dayflower</span>
-              <span class="track-artist">Cathedral Bells</span>
-              <span class="track-duration">2:53</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">12</span>
-              <span class="track-title">Once then we'll be free</span>
-              <span class="track-artist">Wisp</span>
-              <span class="track-duration">3:23</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">13</span>
-              <span class="track-title">Солнце в глаз</span>
-              <span class="track-artist">HEAVY PLANE</span>
-              <span class="track-duration">3:54</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">14</span>
-              <span class="track-title">Сон</span>
-              <span class="track-artist">HEAVY PLANE</span>
-              <span class="track-duration">3:53</span>
-            </li>
-            <li class="track-row">
-              <span class="track-number">15</span>
-              <span class="track-title">it's all i know</span>
-              <span class="track-artist">Crustsox</span>
-              <span class="track-duration">2:58</span>
-            </li>
-          </ol>
-        </div>
-        <p class="music-preview-note" data-i18n="music.previewNote">Spotify previews are usually about 30 seconds for free or logged-out listeners. Eligible Premium listeners can use Spotify’s full playback. This site does not host or stream audio files.</p>
       </section>
     </main>
+
         <footer class="site-footer">
-      <div class="footer-brand-wrap">
-        <a class="footer-brand" href="./index.html">Khan Maksim <span aria-hidden="true">↗</span></a>
-        <p data-i18n="footer.note">A small corner of the internet, made for me.</p>
-      </div>
-      <div class="footer-meta">
-        <span><span data-i18n="footer.localTime">Local time</span> <strong id="local-time-footer">--:--:--</strong></span>
-        <a data-github-link href="https://github.com/yurililyn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="back-top" href="#main-content" data-i18n="footer.top">Back to top ↑</a>
-      </div>
-      <p class="footer-credit">
-        <span data-i18n="footer.creditSamples">Instrument samples: FluidR3 GM (CC BY 3.0); drums: open-drums TR-707 (public domain).</span>
-        <span data-i18n="footer.creditMedia">Gameplay captures are supplied by the site owner.</span>
-        <span data-i18n="footer.creditSpotify">Music playback is provided by Spotify after an explicit click.</span>
+      <p class="footer-line">
+        <span>© 2026 Khan Maksim</span>
+        <span aria-hidden="true">/</span>
+        <a href="./index.html" data-i18n="footer.studio">Studio</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
+        <span aria-hidden="true">/</span>
+        <details class="credits">
+          <summary data-i18n="footer.credits">Credits</summary>
+          <div class="credits-panel">
+            <p data-i18n="footer.creditSamples">Instrument samples: FluidR3 GM (CC BY 3.0) &amp; Karoryfer / tonejs-instruments (CC BY 3.0); drums: open-drums TR-707 (public domain).</p>
+            <p data-i18n="footer.creditMedia">Gameplay captures and photography are supplied by the site owner.</p>
+            <p data-i18n="footer.creditSpotify">Music playback is provided by Spotify after an explicit click.</p>
+            <p><a href="./favorite-music.html" data-i18n="footer.musicCredit">Open the music page</a></p>
+          </div>
+        </details>
       </p>
     </footer>
-        <script type="module" src="./assets/js/app.js?v=c1bd765691cc"></script>
-    <script type="module" src="./assets/js/music.js?v=c1bd765691cc"></script>
-    <script type="module" src="./assets/js/voxel-loader.js?v=c1bd765691cc"></script>
+        <script type="module" src="./assets/js/app.js?v=83f7fb68b09c"></script>
+    <script type="module" src="./assets/js/music.js?v=83f7fb68b09c"></script>
+    <script type="module" src="./assets/js/scene-loader.js?v=83f7fb68b09c"></script>
   </body>
 </html>

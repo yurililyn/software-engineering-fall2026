@@ -3,18 +3,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Five games Khan Maksim keeps returning to, with room for owner-supplied gameplay backgrounds.">
-    <meta name="theme-color" content="#07060d">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Five favorite games displayed side by side with cover artwork and hover gameplay video support.">
+    <meta name="theme-color" content="#0b0c0f">
 
-    <meta property="og:title" content="Favorite Games — Khan Maksim">
-    <meta property="og:description" content="Five games Khan Maksim keeps returning to, with room for owner-supplied gameplay backgrounds.">
+    <meta property="og:title" content="Favorite Games — My Personal Site">
+    <meta property="og:description" content="Five favorite games displayed side by side with cover artwork and hover gameplay video support.">
     <meta property="og:type" content="website">
-    <title>Favorite Games — Khan Maksim</title>
+    <title>Favorite Games — My Personal Site</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <link rel="preload" href="./assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/pixelify-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css?v=c1bd765691cc">
+    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css?v=83f7fb68b09c">
     <script>
       (function () {
         var root = document.documentElement;
@@ -26,153 +26,183 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./assets/css/styles.css?v=c1bd765691cc">
-    <link rel="stylesheet" href="./assets/css/pages.css?v=c1bd765691cc">
+    <link rel="stylesheet" href="./assets/css/styles.css?v=83f7fb68b09c">
+    <link rel="stylesheet" href="./assets/css/pages.css?v=83f7fb68b09c">
   </head>
   <body data-page="favoriteGames">
+    <div class="pixel-field" aria-hidden="true"><canvas id="pixel-field"></canvas></div>
+    <div class="page-transition" data-page-transition aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="./index.html" aria-label="Khan Maksim home">
-          <span class="brand-mark" aria-hidden="true">KM</span>
-          <span class="brand-text">
-            <span class="brand-name">Khan Maksim</span>
-            <span class="brand-tag">Arcade</span>
-          </span>
-        </a>
+      <a class="brand" href="./index.html" aria-label="My Personal Site home" data-i18n-aria-label="a11y.brandHome">
+        <span class="brand-mark" aria-hidden="true">KM</span>
+        <span class="brand-name" data-i18n="brand.title">My Personal Site</span>
+      </a>
 
-        <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
+      <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
           <a href="./index.html" data-i18n="nav.home">Home</a>
           <a href="./simulators.html" data-i18n="nav.simulators">Simulators</a>
-          <a href="./games.html" data-i18n="nav.arcade">Arcade</a>
-          <a href="./favorite-games.html" data-i18n="nav.favorites" aria-current="page">Favorites</a>
+          <a href="./favorite-games.html" data-i18n="nav.favorites" aria-current="page">Favorite Games</a>
           <a href="./favorite-music.html" data-i18n="nav.music">Music</a>
-        </nav>
+          <a href="./pets.html" data-i18n="nav.pets">My Pets</a>
+          <a href="./photography.html" data-i18n="nav.photography">Photography</a>
+      </nav>
 
-        <div class="header-tools">
-          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status.online">Online</span></p>
-          <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
-            <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
-          </button>
-          <div class="accent-switcher" role="group" aria-label="Accent color" data-i18n-aria-label="a11y.accent">
-            <button type="button" data-accent="lime" aria-pressed="true" aria-label="Lime accent" data-i18n-aria-label="a11y.accentLime"><span></span></button>
-            <button type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent" data-i18n-aria-label="a11y.accentViolet"><span></span></button>
-            <button type="button" data-accent="cyan" aria-pressed="false" aria-label="Cyan accent" data-i18n-aria-label="a11y.accentCyan"><span></span></button>
-          </div>
-          <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <button type="button" data-language="ru" aria-pressed="false">RU</button>
-            <button type="button" data-language="kz" aria-pressed="false">KZ</button>
-          </div>
+      <div class="header-tools">
+        <button type="button" class="sfx-toggle" data-sfx-toggle aria-pressed="true" aria-label="Toggle sound effects" data-i18n-aria-label="a11y.sfx">
+          <span class="sfx-toggle-dot" aria-hidden="true"></span><span>SFX</span>
+        </button>
+        <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
+          <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
+        </button>
+        <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+          <button type="button" data-language="kz" aria-pressed="false">KZ</button>
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1">
-      <section class="page-intro section-shell" aria-labelledby="page-title">
-        <div class="page-intro-grid">
+    <main id="main-content" class="app-main" tabindex="-1">
+      <section class="page page-favorites" aria-labelledby="page-title">
+        <div class="page-head">
           <div>
-            <p class="eyebrow"><span>03</span><span data-i18n="favorites.eyebrow">Keepers</span></p>
+            <p class="kicker"><span>02</span><span data-i18n="favorites.eyebrow">Keepers</span></p>
             <h1 id="page-title" data-i18n="page.favoriteGames.heading">Favorite games</h1>
-            <p class="page-lede" data-i18n="page.favoriteGames.intro">Five worlds I keep returning to. This is a plain list: no filters, no random picker, no pop-up. Just the games and the reasons they stay installed.</p>
-            <a class="btn btn-primary" href="./games.html"><span data-i18n="page.favoriteGames.arcade">Play the arcade</span><span aria-hidden="true">→</span></a>
           </div>
-          <div class="voxel-stage" data-voxel="favorites" aria-hidden="true">
-            <canvas class="voxel-canvas"></canvas>
-            <span class="voxel-fallback">SAVE</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="favorites" class="content-section section-shell" aria-labelledby="favorites-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>01</span><span data-i18n="favorites.listEyebrow">The short list</span></p>
-            <h2 id="favorites-title" data-i18n="favorites.title">Games I play</h2>
-          </div>
-          <p class="section-intro" data-i18n="favorites.intro">Different worlds, one list. Each entry keeps a pixel-art fallback until an owner-supplied gameplay clip is added.</p>
+          <p class="favorites-head-hint" data-i18n="favorites.hoverHint">Hover a cover to preview gameplay once clips are added.</p>
         </div>
 
-        <p id="content-status" class="content-status" role="status" hidden></p>
-        <div id="favorites-list" class="favorites-list" data-favorites-list aria-label="Favorite games" data-i18n-aria-label="favorites.listLabel">
-          <article class="favorite-card" data-favorite-card data-game-id="elden-ring">
-            <div class="favorite-art game-art art-elden-ring" aria-hidden="true">
-              
-              <span class="art-title">ELDEN<br>RING</span>
-              <i></i>
+        <div class="favorites-stage">
+          <div class="favorites-grid" data-favorites-grid role="list" aria-label="Favorite games" data-i18n-aria-label="favorites.listLabel">
+          <button type="button" class="game-case has-video has-cover" data-favorite-card data-game-id="elden-ring" data-game-index="01" data-game-title="Elden Ring" data-game-genre="Action RPG" aria-pressed="false">
+            <span class="game-case-body">
+              <span class="game-case-cover game-art art-elden-ring" aria-hidden="true">
+                <img class="game-cover-img" src="./assets/media/favorite-games/elden-ring-poster.jpg" alt="" loading="eager" decoding="async">
+                <video class="favorite-video" muted loop playsinline preload="metadata" poster="./assets/media/favorite-games/elden-ring-poster.jpg" aria-hidden="true"><source src="./assets/media/favorite-games/elden-ring.mp4" type="video/mp4"></video>
+                <span class="game-clip-badge" data-i18n="favorites.hoverClip">Hover clip</span>
+                <i></i>
+              </span>
+            </span>
+            <span class="game-case-copy">
+              <span class="game-case-index">01</span>
+              <span class="game-case-title">Elden Ring</span>
+              <span class="game-case-genre" data-i18n="genres.actionRpg">Action RPG</span>
+            </span>
+          </button>
+          <button type="button" class="game-case has-video has-cover" data-favorite-card data-game-id="dark-souls-iii" data-game-index="02" data-game-title="Dark Souls III" data-game-genre="Action RPG" aria-pressed="false">
+            <span class="game-case-body">
+              <span class="game-case-cover game-art art-dark-souls-iii" aria-hidden="true">
+                <img class="game-cover-img" src="./assets/media/favorite-games/dark-souls-iii-poster.jpg" alt="" loading="eager" decoding="async">
+                <video class="favorite-video" muted loop playsinline preload="metadata" poster="./assets/media/favorite-games/dark-souls-iii-poster.jpg" aria-hidden="true"><source src="./assets/media/favorite-games/dark-souls-iii.mp4" type="video/mp4"></video>
+                <span class="game-clip-badge" data-i18n="favorites.hoverClip">Hover clip</span>
+                <i></i>
+              </span>
+            </span>
+            <span class="game-case-copy">
+              <span class="game-case-index">02</span>
+              <span class="game-case-title">Dark Souls III</span>
+              <span class="game-case-genre" data-i18n="genres.actionRpg">Action RPG</span>
+            </span>
+          </button>
+          <button type="button" class="game-case has-video has-cover" data-favorite-card data-game-id="counter-strike-2" data-game-index="03" data-game-title="Counter-Strike 2" data-game-genre="Tactical shooter" aria-pressed="false">
+            <span class="game-case-body">
+              <span class="game-case-cover game-art art-counter-strike-2" aria-hidden="true">
+                <img class="game-cover-img" src="./assets/media/favorite-games/counter-strike-2-poster.jpg" alt="" loading="eager" decoding="async">
+                <video class="favorite-video" muted loop playsinline preload="metadata" poster="./assets/media/favorite-games/counter-strike-2-poster.jpg" aria-hidden="true"><source src="./assets/media/favorite-games/counter-strike-2.mp4" type="video/mp4"></video>
+                <span class="game-clip-badge" data-i18n="favorites.hoverClip">Hover clip</span>
+                <i></i>
+              </span>
+            </span>
+            <span class="game-case-copy">
+              <span class="game-case-index">03</span>
+              <span class="game-case-title">Counter-Strike 2</span>
+              <span class="game-case-genre" data-i18n="genres.shooter">Tactical shooter</span>
+            </span>
+          </button>
+          <button type="button" class="game-case has-video has-cover" data-favorite-card data-game-id="minecraft" data-game-index="04" data-game-title="Minecraft" data-game-genre="Sandbox" aria-pressed="false">
+            <span class="game-case-body">
+              <span class="game-case-cover game-art art-minecraft" aria-hidden="true">
+                <img class="game-cover-img" src="./assets/media/favorite-games/minecraft-poster.jpg" alt="" loading="eager" decoding="async">
+                <video class="favorite-video" muted loop playsinline preload="metadata" poster="./assets/media/favorite-games/minecraft-poster.jpg" aria-hidden="true"><source src="./assets/media/favorite-games/minecraft.mp4" type="video/mp4"></video>
+                <span class="game-clip-badge" data-i18n="favorites.hoverClip">Hover clip</span>
+                <i></i>
+              </span>
+            </span>
+            <span class="game-case-copy">
+              <span class="game-case-index">04</span>
+              <span class="game-case-title">Minecraft</span>
+              <span class="game-case-genre" data-i18n="genres.sandbox">Sandbox</span>
+            </span>
+          </button>
+          <button type="button" class="game-case has-video has-cover" data-favorite-card data-game-id="terraria" data-game-index="05" data-game-title="Terraria" data-game-genre="Sandbox" aria-pressed="false">
+            <span class="game-case-body">
+              <span class="game-case-cover game-art art-terraria" aria-hidden="true">
+                <img class="game-cover-img" src="./assets/media/favorite-games/terraria-poster.jpg" alt="" loading="eager" decoding="async">
+                <video class="favorite-video" muted loop playsinline preload="metadata" poster="./assets/media/favorite-games/terraria-poster.jpg" aria-hidden="true"><source src="./assets/media/favorite-games/terraria.mp4" type="video/mp4"></video>
+                <span class="game-clip-badge" data-i18n="favorites.hoverClip">Hover clip</span>
+                <i></i>
+              </span>
+            </span>
+            <span class="game-case-copy">
+              <span class="game-case-index">05</span>
+              <span class="game-case-title">Terraria</span>
+              <span class="game-case-genre" data-i18n="genres.sandbox">Sandbox</span>
+            </span>
+          </button>
+          </div>
+
+          <aside class="favorite-bar" data-favorite-detail aria-live="polite">
+            <div class="favorite-bar-meta">
+              <p class="panel-tag">SELECTED / <span data-favorite-index>01</span><span class="favorite-total"> / 05</span></p>
+              <div class="favorite-bar-heading">
+                <h2 data-favorite-title>Elden Ring</h2>
+                <p class="favorite-genre" data-favorite-genre>Action RPG</p>
+              </div>
             </div>
-            <div class="favorite-copy">
-              <p class="favorite-meta"><span>01</span><span data-i18n="genres.actionRpg">Action RPG</span></p>
-              <h3>Elden Ring</h3>
+            <p class="favorite-note" data-i18n="favorites.note">No ranking, no scores, no fake metrics. These are simply the games I enjoy.</p>
+            <div class="carousel-controls">
+              <button type="button" class="icon-button" data-carousel-prev aria-label="Previous game" data-i18n-aria-label="a11y.previous">←</button>
+              <button type="button" class="icon-button" data-carousel-next aria-label="Next game" data-i18n-aria-label="a11y.next">→</button>
             </div>
-          </article>
-          <article class="favorite-card" data-favorite-card data-game-id="dark-souls-iii">
-            <div class="favorite-art game-art art-dark-souls-iii" aria-hidden="true">
-              
-              <span class="art-title">DARK<br>SOULS<br>III</span>
-              <i></i>
-            </div>
-            <div class="favorite-copy">
-              <p class="favorite-meta"><span>02</span><span data-i18n="genres.actionRpg">Action RPG</span></p>
-              <h3>Dark Souls III</h3>
-            </div>
-          </article>
-          <article class="favorite-card" data-favorite-card data-game-id="counter-strike-2">
-            <div class="favorite-art game-art art-counter-strike-2" aria-hidden="true">
-              
-              <span class="art-title">COUNTER-STRIKE<br>2</span>
-              <i></i>
-            </div>
-            <div class="favorite-copy">
-              <p class="favorite-meta"><span>03</span><span data-i18n="genres.shooter">Tactical shooter</span></p>
-              <h3>Counter-Strike 2</h3>
-            </div>
-          </article>
-          <article class="favorite-card" data-favorite-card data-game-id="minecraft">
-            <div class="favorite-art game-art art-minecraft" aria-hidden="true">
-              
-              <span class="art-title">MINECRAFT</span>
-              <i></i>
-            </div>
-            <div class="favorite-copy">
-              <p class="favorite-meta"><span>04</span><span data-i18n="genres.sandbox">Sandbox</span></p>
-              <h3>Minecraft</h3>
-            </div>
-          </article>
-          <article class="favorite-card" data-favorite-card data-game-id="terraria">
-            <div class="favorite-art game-art art-terraria" aria-hidden="true">
-              
-              <span class="art-title">TERRARIA</span>
-              <i></i>
-            </div>
-            <div class="favorite-copy">
-              <p class="favorite-meta"><span>05</span><span data-i18n="genres.sandbox">Sandbox</span></p>
-              <h3>Terraria</h3>
-            </div>
-          </article>
+          </aside>
         </div>
-        <p class="favorites-note" data-i18n="favorites.note">No ranking, no scores, no fake metrics. These are simply the games I enjoy.</p>
       </section>
     </main>
+    <aside class="bgm-widget" data-bgm-widget data-bgm-track="default" data-bgm-src="./assets/audio/bgm/sunlit-clearing-ambiance.mp3" aria-label="Background music player" data-i18n-aria-label="a11y.bgmWidget">
+      <audio class="bgm-audio" data-bgm-audio src="./assets/audio/bgm/sunlit-clearing-ambiance.mp3" loop preload="metadata"></audio>
+      <div class="bgm-bar">
+        <button type="button" class="bgm-play-btn" data-bgm-toggle aria-pressed="false">
+          <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="bgm-track-meta">
+            <span class="bgm-track-title">Sunlit Clearing Ambiance &amp; Music</span>
+          </span>
+        </button>
+        <input type="range" class="bgm-volume" data-bgm-volume min="0" max="100" step="5" value="35" aria-label="Background music volume" data-i18n-aria-label="a11y.bgmVolume">
+        <button type="button" class="bgm-ctrl-btn" data-bgm-mute aria-pressed="false" aria-label="Mute background music" data-i18n-aria-label="a11y.bgmMute">♪</button>
+      </div>
+    </aside>
         <footer class="site-footer">
-      <div class="footer-brand-wrap">
-        <a class="footer-brand" href="./index.html">Khan Maksim <span aria-hidden="true">↗</span></a>
-        <p data-i18n="footer.note">A small corner of the internet, made for me.</p>
-      </div>
-      <div class="footer-meta">
-        <span><span data-i18n="footer.localTime">Local time</span> <strong id="local-time-footer">--:--:--</strong></span>
-        <a data-github-link href="https://github.com/yurililyn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="back-top" href="#main-content" data-i18n="footer.top">Back to top ↑</a>
-      </div>
-      <p class="footer-credit">
-        <span data-i18n="footer.creditSamples">Instrument samples: FluidR3 GM (CC BY 3.0); drums: open-drums TR-707 (public domain).</span>
-        <span data-i18n="footer.creditMedia">Gameplay captures are supplied by the site owner.</span>
-        <span data-i18n="footer.creditSpotify">Music playback is provided by Spotify after an explicit click.</span>
+      <p class="footer-line">
+        <span>© 2026 Khan Maksim</span>
+        <span aria-hidden="true">/</span>
+        <a href="./index.html" data-i18n="footer.studio">Studio</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
+        <span aria-hidden="true">/</span>
+        <details class="credits">
+          <summary data-i18n="footer.credits">Credits</summary>
+          <div class="credits-panel">
+            <p data-i18n="footer.creditSamples">Instrument samples: FluidR3 GM (CC BY 3.0) &amp; Karoryfer / tonejs-instruments (CC BY 3.0); drums: open-drums TR-707 (public domain).</p>
+            <p data-i18n="footer.creditMedia">Gameplay captures and photography are supplied by the site owner.</p>
+            <p data-i18n="footer.creditSpotify">Music playback is provided by Spotify after an explicit click.</p>
+            <p><a href="./favorite-music.html" data-i18n="footer.musicCredit">Open the music page</a></p>
+          </div>
+        </details>
       </p>
     </footer>
-        <script type="module" src="./assets/js/app.js?v=c1bd765691cc"></script>
-    <script type="module" src="./assets/js/favorites.js?v=c1bd765691cc"></script>
-    <script type="module" src="./assets/js/voxel-loader.js?v=c1bd765691cc"></script>
+        <script type="module" src="./assets/js/app.js?v=83f7fb68b09c"></script>
+    <script type="module" src="./assets/js/favorites.js?v=83f7fb68b09c"></script>
+    <script type="module" src="./assets/js/scene-loader.js?v=83f7fb68b09c"></script>
   </body>
 </html>

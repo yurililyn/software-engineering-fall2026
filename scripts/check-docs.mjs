@@ -62,12 +62,12 @@ for (const required of [
 }
 
 const sitemap = contents.get("docs/sitemap.md");
-for (const required of ["index.html", "simulators.html", "games.html", "favorite-games.html", "favorite-music.html", "404.html", "Home", "Simulators", "Arcade", "Favorites", "Music"]) {
+for (const required of ["index.html", "simulators.html", "favorite-games.html", "favorite-music.html", "pets.html", "photography.html", "404.html", "Home", "Simulators", "Favorite Games", "Music", "My Pets", "Photography"]) {
   if (!sitemap.includes(required)) fail(`sitemap is missing: ${required}`);
 }
 
 const wireframes = contents.get("docs/wireframes.md");
-for (const required of ["Desktop", "Mobile", "375", "1280", "Home", "Simulators", "Arcade", "Favorites", "Music"]) {
+for (const required of ["Desktop", "Mobile", "375", "1280", "Home", "Simulators", "Favorite Games", "Music", "My Pets", "Photography"]) {
   if (!wireframes.includes(required)) fail(`wireframes are missing: ${required}`);
 }
 

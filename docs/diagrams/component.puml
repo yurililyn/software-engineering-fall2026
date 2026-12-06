@@ -6,19 +6,23 @@ left to right direction
 actor Visitor
 
 package "Static site (public/)" {
-  component "Generated pages\nindex, simulators, games,\nfavorite-games, favorite-music, 404" as Pages
+  component "Generated pages\nindex, simulators, favorite-games,\nfavorite-music, pets, photography, 404" as Pages
   component "Shared app.js" as App
   component "translations.js" as Trans
   component "page-copy.js" as PageCopy
-  component "Page modules\nfavorites.js, music.js,\nsequencer.js" as PageModules
-  component "arcade.js" as Arcade
-  component "voxel-loader.js" as Loader
-  component "voxel.js" as Voxel
+  component "Page modules\nfavorites.js, music.js,\nsequencer.js, pets.js, photography.js" as PageModules
+  component "scene-loader.js" as Loader
+  component "scenes.js" as Scenes
+  component "pixel-field.js" as Field
+  component "sfx.js" as Sfx
+  component "text-fx.js" as TextFx
+  component "bg-player.js" as Bgm
+  component "page-transition.js" as Transition
   component "content.json" as Content
   component "Local audio" as Audio
   component "Local fonts" as Fonts
   component "Local vendor\nBootstrap CSS, Three.js" as Vendor
-  component "Optional gameplay media" as Media
+  component "Local media\ngame covers, hover clips,\npet & photo galleries" as Media
 }
 
 package "Build and verification" {
@@ -34,23 +38,28 @@ cloud "Spotify" as Spotify
 
 Visitor --> Pages : opens
 Pages --> App : module boot
-Pages --> Loader : near viewport
-Loader --> Voxel : dynamic import
-Voxel --> Vendor : Three.js
+Pages --> Loader : near idle time
+Loader --> Scenes : dynamic import
+Scenes --> Vendor : Three.js
 App --> Trans : imports
 App --> PageCopy : imports
-App --> Arcade : imports
+App --> Field : initializes
+App --> Sfx : initializes
+App --> TextFx : initializes
+App --> Bgm : initializes
+App --> Transition : initializes
+Bgm --> Audio : local BGM MP3s
 App --> Content : fetches
 App --> Audio : Web Audio samples
 App --> Fonts : CSS font faces
 PageModules --> App : reads window.siteText
-PageModules --> Audio : sequencer drums
+PageModules --> Audio : sequencer & pet voices
 PageModules --> Spotify : iframe after click
-PageModules --> Media : optional video
+PageModules --> Media : covers, hover video, photos
 
 Build --> Pages : renders
 VendorBuild --> Vendor : copies/bundles
-MediaBuild --> Media : converts owner sources
+MediaBuild --> Media : converts owner clips
 Checks --> Build : validates output
 Checks --> Pages : validates markup
 Checks --> Content : validates data

@@ -3,18 +3,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The personal lab of Khan Maksim: beginner game developer, IT student, and music instrument tinkerer.">
-    <meta name="theme-color" content="#07060d">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="The personal site of Khan Maksim: interactive experiments, instrument simulators, favorite games, music, pets, and photography.">
+    <meta name="theme-color" content="#0b0c0f">
 
-    <meta property="og:title" content="Khan Maksim — Game &amp; Instrument Lab">
-    <meta property="og:description" content="The personal lab of Khan Maksim: beginner game developer, IT student, and music instrument tinkerer.">
+    <meta property="og:title" content="My Personal Site — Khan Maksim">
+    <meta property="og:description" content="The personal site of Khan Maksim: interactive experiments, instrument simulators, favorite games, music, pets, and photography.">
     <meta property="og:type" content="website">
-    <title>Khan Maksim — Game &amp; Instrument Lab</title>
+    <title>My Personal Site — Khan Maksim</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <link rel="preload" href="./assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/pixelify-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css?v=c1bd765691cc">
+    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css?v=83f7fb68b09c">
     <script>
       (function () {
         var root = document.documentElement;
@@ -26,218 +26,123 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./assets/css/styles.css?v=c1bd765691cc">
-    <link rel="stylesheet" href="./assets/css/pages.css?v=c1bd765691cc">
+    <link rel="stylesheet" href="./assets/css/styles.css?v=83f7fb68b09c">
+    <link rel="stylesheet" href="./assets/css/pages.css?v=83f7fb68b09c">
   </head>
   <body data-page="home">
+    <div class="pixel-field" aria-hidden="true"><canvas id="pixel-field"></canvas></div>
+    <div class="page-transition" data-page-transition aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="./index.html" aria-label="Khan Maksim home">
-          <span class="brand-mark" aria-hidden="true">KM</span>
-          <span class="brand-text">
-            <span class="brand-name">Khan Maksim</span>
-            <span class="brand-tag">Arcade</span>
-          </span>
-        </a>
+      <a class="brand" href="./index.html" aria-label="My Personal Site home" data-i18n-aria-label="a11y.brandHome">
+        <span class="brand-mark" aria-hidden="true">KM</span>
+        <span class="brand-name" data-i18n="brand.title">My Personal Site</span>
+      </a>
 
-        <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
+      <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="a11y.navigation">
           <a href="./index.html" data-i18n="nav.home" aria-current="page">Home</a>
           <a href="./simulators.html" data-i18n="nav.simulators">Simulators</a>
-          <a href="./games.html" data-i18n="nav.arcade">Arcade</a>
-          <a href="./favorite-games.html" data-i18n="nav.favorites">Favorites</a>
+          <a href="./favorite-games.html" data-i18n="nav.favorites">Favorite Games</a>
           <a href="./favorite-music.html" data-i18n="nav.music">Music</a>
-        </nav>
+          <a href="./pets.html" data-i18n="nav.pets">My Pets</a>
+          <a href="./photography.html" data-i18n="nav.photography">Photography</a>
+      </nav>
 
-        <div class="header-tools">
-          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status.online">Online</span></p>
-          <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
-            <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
-          </button>
-          <div class="accent-switcher" role="group" aria-label="Accent color" data-i18n-aria-label="a11y.accent">
-            <button type="button" data-accent="lime" aria-pressed="true" aria-label="Lime accent" data-i18n-aria-label="a11y.accentLime"><span></span></button>
-            <button type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent" data-i18n-aria-label="a11y.accentViolet"><span></span></button>
-            <button type="button" data-accent="cyan" aria-pressed="false" aria-label="Cyan accent" data-i18n-aria-label="a11y.accentCyan"><span></span></button>
-          </div>
-          <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <button type="button" data-language="ru" aria-pressed="false">RU</button>
-            <button type="button" data-language="kz" aria-pressed="false">KZ</button>
-          </div>
+      <div class="header-tools">
+        <button type="button" class="sfx-toggle" data-sfx-toggle aria-pressed="true" aria-label="Toggle sound effects" data-i18n-aria-label="a11y.sfx">
+          <span class="sfx-toggle-dot" aria-hidden="true"></span><span>SFX</span>
+        </button>
+        <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Toggle visual effects" data-i18n-aria-label="a11y.effects">
+          <span class="fx-toggle-dot" aria-hidden="true"></span><span>FX</span>
+        </button>
+        <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+          <button type="button" data-language="kz" aria-pressed="false">KZ</button>
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1">
-      <section id="about" class="hero section-shell" aria-labelledby="about-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="about.eyebrow">Player one / profile</span></p>
-            <h1 id="about-title" class="hero-title">
-              <span class="hero-first">Khan</span>
-              <span class="hero-last">Maksim</span>
-            </h1>
-            <p id="profile-role" class="hero-role" data-i18n="about.role">Beginner game developer · IT student</p>
-            <p id="profile-bio" class="hero-bio" data-i18n="about.bio">I am learning to build small browser games and interactive experiments, one project at a time.</p>
+    <main id="main-content" class="app-main" tabindex="-1">
+      <section class="page page-home" aria-labelledby="page-title">
+        <div class="home-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span data-i18n="home.kicker">Pixel studio</span></p>
+          <h1 id="page-title" class="display-title"><span>Khan</span><span>Maksim</span></h1>
+          <p id="profile-role" class="profile-role" data-i18n="about.role">An ordinary IT student</p>
+          <p id="profile-bio" class="profile-bio" data-i18n="about.bio">I'm just a guy who likes to play video games, listen to and play music, and create something new while exploring new technologies.</p>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="./games.html">
-                <span data-i18n="hero.explore">Jump into the arcade</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="btn btn-ghost" href="./simulators.html">
-                <span aria-hidden="true">♪</span>
-                <span data-i18n="home.playInstruments">Play instruments</span>
-              </a>
-            </div>
+          <p class="home-statement" data-i18n="home.statement">I've made this site to express my interests in developing, because I've always loved interactive things.</p>
 
-            <dl class="hero-stats">
-              <div>
-                <dt data-i18n="hero.focus">Focus</dt>
-                <dd data-i18n="hero.focusValue">IT &amp; game development</dd>
-              </div>
-              <div>
-                <dt data-i18n="hero.year">Year</dt>
-                <dd>03</dd>
-              </div>
-              <div>
-                <dt data-i18n="hero.instruments">Instruments</dt>
-                <dd>03</dd>
-              </div>
-              <div>
-                <dt data-i18n="hero.games">Games</dt>
-                <dd>03</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="voxel-stage hero-voxel" data-voxel="home" aria-hidden="true">
-            <canvas class="voxel-canvas"></canvas>
-            <span class="voxel-fallback">KM</span>
-          </div>
-        </div>
-
-        <div class="hero-ticker" aria-hidden="true">
-          <div class="ticker-track">
-            <span data-i18n="instruments.guitar">Guitar</span>
-            <span data-i18n="instruments.piano">Piano</span>
-            <span data-i18n="instruments.drums">Drums</span>
-            <span data-i18n="arcade.dino.title">Dino Run</span>
-            <span data-i18n="arcade.snake.title">Snake</span>
-            <span data-i18n="arcade.racer.title">Racer</span>
-            <span>Elden Ring</span>
-            <span>Dark Souls III</span>
-            <span>Counter-Strike 2</span>
-            <span>Minecraft</span>
-            <span>Terraria</span>
-            <span data-i18n="music.title">Favorite music</span>
-            <span data-i18n="instruments.guitar">Guitar</span>
-            <span data-i18n="instruments.piano">Piano</span>
-            <span data-i18n="instruments.drums">Drums</span>
-            <span data-i18n="arcade.dino.title">Dino Run</span>
-            <span data-i18n="arcade.snake.title">Snake</span>
-            <span data-i18n="arcade.racer.title">Racer</span>
-            <span>Elden Ring</span>
-            <span>Dark Souls III</span>
-            <span>Counter-Strike 2</span>
-            <span>Minecraft</span>
-            <span>Terraria</span>
-            <span data-i18n="music.title">Favorite music</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="rooms" class="content-section section-shell" aria-labelledby="rooms-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>01</span><span data-i18n="home.roomsEyebrow">Choose a room</span></p>
-            <h2 id="rooms-title" data-i18n="home.roomsTitle">Four ways into the lab</h2>
-          </div>
-          <p class="section-intro" data-i18n="home.roomsIntro">Play an instrument, open the arcade, browse the games I keep returning to, or put the playlist on.</p>
-        </div>
-
-        <div class="home-grid">
-          <a class="home-card" href="./simulators.html">
-            <span class="home-card-index" aria-hidden="true">01</span>
-            <span class="home-card-art home-art-instruments" aria-hidden="true"><i></i></span>
-            <strong data-i18n="home.simulatorsTitle">Instrument simulators</strong>
-            <span data-i18n="home.simulatorsCopy">Guitar, piano, drums, and a sixteen-step drum sequencer.</span>
-            <span class="home-card-link" data-i18n="home.simulatorsLink">Open the stage</span>
-          </a>
-          <a class="home-card" href="./games.html">
-            <span class="home-card-index" aria-hidden="true">02</span>
-            <span class="home-card-art home-art-arcade" aria-hidden="true"><i></i></span>
-            <strong data-i18n="home.arcadeTitle">Playable arcade</strong>
-            <span data-i18n="home.arcadeCopy">Three original browser mini-games built for keyboard and touch.</span>
-            <span class="home-card-link" data-i18n="home.arcadeLink">Insert coin</span>
-          </a>
-          <a class="home-card" href="./favorite-games.html">
-            <span class="home-card-index" aria-hidden="true">03</span>
-            <span class="home-card-art home-art-favorites" aria-hidden="true"><i></i></span>
-            <strong data-i18n="home.favoritesTitle">Favorite games</strong>
-            <span data-i18n="home.favoritesCopy">Five worlds I return to, from the Lands Between to Terraria.</span>
-            <span class="home-card-link" data-i18n="home.favoritesLink">Browse the list</span>
-          </a>
-          <a class="home-card" href="./favorite-music.html">
-            <span class="home-card-index" aria-hidden="true">04</span>
-            <span class="home-card-art home-art-music" aria-hidden="true"><i></i></span>
-            <strong data-i18n="home.musicTitle">Favorite music</strong>
-            <span data-i18n="home.musicCopy">A fifteen-track playlist on repeat, with an optional Spotify player.</span>
-            <span class="home-card-link" data-i18n="home.musicLink">Open the playlist</span>
-          </a>
-        </div>
-      </section>
-
-      <section id="github" class="content-section section-shell" aria-labelledby="github-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>02</span><span data-i18n="github.eyebrow">Source control</span></p>
-            <h2 id="github-title" data-i18n="github.title">On GitHub</h2>
-          </div>
-          <p class="section-intro" data-i18n="github.intro">Public code and experiments live on GitHub.</p>
-        </div>
-
-        <div class="panel github-panel">
-          <div class="github-head">
-            <span class="github-mark" aria-hidden="true">GH</span>
-            <div class="github-id">
-              <p class="panel-tag">GIT / 01</p>
-              <h3>yurililyn</h3>
-              <a data-github-link href="https://github.com/yurililyn" target="_blank" rel="noopener noreferrer">github.com/yurililyn <span aria-hidden="true">↗</span></a>
-            </div>
-            <button type="button" class="copy-button" data-github-copy>
-              <span data-i18n="github.copy">Copy link</span>
-            </button>
-          </div>
-          <p class="github-note" data-i18n="github.staticNote">This site is static and local-first. The profile link opens the public GitHub page directly.</p>
-          <div class="github-actions">
-            <a class="btn btn-primary btn-compact" data-github-link href="https://github.com/yurililyn" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="github.open">Open profile</span>
-              <span aria-hidden="true">↗</span>
+          <nav class="station-list" aria-label="Studio stations" data-i18n-aria-label="a11y.stations">
+            <a href="./simulators.html" data-station="simulators">
+              <span class="station-index">01</span>
+              <span class="station-copy"><strong data-i18n="nav.simulators">Simulators</strong><small data-i18n="home.simulatorsTag">Guitar, piano, drums</small></span>
+              <span class="station-arrow" aria-hidden="true">↗</span>
             </a>
-          </div>
+            <a href="./favorite-games.html" data-station="favorites">
+              <span class="station-index">02</span>
+              <span class="station-copy"><strong data-i18n="nav.favorites">Favorite Games</strong><small data-i18n="home.favoritesTag">Five worlds on display</small></span>
+              <span class="station-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="./favorite-music.html" data-station="music">
+              <span class="station-index">03</span>
+              <span class="station-copy"><strong data-i18n="nav.music">Music</strong><small data-i18n="home.musicTag">Cassettes on repeat</small></span>
+              <span class="station-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="./pets.html" data-station="pets">
+              <span class="station-index">04</span>
+              <span class="station-copy"><strong data-i18n="nav.pets">My Pets</strong><small data-i18n="home.petsTag">Pixel cat, dog &amp; photos</small></span>
+              <span class="station-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="./photography.html" data-station="photography">
+              <span class="station-index">05</span>
+              <span class="station-copy"><strong data-i18n="nav.photography">Photography</strong><small data-i18n="home.photographyTag">Captured views of the world</small></span>
+              <span class="station-arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
         </div>
+
+        <div class="scene-stage home-stage" data-scene="home" aria-hidden="true">
+          <canvas class="scene-canvas"></canvas>
+          <span class="scene-fallback scene-fallback-home"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p class="scene-hint" data-i18n="home.dragHint">Drag to rotate, scroll to zoom, click items to interact or toss.</p>
       </section>
     </main>
+    <aside class="bgm-widget" data-bgm-widget data-bgm-track="default" data-bgm-src="./assets/audio/bgm/sunlit-clearing-ambiance.mp3" aria-label="Background music player" data-i18n-aria-label="a11y.bgmWidget">
+      <audio class="bgm-audio" data-bgm-audio src="./assets/audio/bgm/sunlit-clearing-ambiance.mp3" loop preload="metadata"></audio>
+      <div class="bgm-bar">
+        <button type="button" class="bgm-play-btn" data-bgm-toggle aria-pressed="false">
+          <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="bgm-track-meta">
+            <span class="bgm-track-title">Sunlit Clearing Ambiance &amp; Music</span>
+          </span>
+        </button>
+        <input type="range" class="bgm-volume" data-bgm-volume min="0" max="100" step="5" value="35" aria-label="Background music volume" data-i18n-aria-label="a11y.bgmVolume">
+        <button type="button" class="bgm-ctrl-btn" data-bgm-mute aria-pressed="false" aria-label="Mute background music" data-i18n-aria-label="a11y.bgmMute">♪</button>
+      </div>
+    </aside>
         <footer class="site-footer">
-      <div class="footer-brand-wrap">
-        <a class="footer-brand" href="./index.html">Khan Maksim <span aria-hidden="true">↗</span></a>
-        <p data-i18n="footer.note">A small corner of the internet, made for me.</p>
-      </div>
-      <div class="footer-meta">
-        <span><span data-i18n="footer.localTime">Local time</span> <strong id="local-time-footer">--:--:--</strong></span>
-        <a data-github-link href="https://github.com/yurililyn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="back-top" href="#main-content" data-i18n="footer.top">Back to top ↑</a>
-      </div>
-      <p class="footer-credit">
-        <span data-i18n="footer.creditSamples">Instrument samples: FluidR3 GM (CC BY 3.0); drums: open-drums TR-707 (public domain).</span>
-        <span data-i18n="footer.creditMedia">Gameplay captures are supplied by the site owner.</span>
-        <span data-i18n="footer.creditSpotify">Music playback is provided by Spotify after an explicit click.</span>
+      <p class="footer-line">
+        <span>© 2026 Khan Maksim</span>
+        <span aria-hidden="true">/</span>
+        <a href="./index.html" data-i18n="footer.studio">Studio</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://open.spotify.com/playlist/586hukISre09Y4rWZLzbcP" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
+        <span aria-hidden="true">/</span>
+        <details class="credits">
+          <summary data-i18n="footer.credits">Credits</summary>
+          <div class="credits-panel">
+            <p data-i18n="footer.creditSamples">Instrument samples: FluidR3 GM (CC BY 3.0) &amp; Karoryfer / tonejs-instruments (CC BY 3.0); drums: open-drums TR-707 (public domain).</p>
+            <p data-i18n="footer.creditMedia">Gameplay captures and photography are supplied by the site owner.</p>
+            <p data-i18n="footer.creditSpotify">Music playback is provided by Spotify after an explicit click.</p>
+            <p><a href="./favorite-music.html" data-i18n="footer.musicCredit">Open the music page</a></p>
+          </div>
+        </details>
       </p>
     </footer>
-        <script type="module" src="./assets/js/app.js?v=c1bd765691cc"></script>
+        <script type="module" src="./assets/js/app.js?v=83f7fb68b09c"></script>
 
-    <script type="module" src="./assets/js/voxel-loader.js?v=c1bd765691cc"></script>
+    <script type="module" src="./assets/js/scene-loader.js?v=83f7fb68b09c"></script>
   </body>
 </html>

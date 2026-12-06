@@ -1,137 +1,83 @@
 # Wireframes
 
-The wireframes describe the two required viewport sizes. The layout is mobile-first; the desktop view adds columns and larger media but keeps the same content order.
+The wireframes describe the viewport-locked, ~150%-scaled pixel personal site at Desktop (`1280px`) and Mobile (`375px`).
 
 ## Desktop — 1280px
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ KHAN MAKSIM        Home  Simulators  Arcade  Favorites  Music   EN RU KZ  FX │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ HOME                                                                         │
-│ ┌───────────────────────────────────────┐  ┌─────────────────────────────┐  │
-│ │ eyebrow / role                        │  │ voxel scene                 │  │
-│ │ H1: name                              │  │                             │  │
-│ │ bio                                   │  │                             │  │
-│ │ [Play arcade] [Explore instruments]   │  └─────────────────────────────┘  │
-│ └───────────────────────────────────────┘                                   │
-│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐            │
-│ │ instrument  │ │ arcade      │ │ favorites   │ │ GitHub      │            │
-│ │ preview     │ │ preview     │ │ preview     │ │ panel       │            │
-│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘            │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ SIMULATORS                                                                   │
-│ [Guitar] [Piano] [Drums] [Sequencer]                                         │
-│ ┌──────────────────────────────────────────────────────────────────────────┐ │
-│ │ active instrument controls, strings/keys/pads, status                    │ │
-│ └──────────────────────────────────────────────────────────────────────────┘ │
-│ ┌──────────────────────────────────────────────────────────────────────────┐ │
-│ │ sequencer: transport, tempo, volume, 8 tracks × 16 steps                 │ │
-│ └──────────────────────────────────────────────────────────────────────────┘ │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ ARCADE                                                                       │
-│ ┌──────────────┐  ┌───────────────────────────────────────────────────────┐  │
-│ │ game picker  │  │ canvas cabinet, score, best, pause, restart           │  │
-│ │ Dino/Snake/  │  │                                                       │  │
-│ │ Racer        │  │                                                       │  │
-│ └──────────────┘  └───────────────────────────────────────────────────────┘  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ FAVORITES                                                                    │
-│ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐  │
-│ │ game 01    │ │ game 02    │ │ game 03    │ │ game 04    │ │ game 05    │  │
-│ │ pixel art  │ │ pixel art  │ │ pixel art  │ │ pixel art  │ │ pixel art  │  │
-│ │ title/genre│ │ title/genre│ │ title/genre│ │ title/genre│ │ title/genre│  │
-│ └────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ MUSIC                                                                        │
-│ ┌───────────────────────────────────────┐  ┌─────────────────────────────┐  │
-│ │ Spotify facade + load button          │  │ track list 01–15            │  │
-│ │ privacy note                          │  │ # / track / artist / time   │  │
-│ └───────────────────────────────────────┘  └─────────────────────────────┘  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ footer: local time · GitHub · back to top · attribution                      │
-└──────────────────────────────────────────────────────────────────────────────┘
++------------------------------------------------------------------------+
+| [KM] MY PERSONAL SITE   Home Simulators Favorite Games Music Pets Photo | FX EN/RU/KZ
++------------------------------------------------------------------------+
+
+HOME
++----------------------------------+------------------------------------+
+| Pixel studio / Khan Maksim       | Detailed 3D voxel studio desk      |
+| Role, bio, personal statement    | (dual monitors, chair, PC tower,   |
+| 01 Simulators   02 Favorite Games|  keyboard, mouse, lamp, mug, cat)  |
+| 03 Music        04 My Pets       |                                    |
+| 05 Photography                   |                                    |
++----------------------------------+------------------------------------+
+
+SIMULATORS
++---------------------------+-------------------------------------------+
+| 3D Instrument Stage       | [01 Guitar] [02 Piano] [03 Drums]         |
+| Guitar + Drums + Piano    | Guitar: Strings on top, 8x3 Chords below  |
+| (Floating 3D notes on hit)| Piano: Taller keys, downward black keys   |
+|                           | Drums: Large 4x3 pad grid                 |
++---------------------------+-------------------------------------------+
+| [Build a beat -> Sequencer Drawer: 8 tracks x 16 steps]               |
+
+FAVORITE GAMES (no scrolling)
++------------+------------+------------+------------+------------+
+| Elden Ring | Dark Souls |   CS2      | Minecraft  | Terraria   |
+| 3:4 Cover  | 3:4 Cover  | 3:4 Cover  | 3:4 Cover  | 3:4 Cover  |
+| (Hover -> gameplay clip when uploaded)                         |
++------------+------------+------------+------------+------------+
+| SELECTED 01/05 · Title · Genre · Note · [<-] [->]             |
++---------------------------------------------------------------+
+
+MUSIC
++------------------------------------+--------------------------+
+| 3D Pixel Boombox Stage             | Now Playing + Queue      |
++------------------------------------+--------------------------+
+| 15 Pixel Cassette Cards (scrollable shelf)                    |
++---------------------------------------------------------------+
+
+MY PETS
++---------------------------------------------------------------+
+| My Pets | Pets given: N | [Call pets] [Sound: On]             |
+| [My Pets] [Cats & Dogs] — Click to pet or drag pets on screen |
+| [Slot 01] [Slot 02] [Slot 03] [Slot 04]                       |
+|      (Interactive pixel cat & dog walking across floor)       |
++---------------------------------------------------------------+
+
+PHOTOGRAPHY
++---------------------------------------------------------------+
+| Full-bleed Animated Pixel Landscape (Sunset / Night / Dawn)   |
+| Photography — Captured views      [Sunset | Night | Dawn]     |
+| [Frame 01]   [Frame 02]   [Frame 03]                          |
+| [Frame 04]   [Frame 05]   [Frame 06]                          |
++---------------------------------------------------------------+
 ```
 
 ## Mobile — 375px
 
 ```text
-┌─────────────────────────────┐
-│ KHAN MAKSIM          [menu] │
-├─────────────────────────────┤
-│ HOME                        │
-│ role                        │
-│ H1: name                    │
-│ bio                         │
-│ [Play arcade]               │
-│ [Explore instruments]       │
-│ ┌─────────────────────────┐ │
-│ │ voxel scene / fallback  │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ instrument preview      │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ arcade preview          │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ favorites preview       │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ GitHub panel            │ │
-│ └─────────────────────────┘ │
-├─────────────────────────────┤
-│ SIMULATORS                  │
-│ [Guitar][Piano][Drums][Seq] │
-│ ┌─────────────────────────┐ │
-│ │ active instrument       │ │
-│ │ controls and status     │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ sequencer               │ │
-│ │ horizontal step grid    │ │
-│ └─────────────────────────┘ │
-├─────────────────────────────┤
-│ ARCADE                      │
-│ [Dino] [Snake] [Racer]      │
-│ ┌─────────────────────────┐ │
-│ │ canvas cabinet          │ │
-│ │ score / best            │ │
-│ │ [pause] [restart]       │ │
-│ └─────────────────────────┘ │
-│ [touch controls]            │
-├─────────────────────────────┤
-│ FAVORITES                   │
-│ ┌─────────────────────────┐ │
-│ │ game 01 pixel art       │ │
-│ │ title / genre           │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ game 02 pixel art       │ │
-│ └─────────────────────────┘ │
-│ … games 03–05 …             │
-├─────────────────────────────┤
-│ MUSIC                       │
-│ ┌─────────────────────────┐ │
-│ │ Spotify facade          │ │
-│ │ [Load Spotify player]   │ │
-│ └─────────────────────────┘ │
-│ ┌─────────────────────────┐ │
-│ │ tracks 01–15            │ │
-│ └─────────────────────────┘ │
-├─────────────────────────────┤
-│ footer                      │
-└─────────────────────────────┘
++-------------------------------------+
+| [KM] MY PERSONAL SITE    FX EN/RU/KZ|
++-------------------------------------+
+
+HOME: Statement + 2-col stations + 3D desk below
+SIMULATORS: Compact 3D band + stacked console (strings -> chords)
+FAVORITE GAMES: Compact cover grid + selected game bar
+MUSIC: Compact boombox + now playing + pixel cassette strip
+MY PETS: HUD + 2-col photo slots + roaming pixel cat & dog
+PHOTOGRAPHY: Animated landscape + 2-col photo slots
++-------------------------------------+
+| Home | Sim | Games | Music | Pets | Photo (6-col bottom dock)
++-------------------------------------+
 ```
 
 ## 404
 
-Both viewports use a centered panel with the error code, a short explanation, and links to Home, Arcade, and Music.
-
-## Interaction Notes
-
-- The primary navigation collapses behind a keyboard-operable menu button on narrow screens.
-- Instrument panels use a tab list; only the active panel is visible.
-- The sequencer scrolls horizontally on mobile rather than shrinking steps below a usable target size.
-- Favorite cards stack in one column on mobile and use up to five columns on wide screens.
-- Motion is removed when the visitor disables FX or requests reduced motion.
+Both viewports use a split panel with the error code, explanation, 3D missing-cartridge cabinet, and links back to Home and Instrument Simulators.

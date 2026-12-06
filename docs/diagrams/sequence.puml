@@ -15,10 +15,10 @@ participant "Web Audio" as Audio
 Visitor -> Page : open page
 Page -> App : load module
 App -> Trans : import base dictionaries
-App -> Page : apply stored language/FX/accent
+App -> Page : apply stored language/FX
 App -> Content : fetch content
-Content --> App : profile, socials, favorites, spotify, tracks
-App -> Page : update profile and status
+Content --> App : profile, favorites, tracks, gallery config
+App -> Page : update content
 Page -> Module : load page module
 Module -> App : read window.siteText
 
@@ -29,38 +29,44 @@ App -> Page : update text, labels, title, description
 App -> Module : dispatch site:language
 Module -> Page : refresh localized labels
 
-== Instrument lab ==
+== Instrument lab & 3D notes ==
 Visitor -> App : select instrument tab
 App -> Page : show active panel
 Visitor -> App : press key or pointer control
 App -> Audio : play local sample or synth fallback
+App -> Page : emit studio:instrument (spawns 3D notes)
 Audio --> Visitor : sound
 
 == Drum sequencer ==
 Visitor -> Module : press play
 Module -> Audio : schedule drum voices
-Module -> Page : move playhead
+Audio --> Page : move playhead
 Visitor -> Module : toggle step or clear
 Module -> Page : update pattern and status
 Module -> Page : persist pattern in localStorage
 
-== Spotify ==
-Visitor -> Module : press Load Spotify player
-Module -> Spotify : create iframe request
+== Favorite Games hover preview ==
+Visitor -> Module : hover game cover
+Module -> Page : fade in local gameplay clip if present
+Visitor -> Module : leave game cover
+Module -> Page : pause & reset clip back to cover art
+
+== Cassettes and Spotify ==
+Visitor -> Module : press cassette or load action
+Module -> Spotify : create iframe API controller or request
 Spotify --> Page : render official player
 Note over Module, Spotify : No request is made before the click.
 
-== Arcade ==
-Visitor -> Module : select game and start
-Module -> Page : show canvas and score
-Visitor -> Module : keyboard or touch input
-Module -> Page : update score and best score
-Visitor -> Module : pause, restart, or leave page
-Module -> Page : stop the previous loop
+== My Pets & Photography ==
+Visitor -> Module : click or drag pixel cat/dog
+Module -> Audio : synthesize gentle meow or bark
+Module -> Page : animate hearts, speech bubble, and drag drop
+Visitor -> Module : switch landscape sky mood or open lightbox
+Module -> Page : re-render pixel landscape or full photo preview
 
 == Reduced motion / FX off ==
 Visitor -> App : disable FX
 App -> Page : set root state
 Page -> Module : skip decorative motion
-Module -> Page : render static voxel frame or fallback
+Module -> Page : render static scene, landscape, or fallback
 @enduml

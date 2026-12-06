@@ -17,12 +17,8 @@ for (const language of ["en", "ru", "kz"]) {
   }
 }
 
-if (!Array.isArray(content.socials) || content.socials.length === 0) fail("socials must not be empty");
-for (const social of content.socials) {
-  if (!social.id || !social.label || !social.username || !/^https:\/\//.test(social.url)) fail("invalid social entry");
-}
-const github = content.socials.find((social) => social.id === "github");
-if (!github || github.url !== `https://github.com/${github.username}`) fail("GitHub social URL does not match its username");
+if (content.socials) fail("socials must stay removed from the deployable content");
+if (!content.spotify?.iframeApiUrl?.startsWith("https://open.spotify.com/embed/iframe-api/")) fail("Spotify iFrame API URL is invalid");
 
 const playlistId = content.spotify?.playlistId;
 if (!/^[A-Za-z0-9]{22}$/.test(playlistId ?? "")) fail("Spotify playlist ID must be 22 characters");
@@ -44,11 +40,15 @@ for (const game of content.favoriteGames) {
 
 if (!Array.isArray(content.music) || content.music.length !== 15) fail("music must contain exactly fifteen tracks");
 const tracks = new Set();
+const trackUris = new Set();
 for (const track of content.music) {
   if (!track.title || !track.artist || !/^\d+:\d{2}$/.test(track.duration ?? "")) fail("invalid track entry");
+  if (!/^spotify:track:[A-Za-z0-9]{22}$/.test(track.spotifyUri ?? "")) fail(`invalid Spotify URI: ${track.title}`);
   const key = `${track.title}\u0000${track.artist}`;
   if (tracks.has(key)) fail(`duplicate track: ${track.title}`);
+  if (trackUris.has(track.spotifyUri)) fail(`duplicate Spotify URI: ${track.title}`);
   tracks.add(key);
+  trackUris.add(track.spotifyUri);
 }
 
 const contentText = JSON.stringify(content);
@@ -68,7 +68,7 @@ const musicPage = await readFile(path.join(ROOT, "public/favorite-music.html"), 
 for (const required of ["Nothing is requested from Spotify until you press the load button", "Spotify previews are usually about 30 seconds", "Open in Spotify"]) {
   if (!musicPage.includes(required)) fail(`music page disclosure is missing: ${required}`);
 }
-for (const page of ["index.html", "simulators.html", "games.html", "favorite-games.html", "favorite-music.html", "404.html"]) {
+for (const page of ["index.html", "simulators.html", "favorite-games.html", "favorite-music.html", "pets.html", "photography.html", "404.html"]) {
   const html = await readFile(path.join(ROOT, "public", page), "utf8");
   if (!html.includes("Instrument samples: FluidR3 GM (CC BY 3.0)")) fail(`${page} is missing footer attribution`);
 }

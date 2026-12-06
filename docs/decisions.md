@@ -20,7 +20,7 @@
 
 **Decision:** Keep source pages in `src/pages`, compose them with shared partials, and commit the generated `public/*.html` files.
 
-**Reason:** Shared header/footer/layout markup stays consistent, while InfinityFree can serve the site without a build step.
+**Reason:** Shared shell markup stays consistent, while InfinityFree can serve the site without a build step.
 
 **Consequences:** Generated files must not be edited directly. `check:generated` compares a fresh render with the committed output.
 
@@ -28,25 +28,25 @@
 
 **Decision:** Vendor Bootstrap CSS and Three.js under `public/assets/vendor/`.
 
-**Reason:** Removes CDN dependency, works offline, keeps versions pinned, and makes license files explicit.
+**Reason:** Removes a runtime CDN dependency, works offline, keeps versions pinned, and makes license files explicit.
 
 **Consequences:** Vendor updates require `npm run build:vendor` and a rebuild.
 
 ## ADR-05 — Click-to-load Spotify
 
-**Decision:** Render a local Spotify facade and create the official iframe only after a button click.
+**Decision:** Load a local Spotify facade and create the official iframe or iFrame API controller only after an explicit visitor action.
 
-**Reason:** Avoids a third-party request before consent, keeps the page fast, and gives the visitor a clear privacy choice.
+**Reason:** Avoids a third-party request before consent, gives a clear privacy choice, and supports per-cassette playback where the API permits it.
 
-**Consequences:** The player is not available without JavaScript. Free or logged-out listeners normally receive previews; Spotify controls playback limits.
+**Consequences:** Playback is unavailable before interaction. The fallback embed is used when the API cannot initialize.
 
-## ADR-06 — Plain favorite-games list
+## ADR-06 — Plain favorite-games list replaced by shelf behavior
 
-**Decision:** Keep five favorite games as a plain generated list with no filters, search, random picker, or detail dialog.
+**Decision:** Keep five favorite games as a generated shelf with CD art, snap browsing, and a selected-game detail strip. Do not add filters, search, random selection, or dialogs.
 
-**Reason:** The owner asked for a simple list. Removing interactive controls also removes dead UI and keeps the page focused.
+**Reason:** The owner asked for a simple, browsable collection without speculative controls.
 
-**Consequences:** No client-side filtering state, no dialog focus management, and fewer scripts and styles.
+**Consequences:** The page has more generated markup and carousel state, but fewer speculative UI states.
 
 ## ADR-07 — Eight-track sequencer
 
@@ -58,11 +58,11 @@
 
 ## ADR-08 — Lazy voxel scenes
 
-**Decision:** Load Three.js and voxel scenes only when a stage approaches the viewport, and render statically when motion is disabled.
+**Decision:** Load the Three.js scene module lazily and render a static frame when motion is disabled.
 
-**Reason:** Keeps initial page load light and respects reduced-motion preferences.
+**Reason:** Keeps initial load light, supports several voxel scene types, and respects reduced motion.
 
-**Consequences:** If the dynamic import fails, the stage keeps its CSS fallback label.
+**Consequences:** If dynamic loading fails, the stage keeps its CSS fallback art.
 
 ## ADR-09 — Split translation modules
 
@@ -79,3 +79,19 @@
 **Reason:** Port 8080 is occupied by an unrelated local service in the development environment.
 
 **Consequences:** Local preview documentation mentions both 8080 and 8090. CI uses the same 8090 configuration.
+
+## ADR-11 — Fixed viewport and internal scroll
+
+**Decision:** Lock each page section to the viewport and place overflow into explicit carousels, drawers, or internal containers.
+
+**Reason:** The approved pixel-studio direction requires a compact console feel and prevents page scrolling on mobile and desktop.
+
+**Consequences:** New sections must explicitly define their scroll container; content that cannot fit must not be placed in the page body.
+
+## ADR-12 — Nearest-neighbor 8-bit voxel renderer
+
+**Decision:** Build scene models from shared boxes and a fixed limited palette, render to a canvas capped at 360×178 backing pixels, and upscale it with `image-rendering: pixelated`.
+
+**Reason:** The owner asked for a fully pixelated 8-bit look. Voxel geometry, a small palette, and low-resolution output preserve crisp blocks without large textures or image assets.
+
+**Consequences:** Scene detail is intentionally coarse, camera framing must be tuned per stage, and UI borders and shadows use hard pixel offsets to match the renderer.

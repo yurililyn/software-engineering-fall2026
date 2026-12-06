@@ -6,8 +6,8 @@ import { renderAll } from "./build.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "public");
 const allowedExternal = [
-  /^https:\/\/github\.com\/yurililyn(?:[/?#]|$)/,
-  /^https:\/\/open\.spotify\.com\/(?:playlist|embed\/playlist)\//,
+  /^https:\/\/open\.spotify\.com\//,
+  /^https:\/\/www\.youtube(?:-nocookie)?\.com\//,
 ];
 
 function fail(message) {
@@ -66,10 +66,10 @@ for (const [id, page] of Object.entries(pages)) {
   if (!html.includes("assets/css/styles.css")) fail(`${page.file} does not load styles.css`);
   if (!html.includes("assets/css/pages.css")) fail(`${page.file} does not load pages.css`);
   if (!html.includes('src="./assets/js/app.js')) fail(`${page.file} does not load app.js`);
-  if (!html.includes('src="./assets/js/voxel-loader.js')) fail(`${page.file} does not load voxel-loader.js`);
+  if (!html.includes('src="./assets/js/scene-loader.js')) fail(`${page.file} does not load scene-loader.js`);
   if ((html.match(/class="primary-nav"/g) ?? []).length !== 1) fail(`${page.file} is missing the primary nav`);
-  if ((html.match(/class="primary-nav"[\s\S]*?<\/nav>/)?.[0].match(/<a /g) ?? []).length !== 5) {
-    fail(`${page.file} must have five navigation links`);
+  if ((html.match(/class="primary-nav"[\s\S]*?<\/nav>/)?.[0].match(/<a /g) ?? []).length !== 6) {
+    fail(`${page.file} must have six navigation links`);
   }
   const current = (html.match(/aria-current="page"/g) ?? []).length;
   if (page.nav ? current !== 1 : current !== 0) fail(`${page.file} has the wrong aria-current state`);
@@ -78,7 +78,7 @@ for (const [id, page] of Object.entries(pages)) {
   }
 
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((match) => match[1]);
-  const expectedScripts = ["./assets/js/app.js", "./assets/js/voxel-loader.js"];
+  const expectedScripts = ["./assets/js/app.js", "./assets/js/scene-loader.js"];
   if (page.script) expectedScripts.push(`./assets/js/${page.script}`);
   if (scripts.length !== expectedScripts.length) fail(`${page.file} loads ${scripts.length} scripts, expected ${expectedScripts.length}`);
   for (const expected of expectedScripts) {
@@ -89,21 +89,45 @@ for (const [id, page] of Object.entries(pages)) {
     if (pattern.test(html)) fail(`${page.file} contains banned ${label}`);
   }
 
-  for (const match of html.matchAll(/(?:href|src|poster|data-spotify-src)="([^"]+)"/g)) {
+  for (const match of html.matchAll(/(?:href|src|poster|data-spotify-src|data-bgm-src)="([^"]+)"/g)) {
     const reference = match[1];
-    if (reference.includes("?v=")) versions.add(reference.split("?v=")[1].split("&")[0]);
     const target = localTarget(reference);
+    if (target && reference.includes("?v=")) versions.add(reference.split("?v=")[1].split("&")[0]);
     if (target && !(await exists(target))) fail(`${page.file} references missing local file: ${reference}`);
+  }
+
+  const expectsBgm = id !== "simulators" && id !== "music";
+  if (expectsBgm && !html.includes("data-bgm-widget")) {
+    fail(`${page.file} is missing the background music widget`);
+  }
+  if (!expectsBgm && html.includes("data-bgm-widget")) {
+    fail(`${page.file} must not include the background music widget`);
   }
 
   if (id === "favoriteGames") {
     if ((html.match(/data-favorite-card/g) ?? []).length !== 5) fail("favorite-games.html must render five cards");
+    if ((html.match(/class="game-cover-img"/g) ?? []).length !== 5) fail("favorite-games.html must render five local cover images");
+  }
+  if (id === "pets") {
+    if (!html.includes('data-pet="bw-cat"') || !html.includes('data-pet="dog"') || !html.includes('data-pet="grey-cat"')) {
+      fail("pets.html is missing the three interactive pixel pets");
+    }
+    if ((html.match(/data-photo-item/g) ?? []).length !== 15) fail("pets.html must render 15 pet photos");
+  }
+  if (id === "photography") {
+    if (!html.includes("data-landscape-canvas")) fail("photography.html is missing landscape canvas");
+    if ((html.match(/data-photo-item/g) ?? []).length !== 7) fail("photography.html must render 7 photography photos");
   }
   if (id === "music") {
-    if ((html.match(/class="track-row"/g) ?? []).length !== 15) fail("favorite-music.html must render fifteen tracks");
+    if ((html.match(/data-cassette(?![-\w])/g) ?? []).length !== 15) fail("favorite-music.html must render fifteen cassettes");
     if (!html.includes("data-spotify-load")) fail("favorite-music.html is missing the Spotify load button");
+    if (!html.includes("data-music-wave")) fail("favorite-music.html is missing the music wave canvas");
   }
-  if (id === "simulators" && !html.includes("data-seq-grid")) fail("simulators.html is missing the sequencer grid");
+  if (id === "simulators") {
+    if (!html.includes("data-seq-grid")) fail("simulators.html is missing the sequencer grid");
+    if (!html.includes("data-guitar-distortion")) fail("simulators.html is missing the distortion pedal control");
+    if (!html.includes('id="panel-overview"')) fail("simulators.html is missing the default overview panel");
+  }
 }
 
 for (const css of ["public/assets/css/styles.css", "public/assets/css/pages.css"]) {

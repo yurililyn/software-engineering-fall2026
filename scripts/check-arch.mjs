@@ -39,7 +39,6 @@ const required = [
   "src/partials/footer.html",
   "src/partials/scripts.html",
   "src/partials/instruments.html",
-  "src/partials/arcade.html",
   "src/vendor/three-entry.js",
   "scripts/build.mjs",
   "scripts/build-vendor.mjs",
@@ -55,14 +54,21 @@ const required = [
   "scripts/check-docs.mjs",
   "scripts/check-generated.mjs",
   "public/assets/js/app.js",
+  "public/assets/js/bg-player.js",
+  "public/assets/js/sfx.js",
+  "public/assets/js/text-fx.js",
   "public/assets/js/translations.js",
   "public/assets/js/page-copy.js",
-  "public/assets/js/arcade.js",
+  "public/assets/js/carousel.js",
   "public/assets/js/favorites.js",
   "public/assets/js/music.js",
+  "public/assets/js/pets.js",
+  "public/assets/js/photography.js",
+  "public/assets/js/page-transition.js",
+  "public/assets/js/pixel-field.js",
+  "public/assets/js/scenes.js",
+  "public/assets/js/scene-loader.js",
   "public/assets/js/sequencer.js",
-  "public/assets/js/voxel.js",
-  "public/assets/js/voxel-loader.js",
   "public/assets/css/styles.css",
   "public/assets/css/pages.css",
   "public/assets/data/content.json",
@@ -85,6 +91,8 @@ const required = [
   "docs/diagrams/sequence.puml",
   "media-src/favorite-games",
   "public/assets/media/favorite-games",
+  "public/assets/media/pets",
+  "public/assets/media/photography",
 ];
 for (const file of required) {
   if (!(await exists(path.join(ROOT, file)))) fail(`missing required path: ${file}`);
@@ -121,7 +129,7 @@ if (!app.includes('from "./page-copy.js"')) fail("app.js must import page-copy.j
 if (!app.includes("window.siteText")) fail("app.js must expose window.siteText");
 if (!app.includes("window.dispatchEvent(new CustomEvent(\"site:language\"")) fail("app.js must dispatch site:language");
 
-for (const module of ["music.js", "sequencer.js"]) {
+for (const module of ["music.js", "sequencer.js", "pets.js"]) {
   const source = await readFile(path.join(ROOT, "public/assets/js", module), "utf8");
   if (!source.includes("window.siteText")) fail(`${module} must read window.siteText`);
   if (/from\s+["'][^"']*app\.js/.test(source)) fail(`${module} must not import app.js`);
@@ -158,7 +166,7 @@ if (config.includes("8080")) fail("playwright.config.mjs still uses occupied por
 if (!config.includes('channel: "chrome"')) fail("playwright.config.mjs must use the installed Chrome channel");
 
 const partials = new Set((await readdir(path.join(ROOT, "src/partials"))).filter((name) => name.endsWith(".html")));
-for (const partial of ["layout.html", "header.html", "footer.html", "scripts.html", "instruments.html", "arcade.html"]) {
+for (const partial of ["layout.html", "header.html", "footer.html", "scripts.html", "instruments.html"]) {
   if (!partials.has(partial)) fail(`missing partial: ${partial}`);
   partials.delete(partial);
 }

@@ -2,56 +2,54 @@
 
 ## Scope
 
-The media pipeline adds optional owner-supplied gameplay captures behind the five favorite-game cards. It must not introduce unlicensed recordings, remote streams, or copied game footage.
+The media pipeline manages owner-supplied local assets across **Favorite Games** (covers + hover gameplay videos), **My Pets** (pet photos & cats/dogs gallery), and **Photography** (personal landscape/world photos). It never hotlinks or streams remote media.
 
-## Source Layout
+## Favorite Games Covers & Gameplay Clips
 
-```text
-media-src/
-└── favorite-games/
-    ├── elden-ring.gif
-    ├── dark-souls-iii.gif
-    ├── counter-strike-2.gif
-    ├── minecraft.gif
-    └── terraria.gif
-```
-
-Supported source formats are GIF, WebM, and MP4. File names must match the game IDs in `content.json`.
-
-## Build
-
-```bash
-npm run build:media
-```
-
-`scripts/build-media.mjs` uses `ffmpeg` to produce:
+Local game cover posters live directly in `public/assets/media/favorite-games/`:
 
 ```text
 public/assets/media/favorite-games/
-├── <id>.webm
-├── <id>.mp4
-└── <id>-poster.webp
+├── elden-ring-poster.jpg
+├── dark-souls-iii-poster.jpg
+├── counter-strike-2-poster.jpg
+├── minecraft-poster.jpg
+└── terraria-poster.jpg
 ```
 
-The main page build checks for generated files and injects a muted, looping, autoplaying, `playsinline` video with `preload="none"` and a poster. When no generated files exist, the card keeps its CSS pixel-art fallback.
+To add hover-to-play gameplay clips later, drop GIF, MP4, or WebM files named by game ID into `media-src/favorite-games/`:
 
-## Rules
+```text
+media-src/favorite-games/
+├── elden-ring.mp4
+├── dark-souls-iii.mp4
+├── counter-strike-2.mp4
+├── minecraft.mp4
+└── terraria.mp4
+```
 
-- Source captures must be recorded or supplied by the site owner.
-- Do not use official trailers, store footage, or third-party gameplay without permission.
-- Do not hotlink or stream remote media.
-- Keep the poster image local.
-- Video is decorative and marked `aria-hidden="true"`; the game title and genre remain readable text.
-- `prefers-reduced-motion` and FX-off do not require video; the static poster or fallback art is acceptable.
+Then run:
 
-## Audio and Fonts
+```bash
+npm run build:media
+npm run build
+```
 
-- Instrument samples are local MP3/WAV files under `public/assets/audio/`.
-- FluidR3 GM guitar and piano samples are CC BY 3.0; the TR-707 drum kit is public domain.
-- License details and source links are in `public/assets/audio/LICENSES.md`.
-- Fonts are local WOFF2 subsets under the SIL Open Font License; texts are in `public/assets/fonts/`.
-- Bootstrap and Three.js license texts are in `public/assets/vendor/`.
+`scripts/build-media.mjs` transcodes each clip to `<id>.webm` and `<id>.mp4` in `public/assets/media/favorite-games/` while preserving the existing `<id>-poster.jpg` cover artwork. `scripts/build.mjs` automatically injects `<video class="favorite-video">` into each matching card, and `favorites.js` plays the clip smoothly on mouse hover or keyboard focus.
 
-## Current State
+## My Pets & Photography Folders
 
-The source and output media directories are present but empty until the owner supplies captures. The favorite cards therefore use their original pixel-art fallbacks.
+Local `.jpg`, `.jpeg`, `.png`, or `.webp` images are stored under:
+
+- `public/assets/media/pets/bw-cat/` — White-Black Cat photos (5 photos bundled)
+- `public/assets/media/pets/dog/` — Dog photos (5 photos bundled)
+- `public/assets/media/pets/grey-cat/` — Small Grey Cat photos (5 photos bundled)
+- `public/assets/media/photography/` — personal photography shots (11 photos bundled)
+
+Adding more images and running `npm run build` automatically adds them to the galleries and lightbox viewer.
+
+## Audio, Fonts, and Vendor Licenses
+
+- Instrument samples live under `public/assets/audio/` (FluidR3 GM CC BY 3.0; TR-707 public domain; details in `public/assets/audio/LICENSES.md`).
+- Fonts are self-hosted WOFF2 subsets under SIL OFL 1.1 (`public/assets/fonts/`).
+- Bootstrap 5.3.9 and Three.js 0.187.0 are vendored locally (`public/assets/vendor/`).

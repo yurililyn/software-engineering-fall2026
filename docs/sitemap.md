@@ -4,20 +4,22 @@
 
 | File | Navigation label | Purpose | Primary sections |
 |---|---|---|---|
-| `index.html` | Home | Profile, instrument preview, arcade preview, favorites preview, GitHub link | Hero, instrument lab preview, arcade preview, favorites preview, GitHub panel |
-| `simulators.html` | Simulators | Playable instrument lab and drum sequencer | Guitar, piano, drums, sequencer |
-| `games.html` | Arcade | Three original canvas games | Dino Run, Snake, Racer, controls, scores |
-| `favorite-games.html` | Favorites | Plain list of five favorite games | Intro, favorite cards, note |
-| `favorite-music.html` | Music | Fifteen-track list and Spotify facade | Spotify player, track list, preview note |
-| `404.html` | — | Generated not-found page | Error message, return links |
+| `index.html` | Home | Profile, personal statement, studio stations, detailed 8-bit voxel desk | Statement, 5 station links, 3D desk scene |
+| `simulators.html` | Simulators | Playable instrument stage with floating 3D notes and sequencer drawer | Guitar, piano, drums, drum sequencer |
+| `favorite-games.html` | Favorite Games | Full-width 5-column cover art showcase with hover gameplay preview | Five game covers, compact selected-game bar |
+| `favorite-music.html` | Music | Pixel cassette wall, 3D boombox, and optional Spotify playback | 15 pixel cassettes, now playing panel, Spotify dock |
+| `pets.html` | My Pets | Interactive pixel cat & dog playground and pet photo galleries | Draggable/pettable pixel cat & dog, My Pets / Cats & Dogs photo frames |
+| `photography.html` | Photography | Animated pixel landscape view framing personal photography | Animated pixel sky/mountain/lake canvas, sky mood switcher, photo frames |
+| `404.html` | — | Generated not-found page | Error panel, 3D missing-cartridge cabinet, return links |
 
 ## Navigation Order
 
 1. Home → `index.html`
 2. Simulators → `simulators.html`
-3. Arcade → `games.html`
-4. Favorites → `favorite-games.html`
-5. Music → `favorite-music.html`
+3. Favorite Games → `favorite-games.html`
+4. Music → `favorite-music.html`
+5. My Pets → `pets.html`
+6. Photography → `photography.html`
 
 The current page receives `aria-current="page"`. The 404 page has no active navigation item.
 
@@ -26,23 +28,22 @@ The current page receives `aria-current="page"`. The 404 page has no active navi
 ```mermaid
 flowchart TD
   Home[Home] --> Simulators[Simulators]
-  Home --> Arcade[Arcade]
-  Home --> Favorites[Favorite games]
-  Home --> Music[Favorite music]
-  Simulators --> Arcade
-  Arcade --> Favorites
-  Favorites --> Music
+  Home --> Favorites[Favorite Games]
+  Home --> Music[Favorite Music]
+  Home --> Pets[My Pets]
+  Home --> Photography[Photography]
   Missing[Missing path] --> NotFound[404]
 ```
 
 ## Section Anchors
 
-- Home: profile, instrument preview, arcade preview, favorites preview, GitHub panel.
-- Simulators: `#guitar`, `#piano`, `#drums`, `#sequencer`.
-- Arcade: game cabinet, game picker, keyboard and touch controls, score panels.
-- Favorite games: `#favorites`.
-- Favorite music: `#playlist`, `#tracks`.
+- Home: direct page links via the five-room station list.
+- Simulators: `#sequencer` modal drawer.
+- Favorite Games: selection state via `data-favorite-*`.
+- Favorite Music: playback state via cassette data attributes.
+- My Pets: gallery tabs (`mine` / `friends`) and lightbox modal.
+- Photography: sky mood switcher (`sunset` / `night` / `dawn`) and lightbox modal.
 
 ## Error Handling
 
-Unknown paths are served `404.html` through `ErrorDocument 404 /404.html`. The page is marked `noindex` and offers links back to Home and the main sections.
+Unknown paths are served `404.html` through `ErrorDocument 404 /404.html`. The page is marked `noindex` and offers links back to Home and Instrument Simulators.

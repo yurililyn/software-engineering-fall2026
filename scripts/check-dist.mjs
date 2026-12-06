@@ -34,7 +34,7 @@ for (const file of files) {
 
 const topLevel = await readdir(PUBLIC);
 for (const name of topLevel) {
-  if (["assets", "index.html", "simulators.html", "games.html", "favorite-games.html", "favorite-music.html", "404.html", ".htaccess"].includes(name)) continue;
+  if (["assets", "index.html", "simulators.html", "favorite-games.html", "favorite-music.html", "pets.html", "photography.html", "404.html", ".htaccess"].includes(name)) continue;
   fail(`unexpected top-level deployable entry: ${name}`);
 }
 
@@ -44,7 +44,7 @@ for (const page of Object.values(pages)) {
 }
 
 const jsFiles = (await readdir(path.join(PUBLIC, "assets/js"))).filter((name) => name.endsWith(".js"));
-const entryPoints = new Set(["app.js", "voxel-loader.js"]);
+const entryPoints = new Set(["app.js", "scene-loader.js"]);
 for (const page of Object.values(pages)) {
   if (page.script) entryPoints.add(page.script);
 }

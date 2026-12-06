@@ -2,7 +2,7 @@
 
 ## Goals
 
-The site is a static, deployable portfolio and interaction lab. It must work without a backend, avoid pre-consent third-party requests, keep all media local, and remain understandable enough for a student project.
+The site is a static, deployable portfolio and interaction lab. It must work without a backend, avoid pre-consent third-party requests, keep all media local, fit each page to the viewport, and remain understandable enough for a student project.
 
 ## Build Pipeline
 
@@ -16,7 +16,7 @@ src/partials/{layout,header,footer,scripts,instruments,arcade}.html
         v
 scripts/build.mjs
   - resolves page metadata and generated content
-  - injects favorite cards and track rows
+  - injects favorite-game cards and cassette rows
   - rewrites {{placeholders}}
   - hashes public assets
   - writes public/*.html
@@ -33,39 +33,54 @@ public/  ->  InfinityFree htdocs/
 |---|---|
 | `src/data/pages.json` | Page ID, output file, title, description, nav key, page script, robots policy |
 | `src/pages/` | Page bodies with readable English fallback markup and `{{content}}` slots |
-| `src/partials/layout.html` | Document shell, meta tags, font preloads, local CSS, inline FX boot |
-| `src/partials/header.html` | Brand, five-link primary nav, language and FX controls |
-| `src/partials/footer.html` | Local time, GitHub link, back-to-top, attribution |
-| `src/partials/instruments.html` | Guitar, piano, drums, and sequencer markup |
+| `src/partials/layout.html` | Document shell, meta tags, font preloads, local CSS, inline FX boot, pixel field, transition layer |
+| `src/partials/header.html` | Brand, five-link primary nav, language and FX controls; becomes the mobile bottom dock |
+| `src/partials/footer.html` | Copyright, studio link, Spotify link, credits disclosure |
+| `src/partials/instruments.html` | Guitar, piano, drums, and sequencer drawer markup |
 | `src/partials/arcade.html` | Arcade cabinet, game picker, controls, score panels |
 | `src/vendor/three-entry.js` | Small entry point bundled to `three.module.js` |
 
 ## Runtime Layout
 
-`app.js` is the shared boot module. It imports `arcade.js`, `page-copy.js`, and `translations.js`, merges page copy into the base dictionaries, and exposes `window.siteText`. Page modules read that object instead of importing `app.js` again.
+`app.js` is the shared boot module. It imports `bg-player.js`, `page-copy.js`, `page-transition.js`, `pixel-field.js`, `sfx.js`, `text-fx.js`, and `translations.js`, merges page copy into the base dictionaries, and exposes `window.siteText`, `window.siteSfx`, and `window.studioAudio`. Page modules read those globals instead of importing `app.js` again.
 
 ```text
 app.js
 ├── translations.js        base EN/RU/KZ dictionaries
 ├── page-copy.js           page-specific EN/RU/KZ dictionaries
-└── arcade.js              canvas game engines
+├── sfx.js                 synthesized Web Audio pixel SFX & header toggle
+├── text-fx.js             interactive pixel headings and clickable words
+├── bg-player.js           local BGM player (ambient on general pages, silly cat on pets)
+├── pixel-field.js         unique per-page canvas background effects and pointer trail
+└── page-transition.js     same-origin pixel transition
 
-favorites.js               reads window.siteText, updates favorite status
-music.js                   builds Spotify iframe only after click
-sequencer.js               Web Audio pattern engine
-voxel-loader.js            lazy dynamic import
-└── voxel.js               Three.js scenes and static fallback
+favorites.js               five-card cover grid and hover gameplay video preview
+music.js                   pixel cassettes, 2D music wave canvas, Spotify iFrame API
+sequencer.js               centered 3-instrument 16-step Loop Studio
+pets.js                    Tosha, Motya & Zyabrick interactive pets and gallery
+photography.js             open animated pixel landscape, collapsible photo dock, lightbox
+scene-loader.js            idle dynamic import
+└── scenes.js              colorful interactive voxel-built 8-bit Three.js scenes
+carousel.js                shared horizontal snap behavior
 ```
 
-The shared module owns the language state, FX preference, accent choice, scroll chrome, content fetch, instrument lab, and audio sample caches. Page modules own only their page behavior.
+The shared module owns language state, FX preference, content fetch, instrument lab, and audio sample caches. Page modules own only their page behavior. `carousel.js` is instantiated by both `favorites.js` and `music.js`.
+
+## Page Shell
+
+- `layout.html` renders a fixed pixel field, a five-column page transition overlay, the header, one `<main class="app-main">`, and the footer.
+- Each generated page contains one `.page` section sized to the remaining viewport. The page itself does not scroll.
+- Content that exceeds the available space is placed in an explicit horizontal carousel or the sequencer drawer.
+- On viewports up to 860px, the header becomes a fixed bottom dock. The mobile header deliberately disables `backdrop-filter` so it does not create a containing block that would break the fixed navigation.
+- The pixel field and page transition are skipped when FX is off or reduced motion is requested.
 
 ## Content Flow
 
-1. The generated page contains readable fallback profile, favorite cards, and track rows.
+1. The generated page contains readable fallback profile, favorite cards, and cassette rows.
 2. `app.js` fetches `./assets/data/content.json`.
-3. `loadContent()` validates the expected profile, socials, favoriteGames, spotify, and music fields.
-4. Valid content updates the profile, social links, and status. Generated favorite cards and track rows are already present from the build, so a failed fetch does not empty the page.
-5. The favorite-games and music modules read localized labels from `window.siteText` after `site:language` events.
+3. `loadContent()` validates the profile, favoriteGames, and music arrays.
+4. Valid content updates the profile and dispatches `site:content`.
+5. The favorite-games and music modules read localized labels from `window.siteText` after `site:language` events. Generated cards remain present if the fetch fails.
 
 ## Language Flow
 
@@ -76,13 +91,23 @@ The shared module owns the language state, FX preference, accent choice, scroll 
 - Missing page-module values fall back to English.
 - The language preference is stored under `personal-site-language`.
 
-## Motion and Voxel Flow
+## Scene Flow
 
 - The inline boot script adds a `js` class and restores `personal-site-fx`.
-- CSS reveal and animation classes are applied only after boot.
-- `voxel-loader.js` waits until a `[data-voxel]` stage is near the viewport, then dynamically imports `voxel.js`.
-- `voxel.js` renders animated scenes when motion is allowed; with reduced motion or FX off it renders a static frame and skips the animation loop.
-- The Spotify iframe is never created until the load button is pressed.
+- `scene-loader.js` waits for an idle callback, then dynamically imports `scenes.js` when a `[data-scene]` stage exists.
+- `scenes.js` builds each model from a limited palette and shared box geometry: home desk, instrument rack, boombox, favorite-game shelf, arcade cabinet, or 404 cartridge.
+- Each scene has a fixed perspective camera. The renderer uses one device pixel per backing pixel and caps the drawing buffer at 360×178, so the CSS-upscaled canvas keeps the 8-bit voxel edges.
+- Scenes animate only when motion is allowed. With reduced motion or FX off they render one static frame and skip the loop.
+- Scene playback pulses and instrument flashes listen for `studio:playback` and `studio:instrument` events.
+- If the import or renderer fails, the stage keeps its CSS fallback art.
+
+## Spotify Flow
+
+- The Favorite music page renders fifteen local cassette links and a hidden Spotify dock.
+- Clicking a cassette loads `https://open.spotify.com/embed/iframe-api/v1` once, creates a controller with that track URI, and calls play.
+- Clicking **Load Spotify player** creates or reuses the controller with the playlist URI.
+- On API failure, `showFallback()` inserts the official playlist iframe, marks it with `data-spotify-embed`, and disables transport controls.
+- No Spotify script, iframe, or request exists before one of those clicks.
 
 ## Asset Policy
 
@@ -91,7 +116,7 @@ The shared module owns the language state, FX preference, accent choice, scroll 
 - Instrument samples are local MP3/WAV files with license documentation.
 - Site media is generated locally from owner sources.
 - No CDN, remote font service, remote audio, or remote video is used.
-- Spotify is the only third-party runtime request and is gated by an explicit click.
+- Spotify on the Music page is the only third-party runtime request and is gated by an explicit user click. Background music tracks play locally from `public/assets/audio/bgm/`.
 
 ## Deployment
 

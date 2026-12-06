@@ -14,7 +14,7 @@ If port 8080 is occupied, use 8090. Playwright uses 8090 and starts its own `pyt
 
 | Command | What it verifies |
 |---|---|
-| `npm run check:content` | Profile fields, five games, fifteen tracks, Spotify ID, required links |
+| `npm run check:content` | Profile fields, five favorite games, fifteen tracks, Spotify metadata, required links |
 | `npm run check:i18n` | EN/RU/KZ key parity, non-empty values, dynamic page keys, undefined and unused keys |
 | `npm run check:pages` | Six pages, titles, nav state, local links/assets, page scripts, 404 noindex, asset version |
 | `npm run check:style` | Placeholder, CDN, dead-UI, inline-handler, insecure URL, remote-media, secret, and dependency patterns |
@@ -38,24 +38,25 @@ Smoke coverage:
 
 - every page loads without console or page errors and shows an `h1`;
 - primary navigation has five links and the language switch updates visible copy;
-- favorite games render five plain cards with no legacy controls;
-- Spotify iframe is absent before click and present after click, with fifteen track rows;
-- sequencer renders eight tracks and sixteen steps and toggles a step;
-- mobile layout has no horizontal overflow.
+- favorite games render five browsable cases with no legacy controls;
+- Spotify iframe is absent before click, appears after click, and keeps fifteen track rows;
+- the drum sequencer opens in a drawer with an eight by sixteen grid;
+- voxel 3D stages become ready and no dead external promotion exists;
+- layout does not overflow horizontally or vertically at 375×812, 375×667, or 1280×900.
 
-Look coverage captures the home page at 1280×900 and 375×812 for manual inspection.
+Look coverage captures Home, Simulators, Favorite music, and the 404 stage at 1280×900, 375×812, and 375×667, captures the Favorite games shelf scene at 1280×900, asserts that its canvas backing store stays within the pixel cap and uses `image-rendering: pixelated`, and checks reduced-motion fallback behavior.
 
 ## Manual Matrix
 
 | Area | Desktop 1280 | Mobile 375 |
 |---|---|---|
-| Header/nav | Five links, active state, language menu, FX toggle | Menu opens, links close it, focus visible |
-| Home | Hero, voxel scene, preview cards, GitHub link | Stacked sections, no overflow |
-| Simulators | Tabs, guitar/piano/drums, sequencer | Tabs scroll, keys usable, sequencer scrolls |
-| Arcade | Picker, canvas, score, pause/restart | Touch controls visible and usable |
-| Favorites | Five cards, pixel art, no old controls | One-column cards, readable labels |
-| Music | Facade, load button, track table | Table readable, iframe loads after click |
-| 404 | Error panel and links | Error panel and links |
+| Shell | Fixed page, internal stages and drawers | Bottom dock, internal scroll only |
+| Home | Studio stations, voxel desk, hint | Stacked station options, readable hints |
+| Simulators | Tabs, guitar/piano/drums, sequencer drawer | Drawer scroll, keys usable |
+| Arcade | Cabinet, picker, score, controls | Touch controls, touch-friendly buttons |
+| Favorites | Shelf, detail strip, voxel shelf stage | Cards stack internally or use snap scroll |
+| Music | Cassettes, dock, track status | Cassette shelf, status, buttons |
+| 404 | Static stage and error panel | Static stage and error panel |
 | Motion | FX off and reduced motion stop decoration | Same, without hiding content |
 
 ## Release Gate
