@@ -25,14 +25,12 @@ licenses below. The site never hotlinks or streams remote audio.
   silence, faded smoothly at the tail, and re-encoded to 128 kbps MP3 for fast
   static delivery.
 
-## open-drums TR-707 kit
+## Tonejs/audio Acoustic Kit & Kit8 + open-drums TR-707 cymbals
 
 - Files: `drums/*.wav`
-- Original samples by Francois Dion
-- Source: <https://github.com/fluid-music/open-drums>
-- License: public domain (stated in the TR-707 sample README)
-- Changes: renamed by pad role; the crash sample is reused for the second crash
-  pad with a slight playback-rate change.
+- Acoustic kit & Kit8 (`kick.wav`, `kick-2.wav`, `snare.wav`, `snare-alt.wav`, `closed-hat.wav`, `low-tom.wav`, `medium-tom.wav`, `high-tom.wav`): Tone.js Audio repository (<https://github.com/Tonejs/audio>), CC BY 3.0 / MIT.
+- Cymbals & sticks (`open-hat.wav`, `crash-1.wav`, `ride.wav`, `sticks.wav`): `open-drums` TR-707 by Francois Dion (<https://github.com/fluid-music/open-drums>), public domain.
+- Changes: converted to 44.1 kHz 16-bit WAV and renamed by pad role; `crash-1.wav` is reused for the second crash pad with a slight playback-rate change.
 
 ## Site owner local background music
 

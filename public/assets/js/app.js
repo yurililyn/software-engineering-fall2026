@@ -1014,7 +1014,7 @@ async function pressPianoChord(key, button = null) {
 
   chord.semitones.forEach((semi, idx) => {
     const midi = getPianoMidi(semi);
-    const delaySec = idx * 0.032;
+    const delaySec = idx * 0.016;
     const noteStart = startBase + delaySec;
     entry.midis.push({ midi, semi });
     const visTimer = window.setTimeout(() => {
@@ -1371,7 +1371,9 @@ function playDrumSample(context, buffer, drum, startTime = null, volumeScale = 1
       // Cleaned up.
     }
   }, { once: true });
-  playDrumSustainTail(context, drum, start, kit, volumeScale);
+  if (drum === "crash-1" || drum === "crash-2" || drum === "ride") {
+    playDrumSustainTail(context, drum, start, kit, volumeScale * 0.55);
+  }
 }
 
 async function triggerDrumVoice(context, drum, startTime = null, volumeScale = 1) {
@@ -1914,7 +1916,7 @@ async function playAllStrings() {
   sorted.forEach((button) => {
     const state = getStringState(Number(button.dataset.stringIndex));
     if (state.muted) return;
-    const microGap = voice * (distorted ? 0.026 : 0.032);
+    const microGap = voice * (distorted ? 0.011 : 0.014);
     playPluck(state.frequency, 0, distorted ? 0.16 : 0.17, startAt + microGap);
     flashString(button, Math.round((0.014 + microGap) * 1000));
     emitInstrument("guitar", "strum", {
